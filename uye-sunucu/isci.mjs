@@ -157,7 +157,8 @@ export class Kayit extends DurableObject {
 
   // Google ile giriş: yönlendirme, PKCE ve tek kullanımlık durum kaydı. Google betiği siteye konmaz.
   async google(q, u, is, ip) {
-    const { GOOGLE_ID: id, GOOGLE_GIZLI: gizli } = this.env, yerel = ['localhost', '127.0.0.1'].includes(u.hostname), site = yerel && this.env.IZINLI ? this.env.IZINLI.split(',')[0] : SITE;
+    // Yapıştırırken araya karışan boşluk ya da yazı girişi bozmasın
+    const id = this.env.GOOGLE_ID, ham = String(this.env.GOOGLE_GIZLI || '').trim(), gizli = ham.match(/GOCSPX-[\w-]+/)?.[0] || ham, yerel = ['localhost', '127.0.0.1'].includes(u.hostname), site = yerel && this.env.IZINLI ? this.env.IZINLI.split(',')[0] : SITE;
     const adres = yerel && this.env.GOOGLE_DENEME ? { giris: this.env.GOOGLE_DENEME + '/giris', jeton: this.env.GOOGLE_DENEME + '/jeton' } : GOOGLE;
     const cerezAd = (yerel ? '' : '__Host-') + 'akademi-g', cerez = d => `${cerezAd}=${d}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${d ? GIRIS_SURE / 1000 : 0}${yerel ? '' : '; Secure'}`;
     if (is === 'basla') {
@@ -176,7 +177,7 @@ export class Kayit extends DurableObject {
     if (!u.searchParams.get('code')) return don('iptal');
     try {
       const r = await fetch(adres.jeton, { method: 'POST', body: new URLSearchParams({ code: u.searchParams.get('code'), client_id: id, client_secret: gizli, redirect_uri: u.origin + '/google/don', grant_type: 'authorization_code', code_verifier: x.dogrula }), signal: AbortSignal.timeout(10000) });
-      if (!r.ok) throw new Error('jeton ' + r.status);
+      if (!r.ok) throw new Error(`jeton ${r.status} ${(await r.json().catch(() => ({}))).error || ''}; gizli değer ${/^GOCSPX-[\w-]{28}$/.test(gizli) ? 'biçimi doğru' : 'biçimi yanlış'}${gizli === ham ? '' : ', fazlalık atıldı'}`);
       // Kimlik doğrudan Google'dan, şifreli bağlantıyla alındığı için imza yerine alanları denetlenir
       const k = jwtOku((await r.json()).id_token);
       if (k.aud !== id || !['https://accounts.google.com', 'accounts.google.com'].includes(k.iss) || k.nonce !== x.nonce || k.exp * 1000 < Date.now() || !k.sub || !k.email || k.email_verified !== true) throw new Error('kimlik uymuyor');
