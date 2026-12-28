@@ -31,7 +31,7 @@ form{background:#fff;border-radius:16px;padding:22px;max-width:380px;margin-top:
     $('liste').replaceChildren(...l.map(x => {
       const k = yap('div', 'kart'), d = yap('div', 'dug');
       k.append(yap('p', 'kim', `${x.ad} · ${x.eposta}`));
-      if (secili === 'uyeler') { k.append(yap('p', 'yer', `Üyelik: ${gun(x.zaman)} · ${x.yorum} yorum`)); d.style.marginTop = '12px'; d.append(dugme('Üyeyi sil', '', () => iste('uye-sil', { eposta: x.eposta }), 'Yorumlarıyla silinecek, bir daha bas')); }
+      if (secili === 'uyeler') { k.append(yap('p', 'yer', `Üyelik: ${gun(x.zaman)} · ${x.yorum} yorum`)); d.style.marginTop = '12px'; d.append(dugme('Üyeyi sil', '', () => iste('uye-sil', { id: x.id }), 'Yorumlarıyla silinecek, bir daha bas')); }
       else {
         k.append(yap('p', 'yer', `${ders(x.ders)} · ${gun(x.zaman)}`), yap('p', 'metin', x.metin));
         if (x.durum !== 'onayli') d.append(dugme('Onayla', 'onay', () => iste('karar', { id: x.id, durum: 'onayli' })));

@@ -5,7 +5,8 @@ import YONETIM from './yonetim.html';
 const SITE = 'https://egitim.kozaajans.com';
 const DIZILER = ['gorev-cuzdan', 'kayip-para-dosyasi', 'gorev-cuzdan-2', 'kayip-para-dosyasi-2'];
 const SAAT = 36e5, GUN = 864e5, YIL = 365 * GUN;
-const YONETIM_SURE = 12 * SAAT;
+const YONETIM_SURE = 12 * SAAT, GIRIS_SURE = 10 * 6e4;
+const GOOGLE = { giris: 'https://accounts.google.com/o/oauth2/v2/auth', jeton: 'https://oauth2.googleapis.com/token' };
 const GUVENLIK = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex', 'strict-transport-security': 'max-age=31536000', 'cache-control': 'no-store' };
 const json = (kod, v, ek = {}) => new Response(JSON.stringify(v), { status: kod, headers: { ...GUVENLIK, 'content-type': 'application/json; charset=utf-8', ...ek } });
 const hata = (kod, yazi) => json(kod, { hata: yazi });
@@ -14,6 +15,9 @@ const rastgele = () => onaltilik(crypto.getRandomValues(new Uint8Array(32)));
 const ozet = async s => onaltilik(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
 const tekSatir = s => (typeof s === 'string' ? s : '').normalize('NFC').replace(/[\p{C}\s]+/gu, ' ').trim();
 const cokSatir = s => (typeof s === 'string' ? s : '').normalize('NFC').replace(/\r\n?/g, '\n').replace(/[^\P{C}\n]/gu, '').replace(/\n{3,}/g, '\n\n').trim();
+const b64url = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const jwtOku = j => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+const git = (adres, cerez) => new Response(null, { status: 302, headers: { ...GUVENLIK, location: adres, ...(cerez ? { 'set-cookie': cerez } : {}) } });
 const dersGecerli = d => { const [dizi, no, fazla] = String(d).split('/'); return fazla === undefined && DIZILER.includes(dizi) && /^([1-9]|10)$/.test(no); };
 
 export default {
@@ -23,7 +27,7 @@ export default {
     const cors = izinli.includes(kok) ? { 'access-control-allow-origin': kok, 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST', 'access-control-max-age': '86400', vary: 'origin' } : { vary: 'origin' };
     if (q.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (u.pathname === '/yonetim' && q.method === 'GET') return new Response(YONETIM, { headers: { ...GUVENLIK, 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" } });
-    if (!/^\/(api|y)\//.test(u.pathname)) return hata(404, 'Bulunamadı.');
+    if (!/^\/(api|y|google)\//.test(u.pathname)) return hata(404, 'Bulunamadı.');
     let r;
     try {
       const alan = env.KAYIT.jurisdiction && !yerel ? env.KAYIT.jurisdiction('eu') : env.KAYIT;
@@ -42,8 +46,11 @@ export class Kayit extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql; this.sayac = new Map();
     for (const s of [
-      'CREATE TABLE IF NOT EXISTS uye(id INTEGER PRIMARY KEY AUTOINCREMENT, ad TEXT NOT NULL, eposta TEXT NOT NULL, jeton TEXT NOT NULL UNIQUE, zaman INTEGER NOT NULL, son INTEGER NOT NULL)',
-      'CREATE INDEX IF NOT EXISTS uye_eposta ON uye(eposta)',
+      'CREATE TABLE IF NOT EXISTS uye(id INTEGER PRIMARY KEY AUTOINCREMENT, google TEXT NOT NULL UNIQUE, ad TEXT NOT NULL, ilkad TEXT NOT NULL, eposta TEXT NOT NULL, zaman INTEGER NOT NULL, son INTEGER NOT NULL)',
+      'CREATE TABLE IF NOT EXISTS oturum(jeton TEXT PRIMARY KEY, uye INTEGER NOT NULL)',
+      'CREATE INDEX IF NOT EXISTS oturum_uye ON oturum(uye)',
+      // Google'a gidip dönerken en çok on dakika duran tek kullanımlık kayıtlar
+      'CREATE TABLE IF NOT EXISTS gecici(k TEXT PRIMARY KEY, v TEXT NOT NULL, son INTEGER NOT NULL)',
       'CREATE TABLE IF NOT EXISTS yorum(id INTEGER PRIMARY KEY AUTOINCREMENT, uye INTEGER NOT NULL, ders TEXT NOT NULL, metin TEXT NOT NULL, zaman INTEGER NOT NULL, durum TEXT NOT NULL)',
       'CREATE INDEX IF NOT EXISTS yorum_ders ON yorum(ders, durum)',
       'CREATE INDEX IF NOT EXISTS yorum_uye ON yorum(uye)',
@@ -54,11 +61,13 @@ export class Kayit extends DurableObject {
   async alarm() {
     const eski = Date.now() - YIL;
     for (const { id } of this.hepsi('SELECT id FROM uye WHERE son < ?', eski)) this.uyeSil(id);
-    this.sql.exec('DELETE FROM yonetim WHERE son < ?', Date.now());
+    this.sql.exec('DELETE FROM yonetim WHERE son < ?', Date.now()); this.sql.exec('DELETE FROM gecici WHERE son < ?', Date.now());
     await this.ctx.storage.setAlarm(Date.now() + GUN);
   }
   hepsi(s, ...d) { return this.sql.exec(s, ...d).toArray(); }
-  uyeSil(id) { this.ctx.storage.transactionSync(() => { this.sql.exec('DELETE FROM yorum WHERE uye = ?', id); this.sql.exec('DELETE FROM uye WHERE id = ?', id); }); }
+  uyeSil(id) { this.ctx.storage.transactionSync(() => { for (const x of ['yorum', 'oturum']) this.sql.exec(`DELETE FROM ${x} WHERE uye = ?`, id); this.sql.exec('DELETE FROM uye WHERE id = ?', id); }); }
+  async geciciKoy(k, v) { this.sql.exec('DELETE FROM gecici WHERE son < ?', Date.now()); this.sql.exec('INSERT INTO gecici(k, v, son) VALUES(?,?,?)', await ozet(k), JSON.stringify(v), Date.now() + GIRIS_SURE); }
+  async geciciAl(k) { const x = this.hepsi('DELETE FROM gecici WHERE k = ? RETURNING v, son', await ozet(k))[0]; return x && x.son > Date.now() ? JSON.parse(x.v) : null; }
   // Bir saatlik sayaç, yalnız bellekte. true dönerse sınır dolmuştur.
   doldu(ad, sinir, ekle = 1) {
     const an = Date.now(); if (this.sayac.size > 5000) for (const [k, v] of this.sayac) if (v.bit < an) this.sayac.delete(k);
@@ -75,36 +84,36 @@ export class Kayit extends DurableObject {
       try { v = JSON.parse(t); } catch { return hata(400, 'Okunamadı.'); }
       if (!v || typeof v !== 'object') return hata(400, 'Okunamadı.');
     } else if (q.method !== 'GET') return hata(405, 'Olmaz.');
+    if (p.startsWith('/google/')) return q.method === 'POST' ? hata(405, 'Olmaz.') : this.google(q, u, p.slice(8), ip);
     return p.startsWith('/y/') ? this.yonetim(q, u, p.slice(3), v, ip) : this.acik(q, u, p.slice(5), v, ip);
   }
 
   async uyeBul(q) {
     const m = /^Bearer ([0-9a-f]{64})$/.exec(q.headers.get('authorization') || ''); if (!m) return null;
-    const x = this.hepsi('SELECT id, ad, eposta, zaman, son FROM uye WHERE jeton = ?', await ozet(m[1]))[0]; if (!x) return null;
+    const x = this.hepsi('SELECT u.id, u.ad, u.ilkad, u.eposta, u.zaman, u.son FROM oturum o JOIN uye u ON u.id = o.uye WHERE o.jeton = ?', await ozet(m[1]))[0]; if (!x) return null;
     if (Date.now() - x.son > GUN) this.sql.exec('UPDATE uye SET son = ? WHERE id = ?', Date.now(), x.id);
     return x;
   }
 
   async acik(q, u, is, v, ip) {
     const post = q.method === 'POST';
-    if (is === 'uye' && post) {
-      const ad = tekSatir(v.ad), eposta = tekSatir(v.eposta).toLowerCase();
-      if (v.web) return hata(400, 'Üyelik açılamadı.');               // görünmeyen alanı yalnız otomatik doldurucular yazar
-      if ([...ad].length < 2 || [...ad].length > 40 || !/\p{L}/u.test(ad)) return hata(400, 'Adını yaz (en çok 40 harf).');
-      if (eposta.length > 120 || !/^[^\s@<>"',;:]+@[^\s@<>"',;:.]+(\.[^\s@<>"',;:.]+)+$/.test(eposta)) return hata(400, 'E-posta adresini kontrol et.');
-      if (v.yas !== true) return hata(400, 'Yaş kutusunu işaretle.');
-      if (this.doldu('uye ' + ip, 60)) return hata(429, 'Bu bağlantıdan çok fazla üyelik açıldı. Bir saat sonra yeniden dene.');
-      const jeton = rastgele(), an = Date.now();
-      this.sql.exec('INSERT INTO uye(ad, eposta, jeton, zaman, son) VALUES(?,?,?,?,?)', ad, eposta, await ozet(jeton), an, an);
-      return json(200, { jeton, ad, eposta });
+    if (is === 'durum' && !post) return json(200, { google: !!(this.env.GOOGLE_ID && this.env.GOOGLE_GIZLI) });
+    // Google'dan dönen tek kullanımlık kod, yalnız girişi başlatan tarayıcının bildiği anahtarla oturuma çevrilir
+    if (is === 'giris' && post) {
+      const x = /^[0-9a-f]{64}$/.test(v.kod) && await this.geciciAl('kod ' + v.kod);
+      if (!x || await ozet(String(v.anahtar)) !== x.o) return hata(400, 'Girişin süresi doldu. Yeniden Google ile devam et.');
+      const uye = this.hepsi('SELECT ilkad, eposta FROM uye WHERE id = ?', x.uye)[0]; if (!uye) return hata(400, 'Üyelik bulunamadı.');
+      const jeton = rastgele(); this.sql.exec('INSERT INTO oturum(jeton, uye) VALUES(?,?)', await ozet(jeton), x.uye);
+      return json(200, { jeton, ad: uye.ilkad, eposta: uye.eposta });
     }
     const uye = await this.uyeBul(q);
     if (!uye) return hata(401, 'Önce üye ol.');
     if (is === 'ben' && !post) return json(200, { ad: uye.ad, eposta: uye.eposta, zaman: uye.zaman, yorumlar: this.hepsi('SELECT ders, metin, zaman, durum FROM yorum WHERE uye = ? ORDER BY id', uye.id) });
+    if (is === 'cikis' && post) { this.sql.exec('DELETE FROM oturum WHERE jeton = ?', await ozet(q.headers.get('authorization').slice(7))); return json(200, { tamam: true }); }
     if (is === 'sil' && post) { this.uyeSil(uye.id); return json(200, { tamam: true }); }
     if (is === 'yorum' && !post) {
       const ders = u.searchParams.get('ders'); if (!dersGecerli(ders)) return hata(400, 'Ders bulunamadı.');
-      return json(200, { yorumlar: this.hepsi(`SELECT y.id, u.ad, y.metin, y.zaman, y.durum = 'bekliyor' AS bekliyor FROM yorum y JOIN uye u ON u.id = y.uye
+      return json(200, { yorumlar: this.hepsi(`SELECT y.id, u.ilkad AS ad, y.metin, y.zaman, y.durum = 'bekliyor' AS bekliyor FROM yorum y JOIN uye u ON u.id = y.uye
         WHERE y.ders = ? AND (y.durum = 'onayli' OR (y.durum = 'bekliyor' AND y.uye = ?)) ORDER BY y.id DESC LIMIT 100`, ders, uye.id).map(y => ({ ...y, bekliyor: !!y.bekliyor })) });
     }
     if (is === 'yorum' && post) {
@@ -115,6 +124,38 @@ export class Kayit extends DurableObject {
       return json(200, { tamam: true });
     }
     return hata(404, 'Bulunamadı.');
+  }
+
+  // Google ile giriş: yönlendirme, PKCE ve tek kullanımlık durum kaydı. Google betiği siteye konmaz.
+  async google(q, u, is, ip) {
+    const { GOOGLE_ID: id, GOOGLE_GIZLI: gizli } = this.env, yerel = ['localhost', '127.0.0.1'].includes(u.hostname), site = yerel && this.env.IZINLI ? this.env.IZINLI.split(',')[0] : SITE;
+    const adres = yerel && this.env.GOOGLE_DENEME ? { giris: this.env.GOOGLE_DENEME + '/giris', jeton: this.env.GOOGLE_DENEME + '/jeton' } : GOOGLE;
+    const cerezAd = (yerel ? '' : '__Host-') + 'akademi-g', cerez = d => `${cerezAd}=${d}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${d ? GIRIS_SURE / 1000 : 0}${yerel ? '' : '; Secure'}`;
+    if (is === 'basla') {
+      const d = u.searchParams.get('d') || '/', o = u.searchParams.get('o') || '';
+      if (!id || !gizli) return hata(503, 'Google girişi henüz ayarlanmadı.');
+      if (!/^\/(?!\/)[\w/-]*$/.test(d) || !/^[0-9a-f]{64}$/.test(o) || u.searchParams.get('yas') !== '1') return hata(400, 'Okunamadı.');
+      if (this.doldu('giris-g ' + ip, 120)) return hata(429, 'Çok fazla deneme oldu. Bir saat sonra yeniden dene.');
+      const durum = rastgele(), nonce = rastgele(), dogrula = rastgele(); await this.geciciKoy('durum ' + durum, { d, o, nonce, dogrula });
+      const g = new URL(adres.giris);
+      for (const [a, b] of Object.entries({ client_id: id, redirect_uri: u.origin + '/google/don', response_type: 'code', scope: 'openid email profile', state: durum, nonce, code_challenge: b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(dogrula))), code_challenge_method: 'S256', prompt: 'select_account', hl: 'tr' })) g.searchParams.set(a, b);
+      return git(g, cerez(durum));
+    }
+    if (is !== 'don') return hata(404, 'Bulunamadı.');
+    const durum = u.searchParams.get('state') || '', x = await this.geciciAl('durum ' + durum), don = s => git(site + (x ? x.d : '/') + '#giris=' + s, cerez(''));
+    if (!x || !(q.headers.get('cookie') || '').split(';').some(c => c.trim() === `${cerezAd}=${durum}`)) return don('hata');
+    if (!u.searchParams.get('code')) return don('iptal');
+    try {
+      const r = await fetch(adres.jeton, { method: 'POST', body: new URLSearchParams({ code: u.searchParams.get('code'), client_id: id, client_secret: gizli, redirect_uri: u.origin + '/google/don', grant_type: 'authorization_code', code_verifier: x.dogrula }), signal: AbortSignal.timeout(10000) });
+      if (!r.ok) throw new Error('jeton ' + r.status);
+      // Kimlik doğrudan Google'dan, şifreli bağlantıyla alındığı için imza yerine alanları denetlenir
+      const k = jwtOku((await r.json()).id_token);
+      if (k.aud !== id || !['https://accounts.google.com', 'accounts.google.com'].includes(k.iss) || k.nonce !== x.nonce || k.exp * 1000 < Date.now() || !k.sub || !k.email || k.email_verified !== true) throw new Error('kimlik uymuyor');
+      const eposta = tekSatir(k.email).toLowerCase().slice(0, 200), ad = [...(tekSatir(k.name) || eposta.split('@')[0])].slice(0, 80).join(''), ilkad = [...(tekSatir(k.given_name) || ad.split(' ')[0])].slice(0, 40).join(''), an = Date.now();
+      const uye = this.hepsi('INSERT INTO uye(google, ad, ilkad, eposta, zaman, son) VALUES(?,?,?,?,?,?) ON CONFLICT(google) DO UPDATE SET ad = excluded.ad, ilkad = excluded.ilkad, eposta = excluded.eposta, son = excluded.son RETURNING id', await ozet('google/' + k.sub), ad, ilkad, eposta, an, an)[0].id;
+      const kod = rastgele(); await this.geciciKoy('kod ' + kod, { uye, o: x.o });
+      return don(kod);
+    } catch (e) { console.error(JSON.stringify({ message: 'google girişi', hata: String(e?.message || e).slice(0, 200) })); return don('hata'); }
   }
 
   async yonetim(q, u, is, v, ip) {
@@ -136,16 +177,15 @@ export class Kayit extends DurableObject {
     if (is === 'cikis' && post) { this.sql.exec('DELETE FROM yonetim WHERE jeton = ?', anahtar); return json(200, { tamam: true }, cerez('')); }
     if (is === 'liste' && !post) {
       const yorum = d => this.hepsi(`SELECT y.id, y.ders, y.metin, y.zaman, y.durum, u.id AS uye, u.ad, u.eposta FROM yorum y JOIN uye u ON u.id = y.uye WHERE y.durum = ? ORDER BY y.id ${d === 'bekliyor' ? 'ASC' : 'DESC'} LIMIT 300`, d);
-      return json(200, { bekliyor: yorum('bekliyor'), onayli: yorum('onayli'), red: yorum('red'), sayi: this.hepsi('SELECT count(DISTINCT eposta) AS kisi FROM uye')[0].kisi,
-        uyeler: this.hepsi('SELECT max(id) AS id, ad, eposta, min(zaman) AS zaman, max(son) AS son, (SELECT count(*) FROM yorum y JOIN uye a ON a.id = y.uye WHERE a.eposta = uye.eposta) AS yorum FROM uye GROUP BY eposta ORDER BY zaman DESC LIMIT 1000') });
+      return json(200, { bekliyor: yorum('bekliyor'), onayli: yorum('onayli'), red: yorum('red'), sayi: this.hepsi('SELECT count(*) AS n FROM uye')[0].n,
+        uyeler: this.hepsi('SELECT id, ad, eposta, zaman, son, (SELECT count(*) FROM yorum y WHERE y.uye = uye.id) AS yorum FROM uye ORDER BY id DESC LIMIT 1000') });
     }
     if (is === 'karar' && post) {
       if (!Number.isInteger(v.id) || !['onayli', 'red', 'sil'].includes(v.durum)) return hata(400, 'Okunamadı.');
       if (v.durum === 'sil') this.sql.exec('DELETE FROM yorum WHERE id = ?', v.id); else this.sql.exec('UPDATE yorum SET durum = ? WHERE id = ?', v.durum, v.id);
       return json(200, { tamam: true });
     }
-    // e-postaya bağlı bütün kayıtlar silinir (KVKK silme isteği)
-    if (is === 'uye-sil' && post) { for (const { id } of this.hepsi('SELECT id FROM uye WHERE eposta = ?', String(v.eposta || ''))) this.uyeSil(id); return json(200, { tamam: true }); }
+    if (is === 'uye-sil' && post) { if (!Number.isInteger(v.id)) return hata(400, 'Okunamadı.'); this.uyeSil(v.id); return json(200, { tamam: true }); }
     return hata(404, 'Bulunamadı.');
   }
 }
