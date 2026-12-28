@@ -155,10 +155,15 @@ export class Kayit extends DurableObject {
     return hata(404, 'Bulunamadı.');
   }
 
+  // İki gizli değer elle girilir: Google anahtarı hep GOCSPX- ile başladığından, yerleri karışsa da doğru okunur
+  gizliler() {
+    const g = String(this.env.GOOGLE_GIZLI || '').trim(), y = String(this.env.YONETIM_SIFRE || '').trim(), bul = d => d.match(/GOCSPX-[\w-]+/)?.[0];
+    return !bul(g) && bul(y) ? { gizli: bul(y), sifre: g } : { gizli: bul(g) || g, sifre: y };
+  }
+
   googleAyar(u) {
-    const yerel = ['localhost', '127.0.0.1'].includes(u.hostname), ham = String(this.env.GOOGLE_GIZLI || '').trim();
-    // Yapıştırırken araya karışan boşluk ya da yazı girişi bozmasın
-    return { id: this.env.GOOGLE_ID, gizli: ham.match(/GOCSPX-[\w-]+/)?.[0] || ham, yerel,
+    const yerel = ['localhost', '127.0.0.1'].includes(u.hostname), { gizli } = this.gizliler();
+    return { id: this.env.GOOGLE_ID, gizli, yerel,
       adres: yerel && this.env.GOOGLE_DENEME ? { giris: this.env.GOOGLE_DENEME + '/giris', jeton: this.env.GOOGLE_DENEME + '/jeton' } : GOOGLE };
   }
 
@@ -212,7 +217,7 @@ export class Kayit extends DurableObject {
     const post = q.method === 'POST', guvenli = u.protocol === 'https:', cerezAd = (guvenli ? '__Host-' : '') + 'akademi-y';
     const cerez = d => ({ 'set-cookie': `${cerezAd}=${d}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${d ? YONETIM_SURE / 1000 : 0}${guvenli ? '; Secure' : ''}` });
     if (post && q.headers.get('origin') !== u.origin) return hata(403, 'İzin yok.');
-    const sifre = String(this.env.YONETIM_SIFRE || '').trim();
+    const { sifre } = this.gizliler();
     if (sifre.length < 12) return hata(503, 'Yönetim şifresi henüz ayarlanmadı.');
     if (is === 'giris' && post) {
       if (this.doldu('giris ' + ip, 10, 0) || this.doldu('giris', 100, 0)) return hata(429, 'Çok fazla yanlış deneme. Bir saat sonra yeniden dene.');
