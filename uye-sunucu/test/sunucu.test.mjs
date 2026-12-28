@@ -59,6 +59,18 @@ test('aynı Google hesabı başka cihazda aynı üyeliği açar, aynı e-postal�
   assert.equal((await cagir('/api/ben', { jeton: await uyeOl('Ela', 'ela@ornek.com', 'g2') })).v.yorumlar.length, 0);
   assert.equal((await cagir('/api/cikis', { jeton: a, v: {} })).kod, 200); assert.equal((await cagir('/api/ben', { jeton: a })).kod, 401);
 });
+test('e-posta ve şifreyle üyelik: giriş, yanlış şifre, tekrar üyelik ve Google hesabından ayrılık', async () => {
+  const S = 'a'.repeat(128), v = { ad: 'Can Er', eposta: ' Can@Ornek.com ', sifre: S, yas: true };
+  for (const b of [{ yas: false }, { eposta: 'can' }, { ad: ' ' }, { sifre: 'duz sifre' }]) assert.equal((await cagir('/api/uye', { v: { ...v, ...b } })).kod, 400);
+  const a = await cagir('/api/uye', { v }); assert.deepEqual([a.kod, a.v.ad, a.v.eposta], [200, 'Can', 'can@ornek.com']);
+  assert.equal((await cagir('/api/uye', { v })).kod, 409);
+  assert.equal((await cagir('/api/gir', { v: { eposta: 'can@ornek.com', sifre: S } })).kod, 200);
+  const yanlis = await cagir('/api/gir', { v: { eposta: 'can@ornek.com', sifre: 'b'.repeat(128) } }), yok = await cagir('/api/gir', { v: { eposta: 'yok@ornek.com', sifre: S } }); assert.deepEqual([yanlis.kod, yanlis.v], [yok.kod, yok.v]); assert.equal(yok.kod, 400);
+  await cagir('/api/yorum', { jeton: a.v.jeton, v: { ders: 'gorev-cuzdan/4', metin: 'şifreli üyenin yorumu' } });
+  assert.equal((await cagir('/api/ben', { jeton: await uyeOl('Can', 'can@ornek.com', 'can-g') })).v.yorumlar.length, 0);
+  for (let i = 0; i < 9; i++) await cagir('/api/gir', { v: { eposta: 'can@ornek.com', sifre: 'b'.repeat(128) } });
+  assert.equal((await cagir('/api/gir', { v: { eposta: 'can@ornek.com', sifre: S } })).kod, 429);
+});
 test('üyeliğini silen kişinin yorumu ve oturumu da silinir', async () => {
   const a = await uyeOl('Deniz', 'deniz@ornek.com'); await cagir('/api/yorum', { jeton: a, v: { ders: 'gorev-cuzdan/4', metin: 'silinecek' } });
   assert.equal((await cagir('/api/sil', { jeton: a, v: {} })).kod, 200); assert.equal((await cagir('/api/ben', { jeton: a })).kod, 401);

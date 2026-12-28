@@ -6,7 +6,7 @@ h1{font-size:1.5rem;margin:0}.ust{display:flex;justify-content:space-between;ali
 nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #1E2A44;background:none;color:#1E2A44;font:600 1rem inherit;font-family:inherit;cursor:pointer}
 button[aria-selected=true],button.ana{background:#1E2A44;color:#fff}button.onay{background:#23784A;border-color:#23784A;color:#fff}button:focus-visible,input:focus-visible{outline:3px solid #B04418;outline-offset:2px}
 .kart{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:12px}.kart p{margin:0;overflow-wrap:anywhere}.kart .kim{font-weight:600}.kart .yer{color:#556072;font-size:.93rem}.kart .metin{white-space:pre-wrap;margin:12px 0}.dug{display:flex;gap:8px;flex-wrap:wrap}
-form{background:#fff;border-radius:16px;padding:22px;max-width:380px;margin-top:20px}label{font-weight:600}input{display:block;width:100%;min-height:48px;margin:6px 0 14px;padding:10px 12px;border:2px solid #8A8F9C;border-radius:10px;font:inherit}#not{font-weight:600;min-height:1.6em}
+form{background:#fff;border-radius:16px;padding:22px;max-width:380px;margin-top:20px}label{font-weight:600}input{display:block;width:100%;min-height:48px;margin:6px 0 14px;padding:10px 12px;border:2px solid #8A8F9C;border-radius:10px;font:inherit}#not{overflow-wrap:anywhere;font-weight:600;min-height:1.6em}
 </style></head><body><main>
 <div class="ust"><h1>Umay Akademi yönetim</h1><button id="cikis" hidden>Çıkış</button></div>
 <p id="not" role="status"></p>
@@ -31,7 +31,9 @@ form{background:#fff;border-radius:16px;padding:22px;max-width:380px;margin-top:
     $('liste').replaceChildren(...l.map(x => {
       const k = yap('div', 'kart'), d = yap('div', 'dug');
       k.append(yap('p', 'kim', `${x.ad} · ${x.eposta}`));
-      if (secili === 'uyeler') { k.append(yap('p', 'yer', `Üyelik: ${gun(x.zaman)} · ${x.yorum} yorum`)); d.style.marginTop = '12px'; d.append(dugme('Üyeyi sil', '', () => iste('uye-sil', { id: x.id }), 'Yorumlarıyla silinecek, bir daha bas')); }
+      if (secili === 'uyeler') { k.append(yap('p', 'yer', `${x.sifreli ? 'E-posta ve şifre (adres doğrulanmadı)' : 'Google'} · Üyelik: ${gun(x.zaman)} · ${x.yorum} yorum`)); d.style.marginTop = '12px';
+        if (x.sifreli) d.append(dugme('Şifre bağlantısı', '', async () => { const { bag } = await iste('sifre', { id: x.id }); let k = ''; try { await navigator.clipboard.writeText(bag); k = ' Kopyalandı.'; } catch { /* elle kopyalanır */ } $('not').textContent = `${x.eposta} için, 24 saat geçerli, yalnız bu adrese yolla:${k} ${bag}`; }));
+        d.append(dugme('Üyeyi sil', '', () => iste('uye-sil', { id: x.id }), 'Yorumlarıyla silinecek, bir daha bas')); }
       else {
         k.append(yap('p', 'yer', `${ders(x.ders)} · ${gun(x.zaman)}`), yap('p', 'metin', x.metin));
         if (x.durum !== 'onayli') d.append(dugme('Onayla', 'onay', () => iste('karar', { id: x.id, durum: 'onayli' })));

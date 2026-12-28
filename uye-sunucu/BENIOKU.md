@@ -9,5 +9,5 @@
 - Yönetim sayfası: sunucu adresi + `/yonetim`. Bekleyen yorumlar, yazanın adı ve e-postasıyla görünür; onaylanmayan yorum sitede çıkmaz.
 - Deneme: `.dev.vars` içine `YONETIM_SIFRE=...` ve `IZINLI=http://localhost:8160`, sonra `npx wrangler dev`. Sınama: `npm test`.
 
-Kurallar: şifre yoktur, üye Google kimlik numarasının özetiyle tanınır. Sitede yalnız ilk ad, yönetimde ad ve e-posta görünür. Bir yıl kullanılmayan üyelik kendiliğinden silinir. IP yalnız bellekte, en çok bir saat tutulur.
+Kurallar: üye Google ile ya da e-posta ve şifreyle girer. İki yol aynı e-postada bile ayrı üyeliktir, çünkü formdaki e-posta doğrulanmaz. Şifre tarayıcıda PBKDF2 ile işlenir (ücretsiz planda işlemci süresi az), sunucu sonucun tuzlu özetini saklar. Şifresini unutan üye e-posta yazar; yönetimde Üyeler, "Şifre bağlantısı" 24 saatlik bağlantı verir, yalnız kayıtlı adrese yollanır. Sitede yalnız ilk ad, yönetimde ad ve e-posta görünür. Bir yıl kullanılmayan üyelik kendiliğinden silinir. IP yalnız bellekte, en çok bir saat tutulur.
 Sınır: günde 100.000 istek; bir ders açılışı bir istektir.

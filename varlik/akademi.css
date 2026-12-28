@@ -88,7 +88,7 @@ textarea{width:100%;font:inherit;color:inherit;border:2px solid #b9c0cf;border-r
 .uyesiz [data-uye]{display:none!important}html:not(.uyesiz) .uye-kart{display:none}
 .uye-kart{background:#fff;border-radius:18px;padding:28px}.uye-kart>p{margin:10px 0 20px;max-width:38em}
 #uyelikKutu .bildirim{margin-top:8px}.uye-form{display:grid;gap:16px;max-width:440px;justify-items:start}.uye-form .uyari{margin:0}.uye-form .uyari:empty{display:none}
-.onay{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.onay input{flex:none;width:24px;height:24px;min-height:0;margin:1px 0 0;padding:0;accent-color:var(--lacivert)}.dugme.google{gap:12px;background:#fff;border-color:#747775;color:#1F1F1F}.dugme.google:hover{background:#F2F2F2}.dugme.google img{width:22px;height:22px}.uye-dugmeler{display:flex;flex-wrap:wrap;gap:0 24px}
+.onay{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.onay input{flex:none;width:24px;height:24px;min-height:0;margin:1px 0 0;padding:0;accent-color:var(--lacivert)}.dugme.google{gap:12px;background:#fff;border-color:#747775;color:#1F1F1F}.dugme.google:hover{background:#F2F2F2}.dugme.google img{width:22px;height:22px}.uye-form .alan{width:100%}.uye-form .alan-ad{margin-bottom:6px}.uye-form .metin-dugme{padding:6px 0}.yada{margin:6px 0 -8px}.uye-dugmeler{display:flex;flex-wrap:wrap;gap:0 24px}
 #uyelikKutu{margin-top:20px}
 #yorumForm .dugme{margin-top:14px}#yorumNot{margin-top:10px}#yorumNot:empty{display:none}
 .yorum-liste{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--cizgi)}.yorum-liste li{padding:16px 0;border-bottom:1px solid var(--cizgi)}.yorum-liste li:last-child{border-bottom:0;padding-bottom:0}.yorum-metin{white-space:pre-wrap;margin-top:4px}

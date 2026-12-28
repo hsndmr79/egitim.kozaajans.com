@@ -18,6 +18,9 @@ const cokSatir = s => (typeof s === 'string' ? s : '').normalize('NFC').replace(
 const b64url = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const jwtOku = j => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
 const git = (adres, cerez) => new Response(null, { status: 302, headers: { ...GUVENLIK, location: adres, ...(cerez ? { 'set-cookie': cerez } : {}) } });
+const epostaAl = s => { const e = tekSatir(s).toLowerCase(); return e.length <= 200 && /^[^\s@<>"&]+@[^\s@<>"&]+\.[^\s@<>"&]{2,}$/.test(e) ? e : ''; };
+// Şifre buraya hiç gelmez: tarayıcı 300 bin turluk PBKDF2 sonucunu yollar, burada ayrıca tuzlanıp özetlenir
+const ISLENMIS = /^[0-9a-f]{128}$/, sifreYap = async (p, tuz = rastgele()) => tuz + ':' + await ozet(tuz + p);
 const dersGecerli = d => { const [dizi, no, fazla] = String(d).split('/'); return fazla === undefined && DIZILER.includes(dizi) && /^([1-9]|10)$/.test(no); };
 
 export default {
@@ -45,8 +48,9 @@ export class Kayit extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql; this.sayac = new Map();
+    // kimlik: Google numarasının ya da e-postanın özeti. sifre yalnız e-postayla üye olanda doludur.
     for (const s of [
-      'CREATE TABLE IF NOT EXISTS uye(id INTEGER PRIMARY KEY AUTOINCREMENT, google TEXT NOT NULL UNIQUE, ad TEXT NOT NULL, ilkad TEXT NOT NULL, eposta TEXT NOT NULL, zaman INTEGER NOT NULL, son INTEGER NOT NULL)',
+      'CREATE TABLE IF NOT EXISTS uye(id INTEGER PRIMARY KEY AUTOINCREMENT, kimlik TEXT NOT NULL UNIQUE, sifre TEXT, ad TEXT NOT NULL, ilkad TEXT NOT NULL, eposta TEXT NOT NULL, zaman INTEGER NOT NULL, son INTEGER NOT NULL)',
       'CREATE TABLE IF NOT EXISTS oturum(jeton TEXT PRIMARY KEY, uye INTEGER NOT NULL)',
       'CREATE INDEX IF NOT EXISTS oturum_uye ON oturum(uye)',
       // Google'a gidip dönerken en çok on dakika duran tek kullanımlık kayıtlar
@@ -66,8 +70,9 @@ export class Kayit extends DurableObject {
   }
   hepsi(s, ...d) { return this.sql.exec(s, ...d).toArray(); }
   uyeSil(id) { this.ctx.storage.transactionSync(() => { for (const x of ['yorum', 'oturum']) this.sql.exec(`DELETE FROM ${x} WHERE uye = ?`, id); this.sql.exec('DELETE FROM uye WHERE id = ?', id); }); }
-  async geciciKoy(k, v) { this.sql.exec('DELETE FROM gecici WHERE son < ?', Date.now()); this.sql.exec('INSERT INTO gecici(k, v, son) VALUES(?,?,?)', await ozet(k), JSON.stringify(v), Date.now() + GIRIS_SURE); }
+  async geciciKoy(k, v, sure = GIRIS_SURE) { this.sql.exec('DELETE FROM gecici WHERE son < ?', Date.now()); this.sql.exec('INSERT INTO gecici(k, v, son) VALUES(?,?,?)', await ozet(k), JSON.stringify(v), Date.now() + sure); }
   async geciciAl(k) { const x = this.hepsi('DELETE FROM gecici WHERE k = ? RETURNING v, son', await ozet(k))[0]; return x && x.son > Date.now() ? JSON.parse(x.v) : null; }
+  async oturumAc(id) { const uye = this.hepsi('SELECT ilkad, eposta FROM uye WHERE id = ?', id)[0]; if (!uye) return hata(400, 'Üyelik bulunamadı.'); const jeton = rastgele(); this.sql.exec('INSERT INTO oturum(jeton, uye) VALUES(?,?)', await ozet(jeton), id); return json(200, { jeton, ad: uye.ilkad, eposta: uye.eposta }); }
   // Bir saatlik sayaç, yalnız bellekte. true dönerse sınır dolmuştur.
   doldu(ad, sinir, ekle = 1) {
     const an = Date.now(); if (this.sayac.size > 5000) for (const [k, v] of this.sayac) if (v.bit < an) this.sayac.delete(k);
@@ -102,9 +107,33 @@ export class Kayit extends DurableObject {
     if (is === 'giris' && post) {
       const x = /^[0-9a-f]{64}$/.test(v.kod) && await this.geciciAl('kod ' + v.kod);
       if (!x || await ozet(String(v.anahtar)) !== x.o) return hata(400, 'Girişin süresi doldu. Yeniden Google ile devam et.');
-      const uye = this.hepsi('SELECT ilkad, eposta FROM uye WHERE id = ?', x.uye)[0]; if (!uye) return hata(400, 'Üyelik bulunamadı.');
-      const jeton = rastgele(); this.sql.exec('INSERT INTO oturum(jeton, uye) VALUES(?,?)', await ozet(jeton), x.uye);
-      return json(200, { jeton, ad: uye.ilkad, eposta: uye.eposta });
+      return this.oturumAc(x.uye);
+    }
+    // E-posta ve şifreyle üyelik. Aynı e-postalı Google üyeliğinden ayrıdır, çünkü burada e-posta doğrulanmaz.
+    if (is === 'uye' && post) {
+      const ad = [...tekSatir(v.ad)].slice(0, 80).join(''), eposta = epostaAl(v.eposta), an = Date.now();
+      if (!ad) return hata(400, 'Adını yaz.'); if (!eposta) return hata(400, 'E-posta adresini kontrol et.');
+      if (v.yas !== true) return hata(400, 'Üyelik yalnız 18 yaşından büyükler içindir.'); if (!ISLENMIS.test(v.sifre)) return hata(400, 'Okunamadı.');
+      if (this.doldu('uye ' + ip, 60)) return hata(429, 'Çok fazla deneme oldu. Bir saat sonra yeniden dene.');
+      const x = this.hepsi('INSERT INTO uye(kimlik, sifre, ad, ilkad, eposta, zaman, son) VALUES(?,?,?,?,?,?,?) ON CONFLICT(kimlik) DO NOTHING RETURNING id', await ozet('eposta/' + eposta), await sifreYap(v.sifre), ad, [...ad.split(' ')[0]].slice(0, 40).join(''), eposta, an, an)[0];
+      return x ? this.oturumAc(x.id) : hata(409, 'Bu e-postayla üyelik var. Giriş yap.');
+    }
+    if (is === 'gir' && post) {
+      const eposta = epostaAl(v.eposta), S = [['gir ' + ip + ' ' + eposta, 10], ['gir-e ' + eposta, 50], ['gir-ip ' + ip, 200]];
+      if (!eposta || !ISLENMIS.test(v.sifre)) return hata(400, 'E-posta adresini kontrol et.');
+      if (S.some(([a, n]) => this.doldu(a, n, 0))) return hata(429, 'Çok fazla yanlış deneme. Bir saat sonra yeniden dene.');
+      const x = this.hepsi('SELECT id, sifre FROM uye WHERE kimlik = ?', await ozet('eposta/' + eposta))[0];
+      if (!x || await sifreYap(v.sifre, x.sifre.split(':')[0]) !== x.sifre) { for (const [a, n] of S) this.doldu(a, n); return hata(400, 'E-posta ya da şifre yanlış.'); }
+      this.sql.exec('UPDATE uye SET son = ? WHERE id = ?', Date.now(), x.id); return this.oturumAc(x.id);
+    }
+    // Yönetimin yolladığı yenileme bağlantısı: şifresiz çağrı yalnız e-postayı söyler, şifreyle çağrı kodu tüketir
+    if (is === 'yenile' && post) {
+      const k = 'sifre ' + v.kod, eski = () => hata(400, 'Bağlantının süresi doldu. Yenisini iste.'); if (!/^[0-9a-f]{64}$/.test(v.kod)) return eski();
+      if (v.sifre === undefined) { const x = this.hepsi('SELECT v FROM gecici WHERE k = ? AND son > ?', await ozet(k), Date.now())[0], y = x && this.hepsi('SELECT eposta FROM uye WHERE id = ?', JSON.parse(x.v).uye)[0]; return y ? json(200, y) : eski(); }
+      if (!ISLENMIS.test(v.sifre)) return hata(400, 'Okunamadı.');
+      const x = await this.geciciAl(k); if (!x) return eski();
+      const yeni = await sifreYap(v.sifre); this.sql.exec('UPDATE uye SET sifre = ? WHERE id = ?', yeni, x.uye); this.sql.exec('DELETE FROM oturum WHERE uye = ?', x.uye);
+      return this.oturumAc(x.uye);
     }
     const uye = await this.uyeBul(q);
     if (!uye) return hata(401, 'Önce üye ol.');
@@ -152,7 +181,7 @@ export class Kayit extends DurableObject {
       const k = jwtOku((await r.json()).id_token);
       if (k.aud !== id || !['https://accounts.google.com', 'accounts.google.com'].includes(k.iss) || k.nonce !== x.nonce || k.exp * 1000 < Date.now() || !k.sub || !k.email || k.email_verified !== true) throw new Error('kimlik uymuyor');
       const eposta = tekSatir(k.email).toLowerCase().slice(0, 200), ad = [...(tekSatir(k.name) || eposta.split('@')[0])].slice(0, 80).join(''), ilkad = [...(tekSatir(k.given_name) || ad.split(' ')[0])].slice(0, 40).join(''), an = Date.now();
-      const uye = this.hepsi('INSERT INTO uye(google, ad, ilkad, eposta, zaman, son) VALUES(?,?,?,?,?,?) ON CONFLICT(google) DO UPDATE SET ad = excluded.ad, ilkad = excluded.ilkad, eposta = excluded.eposta, son = excluded.son RETURNING id', await ozet('google/' + k.sub), ad, ilkad, eposta, an, an)[0].id;
+      const uye = this.hepsi('INSERT INTO uye(kimlik, ad, ilkad, eposta, zaman, son) VALUES(?,?,?,?,?,?) ON CONFLICT(kimlik) DO UPDATE SET ad = excluded.ad, ilkad = excluded.ilkad, eposta = excluded.eposta, son = excluded.son RETURNING id', await ozet('google/' + k.sub), ad, ilkad, eposta, an, an)[0].id;
       const kod = rastgele(); await this.geciciKoy('kod ' + kod, { uye, o: x.o });
       return don(kod);
     } catch (e) { console.error(JSON.stringify({ message: 'google girişi', hata: String(e?.message || e).slice(0, 200) })); return don('hata'); }
@@ -178,12 +207,16 @@ export class Kayit extends DurableObject {
     if (is === 'liste' && !post) {
       const yorum = d => this.hepsi(`SELECT y.id, y.ders, y.metin, y.zaman, y.durum, u.id AS uye, u.ad, u.eposta FROM yorum y JOIN uye u ON u.id = y.uye WHERE y.durum = ? ORDER BY y.id ${d === 'bekliyor' ? 'ASC' : 'DESC'} LIMIT 300`, d);
       return json(200, { bekliyor: yorum('bekliyor'), onayli: yorum('onayli'), red: yorum('red'), sayi: this.hepsi('SELECT count(*) AS n FROM uye')[0].n,
-        uyeler: this.hepsi('SELECT id, ad, eposta, zaman, son, (SELECT count(*) FROM yorum y WHERE y.uye = uye.id) AS yorum FROM uye ORDER BY id DESC LIMIT 1000') });
+        uyeler: this.hepsi('SELECT id, ad, eposta, zaman, son, sifre IS NOT NULL AS sifreli, (SELECT count(*) FROM yorum y WHERE y.uye = uye.id) AS yorum FROM uye ORDER BY id DESC LIMIT 1000') });
     }
     if (is === 'karar' && post) {
       if (!Number.isInteger(v.id) || !['onayli', 'red', 'sil'].includes(v.durum)) return hata(400, 'Okunamadı.');
       if (v.durum === 'sil') this.sql.exec('DELETE FROM yorum WHERE id = ?', v.id); else this.sql.exec('UPDATE yorum SET durum = ? WHERE id = ?', v.durum, v.id);
       return json(200, { tamam: true });
+    }
+    if (is === 'sifre' && post) {
+      if (!Number.isInteger(v.id) || !this.hepsi('SELECT 1 FROM uye WHERE id = ? AND sifre IS NOT NULL', v.id).length) return hata(400, 'Bu üye Google ile giriyor.');
+      const kod = rastgele(); await this.geciciKoy('sifre ' + kod, { uye: v.id }, GUN); return json(200, { bag: `${SITE}/#sifre=${kod}` });
     }
     if (is === 'uye-sil' && post) { if (!Number.isInteger(v.id)) return hata(400, 'Okunamadı.'); this.uyeSil(v.id); return json(200, { tamam: true }); }
     return hata(404, 'Bulunamadı.');
