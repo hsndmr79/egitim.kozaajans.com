@@ -230,26 +230,32 @@
     };
   }
 
-  // ---- katılım sertifikası (çizim: sertifika.js)
-  const form = $('belgeForm');
-  async function belgeKur() {
-    const U = window.UmaySertifika, V = KOK + 'varlik/', tuval = $('belgeTuval'), bildir = m => { $('belgeBildirim').textContent = m; };
-    const ist = new URLSearchParams(location.search).get('dizi');
-    const biten = diziler.filter(d => ozet(d.kimlik).tamam >= TOPLAM);
-    const secili = biten.find(d => d.kimlik === ist) || biten[0] || null;
-    $('belgeSecim').replaceChildren(...diziler.map(d => {
-      const satir = document.createElement('div'), p = document.createElement('p'), b = document.createElement('b'), o = ozet(d.kimlik), bitti = o.tamam >= TOPLAM;
-      satir.className = 'belge-satir'; b.textContent = d.ad; p.append(b, `, ${TOPLAM} bölümün ${o.tamam}${EK[o.tamam]} tamam`); satir.append(p);
-      if (!bitti || d !== secili) { const a = document.createElement('a'); a.className = 'dugme ikinci'; a.href = bitti ? '?dizi=' + d.kimlik : d.adres; a.textContent = bitti ? 'Bu sertifikayı hazırla' : 'Bölümlere git'; satir.append(a); }
-      return satir;
-    }));
-    form.hidden = !secili; $('belgeKosul').hidden = !!secili;
-    if (!secili) return;
+  // ---- katılım sertifikası (çizim: sertifika.js). Hem sertifika sayfasında hem üye panelinde aynı form kullanılır.
+  const BELGE = `<h2 id="belgeDizi"></h2><div class="ad-izgara"><div><label class="alan-ad" for="ad">Ad</label><input id="ad" maxlength="40" autocomplete="off" required></div>
+    <div><label class="alan-ad" for="soyad">Soyad</label><input id="soyad" maxlength="40" autocomplete="off" required></div></div>
+    <p class="kucuk">Ad ve soyad yalnızca bu cihazda sertifikaya yazılır. Kaydedilmez, bize gönderilmez.</p>
+    <div class="foto-alan"><label class="alan-ad" for="foto">Vesikalık fotoğraf (isteğe bağlı)</label><input id="foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="fotoNot">
+      <p class="uyari" id="fotoUyari" role="alert"></p>
+      <div class="foto-kirp" id="fotoKirp" hidden><canvas id="fotoKadraj" role="img" aria-label="Fotoğrafın kadrajı. Ok tuşlarıyla kaydırılır."></canvas>
+        <div><p class="kucuk">Fotoğrafı sürükleyerek ortalayın.</p><label class="alan-ad" for="fotoYakin">Yakınlaştır</label><input id="fotoYakin" type="range" min="1" max="4" step="0.01" value="1"><button class="metin-dugme" type="button" id="fotoKaldir">Fotoğrafı kaldır</button></div></div>
+      <p class="kucuk" id="fotoNot">Fotoğraf yalnızca bu cihazda kalır. Hiçbir yere gönderilmez ve saklanmaz, sayfayı yenileyince silinir.</p></div>
+    <div class="kaydir" id="kaydir" tabindex="0" role="region" aria-label="Sertifika"><canvas id="belgeTuval" width="3508" height="2480" role="img" aria-label="Katılım sertifikası önizlemesi"></canvas></div>
+    <button class="dugme ikinci" type="button" id="yakin">Yakından bak</button>
+    <div class="dugmeler"><button class="dugme ana" type="submit">PDF indir</button><button class="dugme ikinci" type="button" id="pngIndir">Resim indir</button></div>
+    <p class="bildirim" id="belgeBildirim" role="status"></p>`;
+  const bitenler = () => { yukle(); return diziler.filter(d => ozet(d.kimlik).tamam >= TOPLAM).map(d => d.kimlik); };
+  const bugun = () => { const g = new Date(); return [g.getFullYear(), g.getMonth() + 1, g.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
+  const cizici = () => window.UmaySertifika ? Promise.resolve() : new Promise((ok, ko) => { const k = document.createElement('script'); k.src = KOK + 'varlik/sertifika.js'; k.onload = ok; k.onerror = () => { k.remove(); ko(new Error('sertifika.js')); }; document.head.append(k); });
+  async function belgeFormu(form, secili, tarih) {
+    const yazili = ['ad', 'soyad'].map(k => $(k) ? $(k).value : '');
+    form.innerHTML = BELGE; form.hidden = false; [$('ad').value, $('soyad').value] = yazili;
+    const V = KOK + 'varlik/', tuval = $('belgeTuval'), bildir = m => { $('belgeBildirim').textContent = m; };
     $('belgeDizi').textContent = secili.ad + ' sertifikası';
     let gorsel;
-    try { gorsel = await U.yukle({gencler: V + 'umay-gencler.webp', yetiskinler: V + 'umay-yetiskinler.webp'}); }
+    try { await cizici(); gorsel = await window.UmaySertifika.yukle({gencler: V + 'umay-gencler.webp', yetiskinler: V + 'umay-yetiskinler.webp'}); }
     catch { return bildir('Sertifikanın görselleri açılamadı. Sayfayı yenileyin.'); }
-    const g = new Date(), tarih = [g.getFullYear(), g.getMonth() + 1, g.getDate()].map(x => String(x).padStart(2, '0')).join('-');
+    if (!tuval.isConnected) return;                          // beklerken başka sertifika açılmış
+    const U = window.UmaySertifika;
     const isim = () => (U.adDuzelt($('ad').value) + ' ' + U.adDuzelt($('soyad').value)).trim();
     let bekle;
     // Fotoğraf yalnız bellekte durur: gönderilmez, localStorage'a yazılmaz
@@ -296,6 +302,24 @@
     };
     $('pngIndir').onclick = () => indir('png');
   }
+  const form = $('belgeForm');
+  let hak = {}, acikBelge = '';                              // hak: {dizi: tarih}, üyelik kaydından gelir (uyelik.js)
+  function belgeKur() {
+    const ist = new URLSearchParams(location.search).get('dizi'), var_ = d => ozet(d.kimlik).tamam >= TOPLAM || !!hak[d.kimlik];
+    const biten = diziler.filter(var_), secili = biten.find(d => d.kimlik === ist) || biten[0] || null;
+    $('belgeSecim').replaceChildren(...diziler.map(d => {
+      const satir = document.createElement('div'), p = document.createElement('p'), b = document.createElement('b'), o = ozet(d.kimlik), bitti = var_(d);
+      satir.className = 'belge-satir'; b.textContent = d.ad; p.append(b, bitti ? ', sertifika hazır' : `, ${TOPLAM} bölümün ${o.tamam}${EK[o.tamam]} tamam`); satir.append(p);
+      if (!bitti || d !== secili) { const a = document.createElement('a'); a.className = 'dugme ikinci'; a.href = bitti ? '?dizi=' + d.kimlik : d.adres; a.textContent = bitti ? 'Bu sertifikayı hazırla' : 'Bölümlere git'; satir.append(a); }
+      return satir;
+    }));
+    form.hidden = !secili; $('belgeKosul').hidden = !!secili;
+    if (!secili) return;
+    const tarih = hak[secili.kimlik] || bugun(), yeni = secili.kimlik + tarih;
+    if (yeni !== acikBelge) { acikBelge = yeni; belgeFormu(form, secili, tarih); }
+  }
+  window.UmayBelge = {diziler, bitenler, ozet: d => ozet(d).tamam, toplam: TOPLAM, ac: (f, dizi, tarih) => belgeFormu(f, diziler.find(d => d.kimlik === dizi), tarih),
+    haklar: l => { hak = Object.fromEntries(l.map(x => [x.dizi, x.tarih])); if (form) belgeKur(); }};
 
   yukle(); ciz();
   if (form) belgeKur();

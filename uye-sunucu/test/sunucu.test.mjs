@@ -92,3 +92,44 @@ test('olmayan ders, uzun yorum ve yabancı site kabul edilmez', async () => {
 test('bir üye saatte en çok 10 yorum yollar', async () => {
   const a = await uyeOl('Su', 'su@ornek.com'); let son; for (let i = 0; i < 11; i++) son = (await cagir('/api/yorum', { jeton: a, v: { ders: 'gorev-cuzdan/5', metin: 'yorum ' + i } })).kod; assert.equal(son, 429);
 });
+const JPG = (h = 'A') => '/9j/' + h.repeat(400);
+test('profil resmi onaydan sonra yorumun yanında görünür, değişince yeniden onay bekler', async () => {
+  const a = await uyeOl('Nil Ak', 'nil@ornek.com'), b = await uyeOl('Oya', 'oya@ornek.com'), ders = 'gorev-cuzdan/6', c = await yonet(), y = (yol, v) => cagir('/y/' + yol, { cerez: c, kok: B, v }), oku = async j => (await cagir('/api/yorum?ders=' + ders, { jeton: j })).v;
+  for (const veri of ['<svg onload=1>', 'iVBORw0KGgo' + 'A'.repeat(400), '/9j/' + 'A'.repeat(40100), 5]) assert.equal((await cagir('/api/resim', { jeton: a, v: { veri } })).kod, 400);
+  await cagir('/api/yorum', { jeton: a, v: { ders, metin: 'resimli yorum' } }); assert.equal((await cagir('/api/resim', { jeton: a, v: { veri: JPG() } })).kod, 200);
+  const l = (await y('liste')).v, r = l.resimler.find(x => x.eposta === 'nil@ornek.com'); await y('karar', { id: l.bekliyor.find(x => x.metin === 'resimli yorum').id, durum: 'onayli' });
+  assert.deepEqual((await oku(b)).resimler, []); assert.equal((await oku(b)).yorumlar[0].resim, -1);
+  assert.equal((await y('resim', { id: r.id, zaman: r.zaman - 1, durum: 'onayli' })).kod, 409); assert.equal((await y('resim', { id: r.id, zaman: r.zaman, durum: 'onayli' })).kod, 200);
+  const g = await oku(b); assert.deepEqual([g.resimler, g.yorumlar[0].resim], [[JPG()], 0]); assert.ok(!('uye' in g.yorumlar[0]));
+  await cagir('/api/resim', { jeton: a, v: { veri: JPG('B') } }); assert.deepEqual((await oku(b)).resimler, []);
+  await y('resim', { id: r.id, durum: 'red' }); assert.deepEqual((await cagir('/api/ben', { jeton: a })).v.resim, { veri: '', durum: 'red' });
+  await cagir('/api/resim-sil', { jeton: a, v: {} }); assert.equal((await cagir('/api/ben', { jeton: a })).v.resim, null);
+});
+test('ad değişince eski yorumun adı değişmez, Google ile yeniden girince yeni ad kalır', async () => {
+  const a = await uyeOl('Mert Kaya', 'mert@ornek.com', 'm1'), ders = 'gorev-cuzdan/7'; await cagir('/api/yorum', { jeton: a, v: { ders, metin: 'eski adla' } });
+  assert.equal((await cagir('/api/ad', { jeton: a, v: { ad: ' ' } })).kod, 400); assert.equal((await cagir('/api/ad', { jeton: a, v: { ad: 'Ali Kaya' } })).v.ad, 'Ali');
+  assert.equal((await cagir('/api/yorum?ders=' + ders, { jeton: a })).v.yorumlar[0].ad, 'Mert');
+  assert.equal((await cagir('/api/ben', { jeton: await uyeOl('Mert Kaya', 'mert@ornek.com', 'm1') })).v.ad, 'Ali Kaya');
+});
+test('şifre değişince öbür cihazlar kapanır; üye yalnız kendi yorumunu siler', async () => {
+  const S = 'c'.repeat(128), Y = 'd'.repeat(128), k = { eposta: 'ece@ornek.com', sifre: S }, a = (await cagir('/api/uye', { v: { ...k, ad: 'Ece', yas: true } })).v.jeton, a2 = (await cagir('/api/gir', { v: k })).v.jeton, b = await uyeOl('Fatma', 'fatma@ornek.com');
+  assert.equal((await cagir('/api/sifre', { jeton: b, v: { eski: S, yeni: Y } })).kod, 400); assert.equal((await cagir('/api/sifre', { jeton: a, v: { eski: Y, yeni: Y } })).kod, 400);
+  assert.equal((await cagir('/api/sifre', { jeton: a, v: { eski: S, yeni: Y } })).kod, 200);
+  assert.deepEqual([(await cagir('/api/ben', { jeton: a })).kod, (await cagir('/api/ben', { jeton: a2 })).kod, (await cagir('/api/gir', { v: k })).kod, (await cagir('/api/gir', { v: { ...k, sifre: Y } })).kod], [200, 401, 400, 200]);
+  await cagir('/api/yorum', { jeton: a, v: { ders: 'gorev-cuzdan/8', metin: 'benim' } }); const say = async () => (await cagir('/api/ben', { jeton: a })).v.yorumlar, { id } = (await say())[0];
+  await cagir('/api/yorum-sil', { jeton: b, v: { id } }); assert.equal((await say()).length, 1); await cagir('/api/yorum-sil', { jeton: a, v: { id } }); assert.equal((await say()).length, 0);
+});
+test('toplu onay ve yorum yazmayı kapatma', async () => {
+  const a = await uyeOl('Gül', 'gul@ornek.com'), c = await yonet(), y = (yol, v) => cagir('/y/' + yol, { cerez: c, kok: B, v }), v = { ders: 'gorev-cuzdan/9', metin: 'toplu' };
+  await cagir('/api/yorum', { jeton: a, v }); await cagir('/api/yorum', { jeton: a, v }); const l = (await y('liste')).v, idler = l.bekliyor.filter(x => x.metin === 'toplu').map(x => x.id);
+  assert.equal((await y('karar', { idler: ['1'], durum: 'onayli' })).kod, 400); assert.equal((await y('karar', { idler, durum: 'onayli' })).kod, 200);
+  const l2 = (await y('liste')).v; assert.equal(l2.onayli.filter(x => x.metin === 'toplu').length, 2); assert.equal(l2.ozet.bekliyor, l.ozet.bekliyor - 2);
+  const id = l.uyeler.find(x => x.eposta === 'gul@ornek.com').id; await y('engel', { id, engel: true }); assert.equal((await cagir('/api/yorum', { jeton: a, v })).kod, 403);
+  await y('engel', { id, engel: false }); assert.equal((await cagir('/api/yorum', { jeton: a, v })).kod, 200);
+});
+test('sertifika bir kez işlenir, tarihi değişmez, başka üyede görünmez', async () => {
+  const a = await uyeOl('Naz', 'naz@ornek.com'), b = await uyeOl('Oğuz', 'oguz@ornek.com'), al = (j, diziler) => cagir('/api/sertifika', { jeton: j, v: { diziler } });
+  assert.equal((await al(a, ['baska'])).kod, 400); assert.equal((await al(a, 'gorev-cuzdan')).kod, 400);
+  await al(a, ['gorev-cuzdan', 'gorev-cuzdan']); const l = (await al(a, ['gorev-cuzdan'])).v.sertifikalar; assert.equal(l.length, 1); assert.match(l[0].tarih, /^\d{4}-\d\d-\d\d$/);
+  assert.deepEqual((await cagir('/api/ben', { jeton: a })).v.sertifikalar, l); assert.deepEqual((await cagir('/api/ben', { jeton: b })).v.sertifikalar, []);
+});

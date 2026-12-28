@@ -28,11 +28,14 @@
     try { if (yeni) localStorage.setItem(KAYIT, JSON.stringify(yeni)); else localStorage.removeItem(KAYIT); } catch { /* depolama kapalı */ }
     ac();
   };
+  // Bitirilen dizinin sertifikası üyeliğe işlenir: yalnız dizi ve gün gider, ad ve fotoğraf gitmez
+  const sertifikaAl = async () => (await iste('sertifika', {diziler: window.UmayBelge.bitenler()})).sertifikalar;
   const ac = () => {
     kokEl.classList.toggle('uyesiz', !uye);
     const m = $('uyeBag'); if (m) { m.dataset.yer ??= m.getAttribute('href'); m.textContent = uye ? 'Üyeliğim' : 'Giriş yap / Üye ol'; m.setAttribute('href', !uye && $('uyeKart') ? '#uyeKart' : m.dataset.yer); }
     if ($('uyelikKutu')) ciz($('uyelikKutu'));
     if (uye && ders) yorumlar();
+    if (uye && $('belgeForm')) sertifikaAl().then(window.UmayBelge.haklar, () => {});
     if (uye) document.dispatchEvent(new Event('umay-uye'));
   };
 
@@ -133,16 +136,73 @@
     } catch (x) { girisNotu = x.message; if (!uye) ['uyeKart', 'uyelikKutu'].forEach(i => $(i) && form($(i))); }
     if (!bolum && $('uyelik')) $('uyelik').scrollIntoView();
   }
-  function ciz(kutu) {
+  // ---- Üye paneli
+  const DIZI = {'gorev-cuzdan': 'Görev: Cüzdan', 'kayip-para-dosyasi': 'Kayıp Para Dosyası', 'gorev-cuzdan-2': 'Görev: Cüzdan 2', 'kayip-para-dosyasi-2': 'Kayıp Para Dosyası 2'};
+  const DURUM = {bekliyor: 'Onay bekliyor', onayli: 'Yayında', red: 'Yayınlanmadı'};
+  const yuz = (ad, veri) => veri ? yap('img', {className: 'yuz', src: 'data:image/jpeg;base64,' + veri, alt: ''}) : yap('span', {className: 'yuz', 'aria-hidden': 'true'}, [...ad][0].toLocaleUpperCase('tr'));
+  // Resim cihazda ortadan kare kırpılır ve küçültülür. Yeniden çizildiği için konum gibi gizli bilgiler de gitmez.
+  const resimHazirla = async dosya => {
+    let r; try { r = await createImageBitmap(dosya, {imageOrientation: 'from-image'}); } catch { throw new Error('Bu resim açılamadı. JPG ya da PNG bir resim seçin.'); }
+    const k = Math.min(r.width, r.height), t = yap('canvas', {width: 176, height: 176}), c = t.getContext('2d');
+    c.fillStyle = '#fff'; c.fillRect(0, 0, 176, 176); c.imageSmoothingQuality = 'high'; c.drawImage(r, (r.width - k) / 2, (r.height - k) / 2, k, k, 0, 0, 176, 176); r.close();
+    return t.toDataURL('image/jpeg', .82).split(',')[1];
+  };
+  let acikBolum = 'sertifika';
+  async function ciz(kutu, haber = '') {
+    const b = $('uyelik') && $('uyelik').querySelector('h2'); if (b) { b.dataset.ilk ??= b.textContent; b.textContent = uye ? 'Üyeliğim' : b.dataset.ilk; b.nextElementSibling.hidden = !!uye; }
     if (!uye) return form(kutu);
-    const not = yap('p', {className: 'bildirim', role: 'status'}); let an = 0;
-    const sil = yap('button', {type: 'button', className: 'metin-dugme'}, 'Üyeliğimi ve yorumlarımı sil');
-    sil.onclick = async () => {
-      if (Date.now() - an > 6000) { an = Date.now(); sil.textContent = 'Silmek için bir kez daha basın'; setTimeout(() => { sil.textContent = 'Üyeliğimi ve yorumlarımı sil'; }, 6000); return; }
-      try { await iste('sil', {}); ayarla(null); } catch (x) { if (x.kod === 401) ayarla(null); else not.textContent = x.message; }
+    const not = yap('p', {className: 'bildirim', role: 'status'}, haber), cikis = yap('button', {type: 'button', className: 'metin-dugme', onclick: async () => { try { await iste('cikis', {}); } catch { /* cihazdaki kayıt yine de silinir */ } ayarla(null); }}, 'Çıkış yap');
+    const kim = uye.jeton;
+    if (!kutu.querySelector('.panel')) kutu.replaceChildren(yap('p', {id: 'uyeHos'}, yap('b', {}, `Hoş geldiniz ${uye.ad}. `), 'Bütün dersler açık.'), cikis);
+    let ben; try { ben = await iste('ben'); } catch (x) { if (x.kod === 401) return ayarla(null); not.textContent = 'Üyelik bilgileriniz şu an yüklenemedi. Biraz sonra sayfayı yenileyin.'; if (uye) kutu.replaceChildren(yap('p', {id: 'uyeHos'}, yap('b', {}, `Hoş geldiniz ${uye.ad}. `), 'Bütün dersler açık.'), cikis, not); return; }
+    const belge = window.UmayBelge; let sertifikalar = ben.sertifikalar || [];
+    if (belge && belge.bitenler().some(d => !sertifikalar.some(x => x.dizi === d))) try { sertifikalar = await sertifikaAl(); } catch { /* bir sonraki açılışta işlenir */ }
+    if (!uye || uye.jeton !== kim) return;                   // beklerken çıkış yapılmış
+    const is = (dugme, f) => async e => {
+      if (e) e.preventDefault(); if (dugme) dugme.disabled = true; not.textContent = '';
+      try { const m = await f(); if (m) await ciz(kutu, m); } catch (x) { if (x.kod === 401) ayarla(null); else { not.textContent = x.message; not.scrollIntoView({block: 'nearest'}); } }
+      if (dugme) dugme.disabled = false;
     };
-    const cik = yap('button', {type: 'button', className: 'metin-dugme', onclick: async () => { try { await iste('cikis', {}); } catch { /* cihazdaki kayıt yine de silinir */ } ayarla(null); }}, 'Çıkış yap');
-    kutu.replaceChildren(yap('p', {id: 'uyeHos'}, yap('b', {}, `Hoş geldiniz ${uye.ad}. `), 'Bütün dersler açık.'), yap('p', {className: 'kucuk'}, `Üyelik e-postanız: ${uye.eposta}`), yap('div', {className: 'uye-dugmeler'}, cik, sil), not);
+    const dugme = (yazi, f, sinif = 'dugme ikinci') => { const d = yap('button', {type: 'button', className: sinif}, yazi); d.onclick = is(d, f); return d; };
+    const bolme = (ad, baslik, ...ic) => { const d = yap('details', {open: acikBolum === ad}, yap('summary', {}, baslik), yap('div', {className: 'panel-ic'}, ...ic)); d.addEventListener('toggle', () => { if (d.open) acikBolum = ad; else if (acikBolum === ad) acikBolum = ''; }); return d; };
+    const alan = (id, ad, oz) => { const g = yap('input', {id, ...oz}); return [g, yap('div', {className: 'alan'}, yap('label', {className: 'alan-ad', htmlFor: id}, ad), g)]; };
+    const kaydet = (yazi, f, ...ic) => { const d = yap('button', {className: 'dugme ana', type: 'submit'}, yazi), fo = yap('form', {className: 'uye-form', noValidate: true}, ...ic, d); fo.onsubmit = is(d, f); return fo; };
+
+    const r = ben.resim, dosya = yap('input', {type: 'file', accept: 'image/*', id: 'uyeResim', className: 'gizli-dosya'});
+    dosya.onchange = is(null, async () => { const d = dosya.files[0]; dosya.value = ''; if (!d) return ''; await iste('resim', {veri: await resimHazirla(d)}); return 'Resminiz kaydedildi. Onaylanınca yorumlarınızın yanında görünecek.'; });
+    const resimYazi = !r ? 'İsteğe bağlı. Onaylanınca yorumlarınızın yanında görünür. Çocuk fotoğrafı koymayın.' : {bekliyor: 'Resminiz onay bekliyor. Şimdilik yalnız siz görüyorsunuz.', onayli: 'Resminiz yorumlarınızın yanında görünüyor.', red: 'Son resminiz uygun bulunmadı. Başka bir resim seçebilirsiniz.'}[r.durum];
+    const belgeForm = yap('form', {className: 'panel-belge', noValidate: true, hidden: true});
+    const sertifikaSatir = d => {
+      const x = sertifikalar.find(y => y.dizi === d.kimlik), n = belge.ozet(d.kimlik);
+      const ac = x && yap('button', {type: 'button', className: 'dugme ikinci', onclick: () => { satir.after(belgeForm); belge.ac(belgeForm, d.kimlik, x.tarih); const p = ben.ad.trim().split(/\s+/), [a, b] = belgeForm.querySelectorAll('#ad,#soyad'); if (!a.value && !b.value) { b.value = p.length > 1 ? p.pop() : ''; a.value = p.join(' '); } belgeForm.scrollIntoView({block: 'start'}); a.focus({preventScroll: true}); }}, 'Sertifikayı indir');
+      const satir = yap('div', {className: 'sertifika-satir'}, yap('div', {}, yap('p', {}, yap('b', {}, d.ad)), yap('p', {className: 'kucuk'}, x ? `Kazandınız. Tarih: ${gun(x.tarih + 'T12:00')}` : `${belge.toplam} bölümden ${n} tamam. Hepsi bitince sertifikanız burada açılır.`)), x ? ac : yap('a', {className: 'metin-bag', href: d.adres}, n ? 'Devam edin' : 'Diziye başlayın'));
+      return satir;
+    };
+    const [ad, adSatir] = alan('panelAd', 'Adınız', {autocomplete: 'name', maxLength: 80, value: ben.ad});
+    const adForm = kaydet('Adı kaydet', async () => { if (!ad.value.trim()) { ad.focus(); throw new Error('Adınızı yazın.'); } const y = await iste('ad', {ad: ad.value}); uye = {...uye, ad: y.ad}; try { localStorage.setItem(KAYIT, JSON.stringify(uye)); } catch { /* depolama kapalı */ } return 'Adınız değişti.'; }, adSatir, yap('p', {className: 'kucuk'}, 'Yorumlarda yalnız ilk adınız görünür. Eski yorumlarınız eski adınızla kalır.'));
+    const [eski, eskiSatir] = alan('panelEski', 'Şu anki şifreniz', {type: 'password', autocomplete: 'current-password', maxLength: 200}), [yeni, yeniSatir] = alan('panelYeni', 'Yeni şifre (en az 8 karakter)', {type: 'password', autocomplete: 'new-password', maxLength: 200});
+    const sifreForm = () => kaydet('Şifreyi değiştir', async () => {
+      if (!eski.value) { eski.focus(); throw new Error('Şu anki şifrenizi yazın.'); } if (yeni.value.length < 8) { yeni.focus(); throw new Error('Yeni şifre en az 8 karakter olmalı.'); }
+      const e = duzelt(ben.eposta), [a, b] = await Promise.all([sifreIsle(e, eski.value), sifreIsle(e, yeni.value)]); await iste('sifre', {eski: a, yeni: b}); return 'Şifreniz değişti. Öbür cihazlardaki girişler kapandı.';
+    }, yap('input', {type: 'email', autocomplete: 'username', value: ben.eposta, readOnly: true, hidden: true}), eskiSatir, yeniSatir);
+    const yorumSatir = y => { let an = 0; const d = yap('button', {type: 'button', className: 'metin-dugme'}, 'Yorumu sil');
+      d.onclick = () => { if (Date.now() - an > 6000) { an = Date.now(); d.textContent = 'Silmek için bir kez daha basın'; setTimeout(() => { d.textContent = 'Yorumu sil'; }, 6000); return; } is(d, async () => { await iste('yorum-sil', {id: y.id}); return 'Yorumunuz silindi.'; })(); };
+      const [dizi, no] = y.ders.split('/'); return yap('li', {}, yap('p', {className: 'kucuk'}, yap('b', {}, `${DIZI[dizi] || dizi}, ${no}. bölüm`), ` · ${gun(y.zaman)} · ${DURUM[y.durum]}`), yap('p', {className: 'yorum-metin'}, y.metin), d); };
+    const son = yap('div', {className: 'iptal', hidden: true}, yap('p', {}, yap('b', {}, 'Emin misiniz? Bu işlem geri alınamaz.')),
+      yap('div', {className: 'dugmeler'}, dugme('Evet, üyeliğimi iptal et', async () => { await iste('sil', {}); acikBolum = ''; girisNotu = ''; ayarla(null); kutu.prepend(yap('p', {className: 'bildirim', role: 'status'}, 'Üyeliğiniz iptal edildi, bilgileriniz silindi.')); }, 'dugme tehlike'), yap('button', {type: 'button', className: 'dugme ikinci', onclick: () => { son.hidden = true; iptal.hidden = false; iptal.focus(); }}, 'Vazgeç')));
+    const iptal = yap('button', {type: 'button', className: 'dugme ikinci', onclick: () => { son.hidden = false; iptal.hidden = true; son.querySelector('.ikinci').focus(); }}, 'Üyeliğimi iptal et');
+
+    kutu.replaceChildren(yap('div', {className: 'panel'},
+      yap('div', {className: 'panel-bas'}, yuz(ben.ad, r && r.veri), yap('div', {}, yap('p', {className: 'panel-ad'}, ben.ad), yap('p', {className: 'kucuk'}, ben.eposta), yap('p', {className: 'kucuk'}, `${ben.sifreli ? 'E-posta ve şifreyle' : 'Google ile'} giriyorsunuz. Üyelik tarihi: ${gun(ben.zaman)}`))),
+      yap('div', {className: 'panel-resim'}, dosya, yap('label', {className: 'dugme ikinci', htmlFor: 'uyeResim'}, r && r.veri ? 'Resmi değiştir' : 'Profil resmi ekle'), ...(r && r.veri ? [dugme('Resmi kaldır', async () => { await iste('resim-sil', {}); return 'Resminiz kaldırıldı.'; }, 'metin-dugme')] : []), yap('p', {className: 'kucuk'}, resimYazi)),
+      not,
+      ...(belge ? [bolme('sertifika', `Sertifikalarım (${sertifikalar.length})`, yap('p', {}, 'Fotoğraflı ya da fotoğrafsız hazırlayıp PDF veya resim olarak indirebilirsiniz.'), ...belge.diziler.map(sertifikaSatir))] : []),
+      bolme('yorum', `Yorumlarım (${ben.yorumlar.length})`, ben.yorumlar.length ? yap('ul', {className: 'yorum-liste'}, ...ben.yorumlar.map(yorumSatir)) : yap('p', {}, 'Henüz yorum yazmadınız. Derslerin altından yazabilirsiniz.')),
+      bolme('ad', 'Adımı değiştir', adForm),
+      ...(ben.sifreli ? [bolme('sifre', 'Şifremi değiştir', sifreForm())] : []),
+      bolme('iptal', 'Üyeliğimi iptal et', yap('p', {}, 'Adınız, e-postanız, profil resminiz, bütün yorumlarınız ve sertifika kayıtlarınız silinir. İndirdiğiniz sertifikalar sizde kalır. İsterseniz sonra yeniden ücretsiz üye olabilirsiniz.'), iptal, son),
+      cikis));
+    if (haber) not.scrollIntoView({block: 'nearest'});
   }
 
   // ---- yorumlar
@@ -150,8 +210,8 @@
   async function yorumlar() {
     const l = $('yorumListe'); if (!l) return;
     try {
-      const {yorumlar: y} = await iste('yorum?ders=' + ders);
-      l.replaceChildren(...(y.length ? y.map(x => yap('li', {}, yap('p', {className: 'kucuk'}, yap('b', {}, x.ad), ' · ' + gun(x.zaman) + (x.bekliyor ? ' · Onay bekliyor' : '')), yap('p', {className: 'yorum-metin'}, x.metin))) : [yap('li', {className: 'kucuk'}, 'Henüz yorum yok.')]));
+      const {yorumlar: y, resimler = []} = await iste('yorum?ders=' + ders);
+      l.replaceChildren(...(y.length ? y.map(x => yap('li', {className: 'yuzlu'}, yuz(x.ad, resimler[x.resim]), yap('div', {}, yap('p', {className: 'kucuk'}, yap('b', {}, x.ad), ' · ' + gun(x.zaman) + (x.bekliyor ? ' · Onay bekliyor' : '')), yap('p', {className: 'yorum-metin'}, x.metin)))) : [yap('li', {className: 'kucuk'}, 'Henüz yorum yok.')]));
     } catch (x) {
       if (x.kod === 401) return ayarla(null);                // üyelik silinmiş
       l.replaceChildren(yap('li', {className: 'kucuk'}, 'Yorumlar şu an yüklenemedi.'));
