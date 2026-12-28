@@ -1,5 +1,5 @@
 // Umay Akademi: ilerleme, mini test, ilerleme kodu ve katılım sertifikası.
-// Her şey ziyaretçinin cihazında (localStorage) kalır, hiçbir yere gönderilmez.
+// Buradaki her şey ziyaretçinin cihazında (localStorage) kalır, hiçbir yere gönderilmez. Üyelik ve yorumlar: uyelik.js
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -185,7 +185,9 @@
       const sor = not.textContent;
       $('ytGoster').onclick = () => { izin(true); yukle(); };
       kapat.onclick = () => { izin(false); temizle(); window.onYouTubeIframeAPIReady = () => {}; kutu.replaceChildren(...kapak); not.textContent = sor; kapat.hidden = true; $('ytGoster').focus(); };
-      if (izin()) yukle();
+      // üyelik kapısı kapalıyken YouTube'a bağlanılmaz (varlik/uyelik.js)
+      const baslat = () => { if (izin() && !oynatici && !document.documentElement.classList.contains('uyesiz')) yukle(); };
+      baslat(); document.addEventListener('umay-uye', baslat, {once: true});
     }
 
     const sorular = [...document.querySelectorAll('.soru')], sonuc = $('testSonuc');
