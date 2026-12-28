@@ -19,7 +19,7 @@ before(async () => {
 });
 after(() => { sahte.close(); try { process.kill(-s.pid); } catch { /* kapanmış */ } });
 const cagir = async (yol, { v, jeton, cerez, kok = KOK } = {}) => { const r = await fetch(B + yol, { method: v ? 'POST' : 'GET', headers: { origin: kok, ...(v ? { 'content-type': 'application/json' } : {}), ...(jeton ? { authorization: 'Bearer ' + jeton } : {}), ...(cerez ? { cookie: cerez } : {}) }, body: v && JSON.stringify(v) }); return { kod: r.status, v: await r.json(), h: r.headers }; };
-const basla = async (d = '/', o = ozet('anahtar')) => { const r = await fetch(`${B}/google/basla?yas=1&d=${encodeURIComponent(d)}&o=${o}`, { redirect: 'manual' }); return { kod: r.status, g: r.headers.get('location') && new URL(r.headers.get('location')), cerez: (r.headers.get('set-cookie') || '').split(';')[0] }; };
+const basla = async (d = '/', o = ozet('anahtar'), yas = 1) => { const r = await fetch(`${B}/google/basla?yas=${yas}&d=${encodeURIComponent(d)}&o=${o}`, { redirect: 'manual' }); return { kod: r.status, g: r.headers.get('location') && new URL(r.headers.get('location')), cerez: (r.headers.get('set-cookie') || '').split(';')[0] }; };
 const don = async (b, cerez = b.cerez) => (await fetch(`${B}/google/don?code=x&state=${b.g.searchParams.get('state')}`, { redirect: 'manual', headers: { cookie: cerez } })).headers.get('location');
 const google = async (k, d) => { const b = await basla(d); kimlik = { nonce: b.g.searchParams.get('nonce'), sinama: b.g.searchParams.get('code_challenge'), ...k }; return { b, yer: await don(b) }; };
 const uyeOl = async (name, email, sub = email) => { const { yer } = await google({ sub, email, name, given_name: name.split(' ')[0] }); return (await cagir('/api/giris', { v: { kod: yer.split('=')[1], anahtar: 'anahtar' } })).v.jeton; };
@@ -35,6 +35,10 @@ test('başka siteye dönüş, yaş onaysız başlangıç, çerezsiz ve tekrarlan
   assert.equal((await fetch(`${B}/google/basla?o=${ozet('a')}`, { redirect: 'manual' })).status, 400);
   const b = await basla(); kimlik = { sub: '2', email: 'c@ornek.com', nonce: b.g.searchParams.get('nonce'), sinama: b.g.searchParams.get('code_challenge') };
   assert.match(await don(b, 'x=1'), /giris=hata$/); assert.match(await don(b), /giris=hata$/);
+});
+test('giriş yap yolu yeni üyelik açmaz, var olanı açar', async () => {
+  const gir = async () => { const b = await basla('/', undefined, 0); kimlik = { sub: 'g9', email: 'g9@ornek.com', name: 'Su', nonce: b.g.searchParams.get('nonce'), sinama: b.g.searchParams.get('code_challenge') }; return don(b); };
+  assert.match(await gir(), /giris=yok$/); await uyeOl('Su', 'g9@ornek.com', 'g9'); assert.match(await gir(), /giris=[0-9a-f]{64}$/);
 });
 test('uymayan kimlik kabul edilmez', async () => {
   for (const k of [{ aud: 'baska' }, { nonce: 'baska' }, { iss: 'https://kotu.com' }, { exp: 1 }, { email_verified: false }]) assert.match((await google({ sub: '3', email: 'd@ornek.com', name: 'D', ...k })).yer, /giris=hata$/);

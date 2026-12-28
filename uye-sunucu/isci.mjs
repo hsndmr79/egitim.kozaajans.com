@@ -161,11 +161,11 @@ export class Kayit extends DurableObject {
     const adres = yerel && this.env.GOOGLE_DENEME ? { giris: this.env.GOOGLE_DENEME + '/giris', jeton: this.env.GOOGLE_DENEME + '/jeton' } : GOOGLE;
     const cerezAd = (yerel ? '' : '__Host-') + 'akademi-g', cerez = d => `${cerezAd}=${d}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${d ? GIRIS_SURE / 1000 : 0}${yerel ? '' : '; Secure'}`;
     if (is === 'basla') {
-      const d = u.searchParams.get('d') || '/', o = u.searchParams.get('o') || '';
+      const d = u.searchParams.get('d') || '/', o = u.searchParams.get('o') || '', yas = u.searchParams.get('yas');
       if (!id || !gizli) return hata(503, 'Google girişi henüz ayarlanmadı.');
-      if (!/^\/(?!\/)[\w/-]*$/.test(d) || !/^[0-9a-f]{64}$/.test(o) || u.searchParams.get('yas') !== '1') return hata(400, 'Okunamadı.');
+      if (!/^\/(?!\/)[\w/-]*$/.test(d) || !/^[0-9a-f]{64}$/.test(o) || !['0', '1'].includes(yas)) return hata(400, 'Okunamadı.');
       if (this.doldu('giris-g ' + ip, 120)) return hata(429, 'Çok fazla deneme oldu. Bir saat sonra yeniden dene.');
-      const durum = rastgele(), nonce = rastgele(), dogrula = rastgele(); await this.geciciKoy('durum ' + durum, { d, o, nonce, dogrula });
+      const durum = rastgele(), nonce = rastgele(), dogrula = rastgele(); await this.geciciKoy('durum ' + durum, { d, o, yas, nonce, dogrula });
       const g = new URL(adres.giris);
       for (const [a, b] of Object.entries({ client_id: id, redirect_uri: u.origin + '/google/don', response_type: 'code', scope: 'openid email profile', state: durum, nonce, code_challenge: b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(dogrula))), code_challenge_method: 'S256', prompt: 'select_account', hl: 'tr' })) g.searchParams.set(a, b);
       return git(g, cerez(durum));
@@ -181,7 +181,9 @@ export class Kayit extends DurableObject {
       const k = jwtOku((await r.json()).id_token);
       if (k.aud !== id || !['https://accounts.google.com', 'accounts.google.com'].includes(k.iss) || k.nonce !== x.nonce || k.exp * 1000 < Date.now() || !k.sub || !k.email || k.email_verified !== true) throw new Error('kimlik uymuyor');
       const eposta = tekSatir(k.email).toLowerCase().slice(0, 200), ad = [...(tekSatir(k.name) || eposta.split('@')[0])].slice(0, 80).join(''), ilkad = [...(tekSatir(k.given_name) || ad.split(' ')[0])].slice(0, 40).join(''), an = Date.now();
-      const uye = this.hepsi('INSERT INTO uye(kimlik, ad, ilkad, eposta, zaman, son) VALUES(?,?,?,?,?,?) ON CONFLICT(kimlik) DO UPDATE SET ad = excluded.ad, ilkad = excluded.ilkad, eposta = excluded.eposta, son = excluded.son RETURNING id', await ozet('google/' + k.sub), ad, ilkad, eposta, an, an)[0].id;
+      // Giriş yap sekmesinden gelen yeni hesap, yaş onayı olmadan üye yapılmaz
+      const kimlik = await ozet('google/' + k.sub); if (x.yas !== '1' && !this.hepsi('SELECT 1 FROM uye WHERE kimlik = ?', kimlik).length) return don('yok');
+      const uye = this.hepsi('INSERT INTO uye(kimlik, ad, ilkad, eposta, zaman, son) VALUES(?,?,?,?,?,?) ON CONFLICT(kimlik) DO UPDATE SET ad = excluded.ad, ilkad = excluded.ilkad, eposta = excluded.eposta, son = excluded.son RETURNING id', kimlik, ad, ilkad, eposta, an, an)[0].id;
       const kod = rastgele(); await this.geciciKoy('kod ' + kod, { uye, o: x.o });
       return don(kod);
     } catch (e) { console.error(JSON.stringify({ message: 'google girişi', hata: String(e?.message || e).slice(0, 200) })); return don('hata'); }

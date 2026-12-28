@@ -23,13 +23,13 @@
     return v;
   };
   const ayarla = yeni => {
-    uye = yeni;
+    uye = yeni; if (!yeni) sonKip = 'gir';
     try { if (yeni) localStorage.setItem(KAYIT, JSON.stringify(yeni)); else localStorage.removeItem(KAYIT); } catch { /* depolama kapalı */ }
     ac();
   };
   const ac = () => {
     kokEl.classList.toggle('uyesiz', !uye);
-    const m = $('uyeBag'); if (m) m.textContent = uye ? 'Üyeliğim' : 'Üye ol';
+    const m = $('uyeBag'); if (m) { m.dataset.yer ??= m.getAttribute('href'); m.textContent = uye ? 'Üyeliğim' : 'Giriş yap / Üye ol'; m.setAttribute('href', !uye && $('uyeKart') ? '#uyeKart' : m.dataset.yer); }
     if ($('uyelikKutu')) ciz($('uyelikKutu'));
     if (uye && ders) yorumlar();
     if (uye) document.dispatchEvent(new Event('umay-uye'));
@@ -40,16 +40,15 @@
   // Instagram, TikTok gibi uygulamaların içindeki tarayıcıda Google girişi çalışmaz
   const icTarayici = /Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance|TikTok|Snapchat|Line\/|; wv\)/i.test(navigator.userAgent), android = /Android/i.test(navigator.userAgent);
   const onalti = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-  let girisNotu = '';
+  let girisNotu = '', sonKip = 'uye';
   // Şifre siteden çıkmaz: tarayıcıda PBKDF2 ile işlenir, sunucuya yalnız sonucu gider. Tur sayısı ya da tuz değişirse eski şifreler açılmaz.
   const sifreIsle = async (eposta, sifre) => {
     const m = x => new TextEncoder().encode(x.normalize('NFC')), k = await crypto.subtle.importKey('raw', m(sifre), 'PBKDF2', false, ['deriveBits']);
     return onalti(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-512', salt: m('umay-akademi/' + eposta), iterations: 300000}, k, 512));
   };
   const duzelt = x => x.normalize('NFC').trim().toLowerCase();
-  // kip: ilk (seçim), uye (e-postayla üye ol), gir (giriş), yeni (yenileme bağlantısı; veri: {kod, eposta})
-  function form(kutu, kip = 'ilk', veri) {
-    const gec = k => { girisNotu = ''; form(kutu, k); const i = kutu.querySelector('input:not([type=checkbox])'); if (i) i.focus(); };
+  // kip: uye (üye ol), gir (giriş yap), yeni (yenileme bağlantısı; veri: {kod, eposta})
+  function form(kutu, kip = sonKip, veri) {
     const alan = (id, ad, oz) => { const g = yap('input', {id, required: true, ...oz}); return [g, yap('div', {className: 'alan'}, yap('label', {className: 'alan-ad', htmlFor: id}, ad), g)]; };
     const metinDugme = (yazi, onclick) => yap('button', {type: 'button', className: 'metin-dugme', onclick}, yazi);
     const yas = yap('input', {type: 'checkbox', id: 'uyeYas'}), not = yap('p', {className: 'uyari', role: 'alert'}, girisNotu);
@@ -58,8 +57,8 @@
     const yanlis = (g, yazi) => { g.setAttribute('aria-invalid', 'true'); not.textContent = yazi; g.focus(); return false; };
     const yasTamam = () => yas.checked || yanlis(yas, s('Devam etmek için yaş kutusunu işaretle.', 'Devam etmek için yaş kutusunu işaretleyin.'));
     const f = yap('form', {className: 'uye-form', noValidate: true});
-    const gonder = (dugme, denetle, is) => { f.onsubmit = async e => {
-      e.preventDefault(); not.textContent = ''; f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+    const calistir = async (dugme, denetle, is) => {
+      dugme.before(not); not.textContent = ''; f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
       if (!denetle()) return;
       dugme.disabled = true;
       try { await is(); }
@@ -69,26 +68,27 @@
         if (x.ag && bolum && !f.querySelector('.yine')) not.after(yap('button', {type: 'button', className: 'dugme ikinci yine', onclick: () => { kokEl.classList.remove('uyesiz'); document.dispatchEvent(new Event('umay-uye')); }}, s('Dersi şimdilik üyeliksiz izle', 'Dersi şimdilik üyeliksiz izleyin')));
       }
       dugme.disabled = false;
-    }; };
+    };
     kutu.replaceChildren(f);
 
-    if (kip === 'ilk') {
-      const eposta = yap('button', {type: 'button', className: 'dugme ikinci', onclick: () => gec('uye')}, 'E-posta ile üye ol'), gir = metinDugme('E-posta üyeliğim var, giriş yap', () => gec('gir'));
+    if (kip !== 'yeni') {
+      sonKip = kip;
+      const sekme = (k, ad) => yap('button', {type: 'button', 'aria-pressed': String(k === kip), onclick: () => { if (k === kip) return; girisNotu = ''; form(kutu, k); kutu.querySelector('.sekmeler [aria-pressed=true]').focus(); }}, ad);
+      f.append(yap('div', {className: 'sekmeler', role: 'group', 'aria-label': 'Üyelik'}, sekme('gir', 'Giriş yap'), sekme('uye', 'Üye ol')));
+      if (kip === 'uye') f.append(yasSatir);
       if (icTarayici) {
-        const adres = location.href.split('#')[0];
-        f.append(yap('p', {}, s("Google girişi bu uygulamanın içinde çalışmaz. E-posta ile üye ol ya da sayfayı Chrome veya Safari'de aç.", "Google girişi bu uygulamanın içinde çalışmaz. E-posta ile üye olun ya da sayfayı Chrome veya Safari'de açın.")), eposta,
-          ...(android ? [yap('a', {className: 'dugme ikinci', href: `intent://${adres.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`}, "Chrome'da aç")] : []), gir, not, alt);
-        return;
+        f.append(yap('p', {className: 'kucuk'}, s("Google girişi bu uygulamanın içinde çalışmaz. E-postanla devam et ya da sayfayı Chrome veya Safari'de aç.", "Google girişi bu uygulamanın içinde çalışmaz. E-postanızla devam edin ya da sayfayı Chrome veya Safari'de açın.")),
+          ...(android ? [yap('a', {className: 'dugme ikinci', href: `intent://${location.href.split('#')[0].replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`}, "Chrome'da aç")] : []));
+      } else {
+        const g = yap('button', {className: 'dugme google', type: 'button'}, yap('img', {src: KOK + 'varlik/google.svg', alt: '', width: 22, height: 22}), kip === 'uye' ? 'Google ile üye ol' : 'Google ile giriş yap');
+        g.onclick = () => calistir(g, () => kip === 'gir' || yasTamam(), async () => {
+          if (!(await iste('durum')).google) throw new Error(s('Google girişi şu an çalışmıyor. E-postanla devam et.', 'Google girişi şu an çalışmıyor. E-postanızla devam edin.'));
+          const anahtar = onalti(crypto.getRandomValues(new Uint8Array(32))); sessionStorage.setItem(ANAHTAR, anahtar);
+          const o = onalti(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(anahtar)));
+          git(`${SUNUCU}/google/basla?yas=${kip === 'uye' ? 1 : 0}&o=${o}&d=${encodeURIComponent(location.pathname)}`);
+        });
+        f.append(not, g, yap('p', {className: 'yada'}, 'ya da e-posta ile'));
       }
-      const dugme = yap('button', {className: 'dugme google', type: 'submit'}, yap('img', {src: KOK + 'varlik/google.svg', alt: '', width: 22, height: 22}), 'Google ile devam et');
-      f.append(yasSatir, not, dugme, yap('p', {className: 'kucuk yada'}, s('Google hesabın yoksa', 'Google hesabınız yoksa')), eposta, gir, alt);
-      gonder(dugme, yasTamam, async () => {
-        if (!(await iste('durum')).google) throw new Error(s('Google girişi şu an çalışmıyor. E-posta ile üye ol.', 'Google girişi şu an çalışmıyor. E-posta ile üye olun.'));
-        const anahtar = onalti(crypto.getRandomValues(new Uint8Array(32))); sessionStorage.setItem(ANAHTAR, anahtar);
-        const o = onalti(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(anahtar)));
-        git(`${SUNUCU}/google/basla?yas=1&o=${o}&d=${encodeURIComponent(location.pathname)}`);
-      });
-      return;
     }
 
     const yeniSifre = kip !== 'gir';
@@ -97,10 +97,10 @@
     const [si, siSatir] = alan('uyeSifre', yeniSifre ? s('Şifre belirle (en az 8 karakter)', 'Şifre belirleyin (en az 8 karakter)') : 'Şifre', {type: 'password', autocomplete: yeniSifre ? 'new-password' : 'current-password', maxLength: 200});
     const goster = metinDugme('Şifreyi göster', () => { const ac = si.type === 'password'; si.type = ac ? 'text' : 'password'; goster.textContent = ac ? 'Şifreyi gizle' : 'Şifreyi göster'; }); siSatir.append(goster);
     const dugme = yap('button', {className: 'dugme ana', type: 'submit'}, kip === 'uye' ? 'Üye ol' : kip === 'gir' ? 'Giriş yap' : 'Şifreyi değiştir');
-    f.append(...(kip === 'uye' ? [adSatir] : []), epSatir, siSatir, ...(kip === 'uye' ? [yasSatir] : []), not, dugme);
+    f.append(...(kip === 'uye' ? [adSatir] : []), epSatir, siSatir, dugme); if (!not.isConnected) dugme.before(not);
     if (kip === 'gir') f.append(yap('p', {className: 'kucuk'}, s('Şifreni unuttuysan üye olduğun e-postadan ', 'Şifrenizi unuttuysanız üye olduğunuz e-postadan '), yap('a', {href: 'mailto:bilgi@kozaajans.com?subject=' + encodeURIComponent('Umay Akademi şifre yenileme')}, 'bilgi@kozaajans.com'), s(' adresine yaz, yenileme bağlantısı yollayalım.', ' adresine yazın, yenileme bağlantısı yollayalım.')));
-    f.append(...(veri ? [] : [metinDugme('Geri', () => gec('ilk'))]), ...(kip === 'uye' ? [alt] : []));
-    gonder(dugme, () => {
+    if (kip === 'uye') f.append(alt);
+    f.onsubmit = e => { e.preventDefault(); calistir(dugme, () => {
       if (kip === 'uye' && !ad.value.trim()) return yanlis(ad, s('Adını yaz.', 'Adınızı yazın.'));
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ep.value.trim())) return yanlis(ep, s('E-posta adresini kontrol et.', 'E-posta adresinizi kontrol edin.'));
       if (!si.value) return yanlis(si, s('Şifreni yaz.', 'Şifrenizi yazın.'));
@@ -111,7 +111,7 @@
       const y = await (kip === 'uye' ? iste('uye', {ad: ad.value, eposta, sifre, yas: true}) : kip === 'gir' ? iste('gir', {eposta, sifre}) : iste('yenile', {kod: veri.kod, sifre}));
       girisNotu = ''; ayarla({jeton: y.jeton, ad: y.ad, eposta: y.eposta});
       if ($('uyeKart')) form($('uyeKart'));                  // çıkış yapılırsa şifre alanda kalmasın
-    });
+    }); };
   }
   async function donus() {
     const m = /^#(giris|sifre)=(\w+)$/.exec(location.hash); if (!m) return;
@@ -123,6 +123,7 @@
     }
     try {
       if (m[2] === 'iptal') throw new Error('Google girişi yarıda kaldı.');
+      if (m[2] === 'yok') { sonKip = 'uye'; throw new Error('Bu Google hesabıyla üyelik yok. ' + s('Yaş kutusunu işaretleyip üye ol.', 'Yaş kutusunu işaretleyip üye olun.')); }
       if (m[2] === 'hata') throw new Error('Google girişi tamamlanamadı. Yeniden ' + s('dene.', 'deneyin.'));
       const anahtar = sessionStorage.getItem(ANAHTAR); sessionStorage.removeItem(ANAHTAR);
       const y = await iste('giris', {kod: m[2], anahtar});
