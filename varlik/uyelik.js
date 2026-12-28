@@ -1,7 +1,8 @@
 // Umay Akademi: ücretsiz üyelik ve ders yorumları. Sunucu: uye-sunucu/
 (() => {
   'use strict';
-  const SUNUCU = window.UMAY_SUNUCU || '';                 // yayında Cloudflare adresi buraya yazılır
+  const SUNUCU = window.UMAY_SUNUCU || 'https://umay-akademi-uyelik.umayablam.workers.dev';
+  const GOOGLE_ACIK = window.UMAY_GOOGLE ?? false;         // Google Cloud kurulumu bitince true olur
   const KAYIT = 'umayAkademiUye', kokEl = document.documentElement;
   const $ = id => document.getElementById(id);
   const yap = (ad, ozellik = {}, ...ic) => { const e = document.createElement(ad); for (const [k, v] of Object.entries(ozellik)) k in e && k !== 'list' ? e[k] = v : e.setAttribute(k, v); e.append(...ic); return e; };
@@ -76,7 +77,8 @@
       const sekme = (k, ad) => yap('button', {type: 'button', 'aria-pressed': String(k === kip), onclick: () => { if (k === kip) return; girisNotu = ''; form(kutu, k); kutu.querySelector('.sekmeler [aria-pressed=true]').focus(); }}, ad);
       f.append(yap('div', {className: 'sekmeler', role: 'group', 'aria-label': 'Üyelik'}, sekme('gir', 'Giriş yap'), sekme('uye', 'Üye ol')));
       if (kip === 'uye') f.append(yasSatir);
-      if (icTarayici) {
+      if (!GOOGLE_ACIK) { /* yalnız e-posta */ }
+      else if (icTarayici) {
         f.append(yap('p', {className: 'kucuk'}, s("Google girişi bu uygulamanın içinde çalışmaz. E-postanla devam et ya da sayfayı Chrome veya Safari'de aç.", "Google girişi bu uygulamanın içinde çalışmaz. E-postanızla devam edin ya da sayfayı Chrome veya Safari'de açın.")),
           ...(android ? [yap('a', {className: 'dugme ikinci', href: `intent://${location.href.split('#')[0].replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`}, "Chrome'da aç")] : []));
       } else {
