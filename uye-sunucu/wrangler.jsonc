@@ -5,6 +5,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "keep_vars": true,
+  "vars": { "GOOGLE_ID": "297419782086-26huq980dajve1p03uad8ob7duku5a6u.apps.googleusercontent.com" },
   "observability": { "enabled": true, "logs": { "invocation_logs": false } },
   "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
   "durable_objects": { "bindings": [{ "name": "KAYIT", "class_name": "Kayit" }] },
