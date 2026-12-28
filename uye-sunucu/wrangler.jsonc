@@ -1,0 +1,12 @@
+{
+  "name": "umay-akademi-uyelik",
+  "main": "isci.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "durable_objects": { "bindings": [{ "name": "KAYIT", "class_name": "Kayit" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Kayit"] }]
+}
