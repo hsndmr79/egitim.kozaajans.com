@@ -43,7 +43,7 @@
     const f = yap('form', {className: 'uye-form', noValidate: true},
       yap('div', {}, yap('label', {className: 'alan-ad', htmlFor: 'uyeAd'}, s('Adın', 'Adınız')), ad),
       yap('div', {}, yap('label', {className: 'alan-ad', htmlFor: 'uyeEposta'}, s('E-postan', 'E-postanız')), eposta), web,
-      yap('label', {className: 'onay'}, yas, yap('span', {}, s('18 yaşında ya da daha büyüğüm. Küçüksen üyeliği annen, baban ya da velin açsın.', '18 yaşında ya da daha büyüğüm. Küçükseniz üyeliği veliniz açsın.'))),
+      yap('label', {className: 'onay'}, yas, yap('span', {}, '18 yaşından büyüğüm. Çocuklar üye olmaz, dersleri anne baba izniyle izler.')),
       not, dugme,
       yap('p', {className: 'kucuk'}, s('Bilgilerini neden aldığımız ', 'Bilgilerinizi neden aldığımız '), yap('a', {href: METIN}, 'üyelik aydınlatma metninde'), ' yazıyor. Reklam e-postası göndermeyiz.'));
     f.onsubmit = async e => {
