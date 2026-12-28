@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const SUNUCU = window.UMAY_SUNUCU || 'https://umay-akademi-uyelik.umayablam.workers.dev';
-  const GOOGLE_ACIK = window.UMAY_GOOGLE ?? false;         // Google Cloud kurulumu bitince true olur
+  const GOOGLE_ACIK = window.UMAY_GOOGLE ?? true;          // false olursa Google düğmesi gizlenir
   const KAYIT = 'umayAkademiUye', kokEl = document.documentElement;
   const $ = id => document.getElementById(id);
   const yap = (ad, ozellik = {}, ...ic) => { const e = document.createElement(ad); for (const [k, v] of Object.entries(ozellik)) k in e && k !== 'list' ? e[k] = v : e.setAttribute(k, v); e.append(...ic); return e; };
