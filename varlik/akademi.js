@@ -4,10 +4,13 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const oku = id => { const el = $(id); return el ? JSON.parse(el.textContent) : null; };
-  const ANAHTAR = 'umayAkademi', NOTLAR = 'umayAkademiNot', YT_IZIN = 'umayAkademiYoutube', TOPLAM = 10, GECME = 3, ESIK = [0, 300, 600, 900];
+  const ANAHTAR = 'umayAkademi', NOTLAR = 'umayAkademiNot', YT_IZIN = 'umayAkademiYoutube', SON = 'umayAkademiSon', ESIK = [0, 300, 600, 900];
   const KOK = new URL('..', document.currentScript.src).href;   // sitenin kökü: alt alan adında /, bilgisayarda /akademi/
   const SERTIFIKA = KOK + 'finansal-okuryazarlik/sertifika/';
   const KODDAKI_DIZILER = ['gorev-cuzdan', 'kayip-para-dosyasi', 'gorev-cuzdan-2', 'kayip-para-dosyasi-2'];   // sıra değişirse eski kodlar bozulur
+  const DERS = {'yapay-zeka-temel': 28};              // 10 bölümden uzun eğitimler: ders sayısı, test 3 soru, geçme 2. 0 numaralı ders tanışmadır, sayılmaz.
+  const DIZILER = [...KODDAKI_DIZILER, ...Object.keys(DERS)];   // yeni eğitim sona eklenir
+  const toplam = d => DERS[d] || 10, gecme = d => DERS[d] ? 2 : 3, parca = d => DERS[d] ? 'ders' : 'bölüm';
   const diziler = oku('akademiVeri') || [];
 
   const yil = new Date().getFullYear();
@@ -17,7 +20,7 @@
   let bellek = {};
   const temizle = ham => {
     const c = {};
-    for (const d of KODDAKI_DIZILER) for (let n = 1; n <= TOPLAM; n++) {
+    for (const d of DIZILER) for (let n = DERS[d] ? 0 : 1; n <= toplam(d); n++) {
       const b = ham && ham[d] && ham[d][n];
       if (!b) continue;
       const t = Number.isInteger(b.t) && b.t >= 0 && b.t <= 5 ? b.t : 0;
@@ -34,57 +37,75 @@
     (bellek[dizi] = bellek[dizi] || {})[n] = {v: e.v || !!yeni.v, t: Math.max(e.t, yeni.t || 0), g: 'g' in yeni ? yeni.g : e.g, o: e.v ? !!e.o : !!yeni.o};
     kaydet(); ciz();
   };
-  const tamamMi = b => b.v && b.t >= GECME;
+  const tamamMi = (d, n) => { const b = bolumDurumu(d, n); return b.v && (n === 0 || b.t >= gecme(d)); };
   const ozet = dizi => {
     let puan = 0, tamam = 0;
-    for (let n = 1; n <= TOPLAM; n++) { const b = bolumDurumu(dizi, n); puan += b.v * 40 + b.t * 10 + b.g * 10; tamam += tamamMi(b); }
+    for (let n = 1; n <= toplam(dizi); n++) { const b = bolumDurumu(dizi, n); puan += b.v * 40 + b.t * 10 + b.g * 10; tamam += tamamMi(dizi, n); }
     return {puan, tamam, seviye: ESIK.filter(x => puan >= x).length - 1};
   };
 
   // ---- ilerleme kodu: bölüm başına bir harf + denetim harfi
   const HARF = 'ABCDEFGHJKLMNPQRSTUVWXYZ';           // 24 harf; I ve O yok
   const denetim = s => HARF[[...s].reduce((t, h, i) => (t + (i + 1) * HARF.indexOf(h)) % 24, 7)];
+  const KODSIRA = DIZILER.flatMap(d => Array.from({length: toplam(d)}, (_, i) => [d, i + 1])), ESKI_KOD = 40;   // ilk dört dizilik eski kodlar da okunur
   const kodYaz = () => {
     let s = '';
-    for (const d of KODDAKI_DIZILER) for (let n = 1; n <= TOPLAM; n++) { const b = bolumDurumu(d, n); s += HARF[b.t * 4 + b.g * 2 + b.v * 1]; }
+    for (const [d, n] of KODSIRA) { const b = bolumDurumu(d, n); s += HARF[b.t * 4 + b.g * 2 + b.v * 1]; }
     return (s + denetim(s)).match(/.{1,6}/g).join('-');
   };
   const kodOku = ham => {
     const s = ham.toLocaleUpperCase('en').replace(/[^A-Z]/g, ''), govde = s.slice(0, -1);
-    if (s.length !== KODDAKI_DIZILER.length * TOPLAM + 1 || [...s].some(h => !HARF.includes(h)) || denetim(govde) !== s.slice(-1)) return false;
+    if ((s.length !== KODSIRA.length + 1 && s.length !== ESKI_KOD + 1) || [...s].some(h => !HARF.includes(h)) || denetim(govde) !== s.slice(-1)) return false;
     yukle();
     [...govde].forEach((h, i) => {
-      const x = HARF.indexOf(h), d = KODDAKI_DIZILER[Math.floor(i / TOPLAM)], n = i % TOPLAM + 1, e = bolumDurumu(d, n);
+      const x = HARF.indexOf(h), [d, n] = KODSIRA[i], e = bolumDurumu(d, n);
       if (x) (bellek[d] = bellek[d] || {})[n] = {v: e.v || !!(x & 1), g: e.g || !!(x & 2), t: Math.max(e.t, x >> 2), o: !!e.o};
     });
     kaydet(); ciz(); return true;
   };
 
   // ---- ekrana yazma
-  const EK = ["'ı", "'i", "'si", "'ü", "'ü", "'i", "'sı", "'si", "'i", "'u", "'u"];
+  const ek = n => "'" + (n === 0 ? 'ı' : n === 10 ? 'u' : n === 20 ? 'si' : ['', 'i', 'si', 'ü', 'ü', 'i', 'sı', 'si', 'i', 'u'][n % 10]);
+  const acikMi = x => x.acilis === undefined || (x.acilis && Date.now() >= Date.parse(x.acilis));   // acilis: videonun yayın anı, boşsa henüz belli değil
+  const sonlar = () => { try { const s = JSON.parse(localStorage.getItem(SON)); return s && typeof s === 'object' ? s : {}; } catch { return {}; } };   // {dizi: son açılan ders, '': son dizi}
+  const kalinan = d => {                               // en son açılan ders bitmediyse o, yoksa bitmemiş ilk açık ders
+    const acik = Object.keys(d.bolumler).map(Number).sort((x, y) => x - y).filter(n => acikMi(d.bolumler[n])), s = sonlar()[d.kimlik];
+    return acik.includes(s) && !tamamMi(d.kimlik, s) ? s : acik.find(n => !tamamMi(d.kimlik, n));
+  };
+  const basladi = d => d.kimlik in sonlar() || ozet(d.kimlik).puan > 0;
   function ciz() {
     for (const d of diziler) {
       const o = ozet(d.kimlik);
       document.querySelectorAll(`[data-devam="${d.kimlik}"]`).forEach(a => {
-        if (!o.puan) return;
-        const sira = Object.keys(d.bolumler).map(Number).sort((x, y) => x - y).find(n => !tamamMi(bolumDurumu(d.kimlik, n)));
-        a.href = sira ? d.bolumler[sira].adres : SERTIFIKA + '?dizi=' + d.kimlik;
-        a.textContent = sira ? `${sira}. bölümden devam et${d.hitap === 'sen' ? '' : 'in'}` : d.hitap === 'sen' ? 'Sertifikanı al' : 'Sertifikanızı alın';
+        if (!basladi(d)) return;
+        const sira = kalinan(d), sen = d.hitap === 'sen', bitti = o.tamam >= toplam(d.kimlik);
+        a.href = bitti ? SERTIFIKA + '?dizi=' + d.kimlik : sira === undefined ? d.adres : d.bolumler[sira].adres;
+        a.textContent = bitti ? (sen ? 'Sertifikanı al' : 'Sertifikanızı alın') : sira === undefined ? 'Yeni dersler yakında' : sen ? 'Kaldığın yerden devam et' : 'Kaldığınız yerden devam edin';
+      });
+      document.querySelectorAll(`[data-bastan="${d.kimlik}"]`).forEach(a => { a.hidden = !basladi(d); });
+      document.querySelectorAll(`[data-kaldigin="${d.kimlik}"]`).forEach(p => {
+        const sira = kalinan(d); p.hidden = !basladi(d) || sira === undefined; if (p.hidden) return;
+        p.textContent = `${d.hitap === 'sen' ? 'Kaldığın' : 'Kaldığınız'} ${parca(d.kimlik)}: ${sira ? sira + '. ' : ''}“${d.bolumler[sira].baslik}”. Baştan başlamak tamamlananları silmez.`;
       });
     }
-    if ($('puan') && diziler.length === 1) {
+    document.querySelectorAll('[data-konu-devam]').forEach(a => {            // eğitim kartı: o eğitimde en son açılan dizi
+      const l = diziler.filter(d => a.dataset.konuDevam.split(' ').includes(d.kimlik) && basladi(d) && kalinan(d) !== undefined), d = l.find(x => x.kimlik === sonlar()['']) || l[0];
+      a.hidden = !d; if (d) a.href = d.bolumler[kalinan(d)].adres;
+    });
+    document.querySelectorAll('[data-acilis]').forEach(x => { if (acikMi({acilis: x.dataset.acilis})) { x.textContent = x.dataset.sure; x.closest('li').classList.remove('bekler'); } });
+    if ($('cubuk') && diziler.length === 1) {
       const d = diziler[0], o = ozet(d.kimlik);
-      $('puan').textContent = `${o.puan} puan`;
-      $('seviye').textContent = d.seviyeler[o.seviye];
-      $('tamam').textContent = `${TOPLAM} bölümün ${o.tamam}${EK[o.tamam]} tamam`;
+      if ($('puan')) { $('puan').textContent = `${o.puan} puan`; $('seviye').textContent = d.seviyeler[o.seviye]; }
+      const hepsi = toplam(d.kimlik);
+      $('tamam').textContent = `${hepsi} ${parca(d.kimlik)}${DERS[d.kimlik] ? 'in' : 'ün'} ${o.tamam}${ek(o.tamam)} tamam`;
       $('cubuk').setAttribute('aria-valuenow', o.tamam);
-      $('cubuk').firstElementChild.style.width = o.tamam / TOPLAM * 100 + '%';
-      $('belgeBag').hidden = o.tamam < TOPLAM;
+      $('cubuk').firstElementChild.style.width = o.tamam / hepsi * 100 + '%';
+      $('belgeBag').hidden = o.tamam < hepsi;
       $('belgeBag').href = $('belgeBag').href.split('?')[0] + '?dizi=' + d.kimlik;
       document.querySelectorAll('[data-bolum]').forEach(li => {
-        const t = tamamMi(bolumDurumu(d.kimlik, +li.dataset.bolum)), i = li.querySelector('i');
-        li.classList.toggle('tamam', t); i.textContent = t ? '✓' : li.dataset.bolum;
-        if (t) { i.setAttribute('role', 'img'); i.setAttribute('aria-label', li.dataset.bolum + '. bölüm tamamlandı'); } else { i.removeAttribute('role'); i.removeAttribute('aria-label'); }
+        const t = tamamMi(d.kimlik, +li.dataset.bolum), i = li.querySelector('i');
+        li.classList.toggle('tamam', t); i.textContent = t ? '✓' : +li.dataset.bolum || '▸';
+        if (t) { i.setAttribute('role', 'img'); i.setAttribute('aria-label', (+li.dataset.bolum ? `${li.dataset.bolum}. ${parca(d.kimlik)}` : 'Tanışma') + ' tamamlandı'); } else { i.removeAttribute('role'); i.removeAttribute('aria-label'); }
       });
     }
     if ($('kod')) $('kod').textContent = kodYaz();
@@ -110,6 +131,7 @@
   const bolum = oku('bolumVeri');
   if (bolum) {
     const sen = diziler[0].hitap === 'sen';
+    if (!document.documentElement.classList.contains('kapali')) try { localStorage.setItem(SON, JSON.stringify({...sonlar(), [bolum.dizi]: bolum.bolum, '': bolum.dizi})); } catch { /* depolama kapalı */ }
     const izlendi = () => { if (!bolumDurumu(bolum.dizi, bolum.bolum).v) isle(bolum.dizi, bolum.bolum, {v: true}); };
     $('okudum').onclick = () => { if (!bolumDurumu(bolum.dizi, bolum.bolum).v) isle(bolum.dizi, bolum.bolum, {v: true, o: true}); };
     $('gorev').onclick = () => isle(bolum.dizi, bolum.bolum, {g: !bolumDurumu(bolum.dizi, bolum.bolum).g});
@@ -186,7 +208,7 @@
       $('ytGoster').onclick = () => { izin(true); yukle(); };
       kapat.onclick = () => { izin(false); temizle(); window.onYouTubeIframeAPIReady = () => {}; kutu.replaceChildren(...kapak); not.textContent = sor; kapat.hidden = true; $('ytGoster').focus(); };
       // üyelik kapısı kapalıyken YouTube'a bağlanılmaz (varlik/uyelik.js)
-      const baslat = () => { if (izin() && !oynatici && !document.documentElement.classList.contains('uyesiz')) yukle(); };
+      const baslat = () => { if (izin() && !oynatici && !/uyesiz|kapali/.test(document.documentElement.className)) yukle(); };
       baslat(); document.addEventListener('umay-uye', baslat, {once: true});
     }
 
@@ -207,11 +229,11 @@
       cevap++; dogru += tamam;
       if (cevap === sorular.length) {
         isle(bolum.dizi, bolum.bolum, {t: dogru});
-        sonuc.querySelector('p').textContent = `5 sorudan ${dogru} doğru. ` + (dogru >= GECME ? (sen ? 'Testi geçtin.' : 'Testi geçtiniz.') : (sen ? 'Sertifika için en az 3 doğru gerekiyor, tekrar deneyebilirsin.' : 'Sertifika için en az 3 doğru gerekiyor, tekrar deneyebilirsiniz.'));
+        sonuc.querySelector('p').textContent = `${sorular.length} sorudan ${dogru} doğru. ` + (dogru >= gecme(bolum.dizi) ? (sen ? 'Testi geçtin.' : 'Testi geçtiniz.') : `Sertifika için en az ${gecme(bolum.dizi)} doğru gerekiyor, tekrar ${sen ? 'deneyebilirsin' : 'deneyebilirsiniz'}.`);
         sonuc.hidden = false; sonuc.focus({preventScroll: true});
       }
     }));
-    $('tekrar').onclick = () => { sifirla(); sorular[0].querySelector('.secenek').focus(); };
+    if (sonuc) $('tekrar').onclick = () => { sifirla(); sorular[0].querySelector('.secenek').focus(); };
   }
 
   // ---- ilerleme kodu ve silme (akademi girişi)
@@ -225,7 +247,7 @@
     let onay = 0;
     $('sil').onclick = () => {
       if (Date.now() - onay > 6000) { onay = Date.now(); $('sil').textContent = 'Silmek için bir kez daha basın'; setTimeout(() => { $('sil').textContent = 'Bu cihazdaki ilerlemeyi sil'; }, 6000); return; }
-      try { localStorage.removeItem(ANAHTAR); localStorage.removeItem(NOTLAR); localStorage.removeItem(YT_IZIN); } catch { /* depolama kapalı */ }
+      try { localStorage.removeItem(ANAHTAR); localStorage.removeItem(NOTLAR); localStorage.removeItem(YT_IZIN); localStorage.removeItem(SON); } catch { /* depolama kapalı */ }
       location.reload();
     };
   }
@@ -243,7 +265,7 @@
     <button class="dugme ikinci" type="button" id="yakin">Yakından bak</button>
     <div class="dugmeler"><button class="dugme ana" type="submit">PDF indir</button><button class="dugme ikinci" type="button" id="pngIndir">Resim indir</button></div>
     <p class="bildirim" id="belgeBildirim" role="status"></p>`;
-  const bitenler = () => { yukle(); return diziler.filter(d => ozet(d.kimlik).tamam >= TOPLAM).map(d => d.kimlik); };
+  const bitenler = () => { yukle(); return diziler.filter(d => ozet(d.kimlik).tamam >= toplam(d.kimlik)).map(d => d.kimlik); };
   const bugun = () => { const g = new Date(); return [g.getFullYear(), g.getMonth() + 1, g.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
   const cizici = () => window.UmaySertifika ? Promise.resolve() : new Promise((ok, ko) => { const k = document.createElement('script'); k.src = KOK + 'varlik/sertifika.js'; k.onload = ok; k.onerror = () => { k.remove(); ko(new Error('sertifika.js')); }; document.head.append(k); });
   async function belgeFormu(form, secili, tarih) {
@@ -305,12 +327,12 @@
   const form = $('belgeForm');
   let hak = {}, acikBelge = '';                              // hak: {dizi: tarih}, üyelik kaydından gelir (uyelik.js)
   function belgeKur() {
-    const ist = new URLSearchParams(location.search).get('dizi'), var_ = d => ozet(d.kimlik).tamam >= TOPLAM || !!hak[d.kimlik];
+    const ist = new URLSearchParams(location.search).get('dizi'), var_ = d => ozet(d.kimlik).tamam >= toplam(d.kimlik) || !!hak[d.kimlik];
     const biten = diziler.filter(var_), secili = biten.find(d => d.kimlik === ist) || biten[0] || null;
     $('belgeSecim').replaceChildren(...diziler.map(d => {
       const satir = document.createElement('div'), p = document.createElement('p'), b = document.createElement('b'), o = ozet(d.kimlik), bitti = var_(d);
-      satir.className = 'belge-satir'; b.textContent = d.ad; p.append(b, bitti ? ', sertifika hazır' : `, ${TOPLAM} bölümün ${o.tamam}${EK[o.tamam]} tamam`); satir.append(p);
-      if (!bitti || d !== secili) { const a = document.createElement('a'); a.className = 'dugme ikinci'; a.href = bitti ? '?dizi=' + d.kimlik : d.adres; a.textContent = bitti ? 'Bu sertifikayı hazırla' : 'Bölümlere git'; satir.append(a); }
+      satir.className = 'belge-satir'; b.textContent = d.ad; p.append(b, bitti ? ', sertifika hazır' : `, ${toplam(d.kimlik)} ${parca(d.kimlik)}${DERS[d.kimlik] ? 'in' : 'ün'} ${o.tamam}${ek(o.tamam)} tamam`); satir.append(p);
+      if (!bitti || d !== secili) { const a = document.createElement('a'); a.className = 'dugme ikinci'; a.href = bitti ? '?dizi=' + d.kimlik : d.adres; a.textContent = bitti ? 'Bu sertifikayı hazırla' : DERS[d.kimlik] ? 'Derslere git' : 'Bölümlere git'; satir.append(a); }
       return satir;
     }));
     form.hidden = !secili; $('belgeKosul').hidden = !!secili;
@@ -318,8 +340,12 @@
     const tarih = hak[secili.kimlik] || bugun(), yeni = secili.kimlik + tarih;
     if (yeni !== acikBelge) { acikBelge = yeni; belgeFormu(form, secili, tarih); }
   }
-  window.UmayBelge = {diziler, bitenler, ozet: d => ozet(d).tamam, toplam: TOPLAM, ac: (f, dizi, tarih) => belgeFormu(f, diziler.find(d => d.kimlik === dizi), tarih),
+  window.UmayBelge = {diziler, bitenler, ozet: d => ozet(d).tamam, toplam, parca, ac: (f, dizi, tarih) => belgeFormu(f, diziler.find(d => d.kimlik === dizi), tarih),
     haklar: l => { hak = Object.fromEntries(l.map(x => [x.dizi, x.tarih])); if (form) belgeKur(); }};
+
+  // üst şeritte açık olan eğitim görünür kalsın
+  const secili = document.querySelector('.konu-serit [aria-current]');
+  if (secili) secili.parentElement.scrollLeft = Math.max(0, secili.offsetLeft - 20);
 
   yukle(); ciz();
   if (form) belgeKur();

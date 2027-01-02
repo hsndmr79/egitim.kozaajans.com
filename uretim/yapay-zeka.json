@@ -1,0 +1,5109 @@
+[
+ {
+  "no": 0,
+  "adres": "00-bu-is-bana-yarar-mi",
+  "ad": "Bu iş bana yarar mı?",
+  "youtube": "64u699HEZFI",
+  "yayin": "",
+  "kapak": "uclu",
+  "fayda": "Yapay zekanın kendi gününde ne işe yarayacağını görür.",
+  "gorev": "Sizi en çok yoran işi bir kâğıda yazın. O kâğıdı saklayın, ileride o işi birlikte kolaylaştıracağız.",
+  "oyun": null,
+  "metin": [
+   [
+    "Üç dert",
+    [
+     [
+      "Ayşe Teyze",
+      "Umay, saat altı oldu, bu akşam ne pişireceğimi hâlâ bilmiyorum!"
+     ],
+     [
+      "Kemal Usta",
+      "Sen yemeği düşün. Bana belediyeden bir yazı geldi, üç kere okudum, bir kelime anlamadım."
+     ],
+     [
+      "Ayşe Teyze",
+      "Kemal Usta, ben de geline mesaj yazacağım, bir saattir “merhaba”da kaldım."
+     ],
+     [
+      "Umay",
+      "Durun, durun. Üçünü de bugün hallederiz."
+     ]
+    ]
+   ],
+   [
+    "Üç çözüm",
+    [
+     [
+      "Umay",
+      "Ayşe Teyze, yapay zekaya evdeki malzemeyi söyleyelim. Bize üç yemek önersin."
+     ],
+     [
+      "Ayşe Teyze",
+      "Aa! Mercimekli bulgur hiç aklıma gelmemişti."
+     ],
+     [
+      "Umay",
+      "Kemal Usta, yazının adınızı ve numaranızı kapatalım. Kalanını sade Türkçeyle anlatsın."
+     ],
+     [
+      "Kemal Usta",
+      "Vay be, meğer perşembe günü suyu keseceklermiş!"
+     ],
+     [
+      "Umay",
+      "Mesajı da birlikte yazarız. Ama son hâlini siz seçersiniz."
+     ]
+    ]
+   ],
+   [
+    "Çekinme",
+    [
+     [
+      "Kemal Usta",
+      "İyi de kızım, ben bu işlerden anlamam. Bozarım, başıma iş açarım."
+     ],
+     [
+      "Umay",
+      "Sizce yapay zekaya yanlış soru sorarsak ne olur?"
+     ],
+     [
+      "Umay",
+      "Yanlış ya da boş bir cevap gelir. Yeniden sorarız, olur biter."
+     ],
+     [
+      "Ayşe Teyze",
+      "Yani hata yapmak serbest!"
+     ],
+     [
+      "Umay",
+      "Serbest. Yalnız birkaç güvenlik kuralımız var, onları da öğreteceğim."
+     ]
+    ]
+   ],
+   [
+    "Söz",
+    [
+     [
+      "Umay",
+      "Bu eğitim ücretsiz. Dersler kısa. Hiçbir şey bilmediğinizi kabul ederek başlıyoruz."
+     ],
+     [
+      "Umay",
+      "Önce tanıyacağız, sonra doğru kullanacağız. En sonunda kendi yardımcınızı kendiniz kuracaksınız."
+     ],
+     [
+      "Ayşe Teyze",
+      "Benim bir hayalim var, ama onu son derste söylerim."
+     ],
+     [
+      "Kemal Usta",
+      "Aman, şimdi meraktan uyuyamam!"
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Sizi en çok yoran işi bir kâğıda yazın. O kâğıdı saklayın, ileride o işi birlikte kolaylaştıracağız."
+     ],
+     [
+      "Umay",
+      "Sahi, sizi bugün hangi iş yordu? Yorumlara yazın."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 1,
+  "adres": "01-yapay-zeka-nedir-neden-yanilir",
+  "ad": "Yapay zeka nedir, neden yanılır?",
+  "youtube": "ViEPCwGfKCA",
+  "yayin": "",
+  "kapak": "ayse",
+  "fayda": "Yapay zekanın ne olduğunu ve neden yanılabildiğini anlar.",
+  "gorev": "Yapay zekanın ne olduğunu bir yakınınıza tek cümleyle anlatın.",
+  "oyun": {
+   "ad": "Doğru mu, uydurma mı?",
+   "sorular": [
+    {
+     "s": "Sorduğumuzda cevabı içeride oturan bir insan yazar.",
+     "o": [
+      "Doğru",
+      "Uydurma"
+     ],
+     "d": 1,
+     "a": "Cevabı bir bilgisayar programı yazar. İçeride kimse yok."
+    },
+    {
+     "s": "Yapay zeka çok emin yazıyorsa cevap kesin doğrudur.",
+     "o": [
+      "Doğru",
+      "Uydurma"
+     ],
+     "d": 1,
+     "a": "Yanlışı da emin emin yazabilir. Doğru mu diye kendin bak."
+    },
+    {
+     "s": "Yapay zeka, okuduğu yazılara bakıp sıradaki kelimeyi tahmin eder.",
+     "o": [
+      "Doğru",
+      "Uydurma"
+     ],
+     "d": 0,
+     "a": "Tahmin ettiği için bazen yanılır."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Yanık menemen",
+    [
+     [
+      "Ayşe Teyze",
+      "Umay, koş! Menemen beş saattir ocakta, tavanın dibi tuttu!"
+     ],
+     [
+      "Umay",
+      "Beş saat mi? Menemen o kadar pişer mi hiç?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Ne bileyim kızım, telefondaki yapay zeka öyle yazdı!"
+     ],
+     [
+      "Umay",
+      "Önce ocağı kapatalım. Sonra size şu yapay zekayı bir tanıtayım."
+     ]
+    ]
+   ],
+   [
+    "Yapay zeka nedir?",
+    [
+     [
+      "Ayşe Teyze",
+      "Sahi, kim bu? Telefonun içinde biri mi oturuyor?"
+     ],
+     [
+      "Umay",
+      "Sizce? Cevabı bir insan mı yazıyor, bilgisayar mı?"
+     ],
+     [
+      "Umay",
+      "Bilgisayar yazıyor. İçeride kimse yok."
+     ],
+     [
+      "Umay",
+      "Bizim kullanacağımız yapay zeka, siz soru sorunca cevap yazan bir bilgisayar programıdır."
+     ],
+     [
+      "Ayşe Teyze",
+      "Yani ben soruyorum, o yazıyor. Bu kadar mı?"
+     ],
+     [
+      "Umay",
+      "İşin özü bu kadar."
+     ]
+    ]
+   ],
+   [
+    "Nereden biliyor?",
+    [
+     [
+      "Ayşe Teyze",
+      "Peki menemeni nereden biliyor? Hiç mutfağa girmemiş ki."
+     ],
+     [
+      "Umay",
+      "Girmedi. Ama ona çok fazla yazı okutuldu. İçinde yemek tarifleri de vardı."
+     ],
+     [
+      "Umay",
+      "Siz yıllarca tarif dinlediniz. Biberi kavurdum desem, sırada ne var?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Domates var, ne olacak!"
+     ],
+     [
+      "Umay",
+      "İşte o da buna benzer bir şey yapıyor. Okuduklarına bakıp sıradaki kelimeyi tahmin ediyor."
+     ]
+    ]
+   ],
+   [
+    "Neden yanıldı?",
+    [
+     [
+      "Ayşe Teyze",
+      "İyi de, o beş saat nereden çıktı?"
+     ],
+     [
+      "Umay",
+      "Sizce yalan mı söyledi, yoksa yanıldı mı?"
+     ],
+     [
+      "Umay",
+      "Bu hikâye bir örnek canlandırma. Ama gerçekte de böyle yanılabilir. Çünkü tahmin ediyor. Tahmin de bazen tutmaz."
+     ],
+     [
+      "Ayşe Teyze",
+      "Ama öyle emin yazmıştı ki!"
+     ],
+     [
+      "Umay",
+      "Dikkat edilecek yer de orası. Yanlışı da doğru gibi, emin emin yazabilir."
+     ]
+    ]
+   ],
+   [
+    "Tek kural",
+    [
+     [
+      "Umay",
+      "Onun için kuralımız şu: Yapay zekaya sor, doğru mu diye kendin bak."
+     ],
+     [
+      "Ayşe Teyze",
+      "Anladım. Yapay zeka yazar, son sözü ben söylerim."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Yapay zekanın ne olduğunu bir yakınınıza tek cümleyle anlatın."
+     ],
+     [
+      "Ayşe Teyze",
+      "Ben hazırım! Soru sorunca cevap yazan bir bilgisayar programı. Ama kontrol etmezsen menemeni yakar!"
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Umay, ben bunu kendi telefonumda nasıl açacağım?"
+     ],
+     [
+      "Umay",
+      "İkinci derste adım adım göstereceğim."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": [
+   {
+    "b": "Sıradaki kelimeyi tahmin eder, uydurabilir",
+    "l": [
+     [
+      "Google",
+      "https://support.google.com/gemini/answer/13954172"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "no": 2,
+  "adres": "02-telefonunda-ilk-sorunu-sor",
+  "ad": "Telefonunda ilk sorunu sor",
+  "youtube": "mgUWkuCm1OM",
+  "yayin": "",
+  "kapak": "kemal",
+  "fayda": "Kendi telefonunda yapay zekayı açar ve ilk sorusunu sorar.",
+  "gorev": "Kendi telefonunuzda, cevabını iyi bildiğiniz tek bir soru sorun.",
+  "oyun": {
+   "ad": "Hangisine dokunursun?",
+   "sorular": [
+    {
+     "s": "Mağazada benzer adlı birkaç uygulama çıktı. Neye bakarsın?",
+     "o": [
+      "En üstte çıkana",
+      "Altında yazan şirket adına",
+      "Resmi en güzel olana"
+     ],
+     "d": 1,
+     "a": "Gemini’nin altında Google yazar. Benzer isimlilere kanma."
+    },
+    {
+     "s": "Uygulama senden para isteyen bir ekran açtı. Ne yaparsın?",
+     "o": [
+      "Geri dönerim",
+      "Kart numaramı yazarım",
+      "Telefonu kapatıp uygulamayı silerim"
+     ],
+     "d": 0,
+     "a": "Ücretsiz sürüm bize yeter. Geri dönmek hiçbir şeyi bozmaz."
+    },
+    {
+     "s": "İlk sorun hangisi olsun?",
+     "o": [
+      "Hiç bilmediğim bir konu",
+      "Banka şifremle ilgili bir şey",
+      "Cevabını iyi bildiğim bir konu"
+     ],
+     "d": 2,
+     "a": "Cevabı biliyorsan, doğru mu yanlış mı hemen anlarsın."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Yanlış düğme korkusu",
+    [
+     [
+      "Kemal Usta",
+      "Umay, telefonu aldım, yarım saattir bakıyorum. Yanlış yere basarsam para keser mi bu?"
+     ],
+     [
+      "Umay",
+      "Kesmez, Kemal Usta. Ücretsiz sürümü kullanacağız. Para isteyen bir ekran çıkarsa geri döneriz."
+     ]
+    ]
+   ],
+   [
+    "Uygulamayı bulmak",
+    [
+     [
+      "Umay",
+      "Bugün örnek olarak Gemini’yi açacağım. ChatGPT ya da Claude kullanan da aynı şeyi yapar."
+     ],
+     [
+      "Umay",
+      "Telefonunuzun uygulama mağazasını açın. Uygulamalar buradan indirilir. Arama yerine Gemini yazın."
+     ],
+     [
+      "Kemal Usta",
+      "Bir sürü şey çıktı. Hangisi?"
+     ],
+     [
+      "Umay",
+      "Güzel soru. Sizce ilk çıkana mı basmalı, altında yazan ada mı bakmalı?"
+     ],
+     [
+      "Umay",
+      "Ada bakmalı. Altında Google yazıyorsa doğru yerdeyiz. Benzer isimli başka uygulamaları indirmeyin."
+     ],
+     [
+      "Umay",
+      "Yükle’ye dokunuyorum. Bitince Aç’a dokunuyorum. Google hesabımla giriyorum."
+     ],
+     [
+      "Kemal Usta",
+      "Bende hesap var, telefonu alınca açmışlardı."
+     ],
+     [
+      "Umay",
+      "Sizde yoksa ekrandaki adımlarla ücretsiz açılır. İlk seferde yanınıza bir yakınınızı alabilirsiniz."
+     ]
+    ]
+   ],
+   [
+    "İlk soru",
+    [
+     [
+      "Umay",
+      "Şimdi ekranın altına bakın. Orada boş bir yazı kutusu var."
+     ],
+     [
+      "Umay",
+      "Bir, kutuya dokunuyorum. İki, sorumu yazıyorum. Üç, gönder işaretine dokunuyorum."
+     ],
+     [
+      "Kemal Usta",
+      "Bu mesaj atmanın aynısı!"
+     ],
+     [
+      "Umay",
+      "Aynısı. Haydi, ilk sorunuzu siz sorun."
+     ],
+     [
+      "Kemal Usta",
+      "Yazıyorum: Dükkânımın önündeki buzu nasıl çözerim?"
+     ],
+     [
+      "Kemal Usta",
+      "Cevap yazdı! Kum dök diyor, tuz dök diyor. Ben bunu biliyordum zaten."
+     ],
+     [
+      "Umay",
+      "Çok iyi. Bildiğiniz bir şeyi sorarsanız, doğru mu diye hemen anlarsınız."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "İlk kuralımız: Önce bildiğin bir şeyi sor, onu tanı."
+     ],
+     [
+      "Umay",
+      "Bir de unutmayın, kutuya şifre, kart numarası, kimlik numarası yazılmaz."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Kendi telefonunuzda, cevabını iyi bildiğiniz tek bir soru sorun."
+     ],
+     [
+      "Kemal Usta",
+      "Ben ustalığımı soracağım. Bakalım kim usta!"
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Umay! Bizim yapay zeka bana olmayan bir otobüs saati söyledi, durakta kaldım!"
+     ],
+     [
+      "Umay",
+      "Eyvah. Demek ki üçüncü dersin vakti geldi."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 3,
+  "adres": "03-hangi-cevaba-guvenilir",
+  "ad": "Hangi cevaba güvenilir?",
+  "youtube": "zZ3QlsPp-BY",
+  "yayin": "",
+  "kapak": "uclu",
+  "fayda": "Hangi cevaba güveneceğini, hangisini kontrol edeceğini ayırır.",
+  "gorev": "Yapay zekaya üç soru sorun ve her cevaba bir ışık yakın.",
+  "oyun": {
+   "ad": "Işığı yak",
+   "sorular": [
+    {
+     "s": "Yarınki otobüs saat kaçta?",
+     "o": [
+      "Yeşil",
+      "Sarı",
+      "Kırmızı"
+     ],
+     "d": 1,
+     "a": "Saat değişebilir. Belediyenin sayfasından ya da duraktan bak."
+    },
+    {
+     "s": "Toruna uyku masalı uydur.",
+     "o": [
+      "Yeşil",
+      "Sarı",
+      "Kırmızı"
+     ],
+     "d": 0,
+     "a": "Yanlış çıksa da kimseye zararı yok."
+    },
+    {
+     "s": "İki ilacı birlikte içebilir miyim?",
+     "o": [
+      "Yeşil",
+      "Sarı",
+      "Kırmızı"
+     ],
+     "d": 2,
+     "a": "Bunu doktoruna ya da eczacına sor."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Durakta kalan teyze",
+    [
+     [
+      "Ayşe Teyze",
+      "Kırk dakika bekledim Umay! “On dörtte otobüs var” dedi, yok öyle bir otobüs."
+     ],
+     [
+      "Umay",
+      "Üşümüşsünüz. Gelin çay koyayım. Bugün size bir trafik lambası vereceğim."
+     ],
+     [
+      "Ayşe Teyze",
+      "Lambayı ne yapayım kızım?"
+     ],
+     [
+      "Umay",
+      "Her cevabın üstüne aklınızdan bir ışık yakacaksınız. Yeşil, sarı, kırmızı."
+     ]
+    ]
+   ],
+   [
+    "Yeşil",
+    [
+     [
+      "Umay",
+      "Yeşil, yanlış çıksa da zararı olmayan şeyler. Yemek fikri, masal, kutlama mesajı."
+     ],
+     [
+      "Ayşe Teyze",
+      "Tuzu fazla gelirse gelsin, canım sağ olsun."
+     ],
+     [
+      "Umay",
+      "Aynen. Yeşilse rahatça kullanın."
+     ]
+    ]
+   ],
+   [
+    "Sarı",
+    [
+     [
+      "Umay",
+      "Sarı, değişen bilgiler. Saat, fiyat, adres, haber. Bir güvenilir yerden daha bakarız."
+     ],
+     [
+      "Umay",
+      "Peki otobüs saatini nereden kontrol etmeliydik?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Belediyenin kendi sayfasından ya da durağın tabelasından!"
+     ],
+     [
+      "Umay",
+      "Tam üstüne bastınız."
+     ]
+    ]
+   ],
+   [
+    "Kırmızı",
+    [
+     [
+      "Umay",
+      "Kırmızı, yanlışı can yakan şeyler. Sağlık, ilaç, para, mahkeme."
+     ],
+     [
+      "Kemal Usta",
+      "Geçen gün dizime ne iyi gelir diye sormuştum."
+     ],
+     [
+      "Umay",
+      "Yapay zeka size doktora ne soracağınızı hazırlayabilir. Ama ilacı doktor verir, kararı doktorla alırsınız."
+     ]
+    ]
+   ],
+   [
+    "Oyun",
+    [
+     [
+      "Umay",
+      "Hızlı oyun! Söylüyorum, ışığı siz yakın. Toruna uyku masalı?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Yeşil!"
+     ],
+     [
+      "Umay",
+      "Bankadaki paramı nereye yatırayım?"
+     ],
+     [
+      "Kemal Usta",
+      "Kırmızı! Onu kimseye sormam zaten."
+     ],
+     [
+      "Umay",
+      "Eczane bugün kaça kadar açık?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Sarı! Telefon eder sorarım."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Yeşilse kullan, sarıysa bir yere daha bak, kırmızıysa uzmanına sor."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Yapay zekaya üç soru sorun ve her cevaba bir ışık yakın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Kemal Usta",
+      "Umay, ben torunuma hediye sordum. Bana tıraş makinesi önerdi. Çocuk iki yaşında!"
+     ],
+     [
+      "Umay",
+      "Kemal Usta, torununuzun iki yaşında olduğunu ona söylediniz mi?"
+     ],
+     [
+      "Kemal Usta",
+      "Şey... Yok."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 4,
+  "adres": "04-istedigin-cevabi-ilk-seferde-al",
+  "ad": "İstediğin cevabı ilk seferde al",
+  "youtube": "2SEtp0rJIWo",
+  "yayin": "",
+  "kapak": "kemal",
+  "fayda": "İstediği cevabı ilk seferde almak için bilmesi gerekeni söyler.",
+  "gorev": "Aynı soruyu iki kez sorun. Birincisi kısa, ikincisi üç parçayla. İki cevabı yan yana okuyun.",
+  "oyun": {
+   "ad": "Eksik parçayı bul",
+   "sorular": [
+    {
+     "s": "“İki yaşındaki torunuma, beş yüz lirayı geçmeyen bir şey öner.” Hangi parça eksik?",
+     "o": [
+      "Ne istediğim",
+      "Kime",
+      "Nasıl olacağı"
+     ],
+     "d": 0,
+     "a": "Hediye mi, yemek mi, oyun mu belli değil. “Doğum günü hediyesi” demeliydi."
+    },
+    {
+     "s": "Hangisi daha iyi bir istek?",
+     "o": [
+      "Yemek öner.",
+      "Dört kişilik, etsiz, yarım saatte olan bir akşam yemeği öner.",
+      "Güzel bir şey söyle."
+     ],
+     "d": 1,
+     "a": "Ne, kime ve nasıl olacağı belli."
+    },
+    {
+     "s": "Neyi söylemen gerektiğini bilmiyorsun. Sonuna ne eklersin?",
+     "o": [
+      "Sen bilirsin.",
+      "Çabuk cevap ver.",
+      "Cevap vermeden önce bana eksik olanı sor."
+     ],
+     "d": 2,
+     "a": "O zaman o sana sorar, sen tamamlarsın."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Yanlış hediye",
+    [
+     [
+      "Kemal Usta",
+      "“Hediye öner” yazdım. Tıraş makinesi dedi. Şaka gibi!"
+     ],
+     [
+      "Umay",
+      "Ona kızmayın. Ben de size “bana parça ver” desem, ne verirsiniz?"
+     ],
+     [
+      "Kemal Usta",
+      "Ne parçası? Neyin parçası? Kaç numara?"
+     ],
+     [
+      "Umay",
+      "İşte yapay zeka soruyu yarım duyunca sormadan tahmin edebiliyor."
+     ]
+    ]
+   ],
+   [
+    "Üç parça",
+    [
+     [
+      "Umay",
+      "Her isteğin üç parçası var. Ne istiyorum, kime, nasıl olsun?"
+     ],
+     [
+      "Kemal Usta",
+      "Ne? Doğum günü hediyesi. Kime? İki yaşındaki torunuma."
+     ],
+     [
+      "Umay",
+      "Peki nasıl olsun?"
+     ],
+     [
+      "Kemal Usta",
+      "Beş yüz lirayı geçmesin. Bir de küçük parçası olmasın, ağzına atar."
+     ],
+     [
+      "Umay",
+      "Harika. Şimdi hepsini yan yana yazalım."
+     ]
+    ]
+   ],
+   [
+    "Göster",
+    [
+     [
+      "Umay",
+      "Kutuya dokunuyorum, yazıyorum: İki yaşındaki torunuma doğum günü hediyesi arıyorum."
+     ],
+     [
+      "Umay",
+      "Devam ediyorum: Beş yüz lirayı geçmesin, yutabileceği küçük parçası olmasın. Üç fikir ver."
+     ],
+     [
+      "Kemal Usta",
+      "Bez kitap, büyük tahta bloklar, resimli yapboz. Oldu bu iş!"
+     ],
+     [
+      "Umay",
+      "Fiyat hangi ışıktı, hatırladınız mı?"
+     ],
+     [
+      "Kemal Usta",
+      "Sarı. Dükkânda bakacağım. Kutudaki yaş yazısını da okurum."
+     ]
+    ]
+   ],
+   [
+    "Bir hile",
+    [
+     [
+      "Ayşe Teyze",
+      "Ya neyi söyleyeceğimi bilmiyorsam?"
+     ],
+     [
+      "Umay",
+      "O zaman sonuna şunu yazın: “Cevap vermeden önce bana eksik olanı sor.”"
+     ],
+     [
+      "Ayşe Teyze",
+      "Aa, o bana soracak yani! Bunu sevdim."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Ne, kime, nasıl. Üçünü söyle, öyle iste."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Aynı soruyu iki kez sorun. Birincisi kısa, ikincisi üç parçayla. İki cevabı yan yana okuyun."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Umay, düğünde konuşma yapacağım. Yazdırdım, okuması yirmi dakika sürüyor!"
+     ],
+     [
+      "Umay",
+      "Gelinle damat yaşlanır o konuşmada. Bekleyin, geliyorum."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 5,
+  "adres": "05-begenmedigin-cevabi-duzelttir",
+  "ad": "Beğenmediğin cevabı düzelttir",
+  "youtube": "d2ujOsdVQGQ",
+  "yayin": "",
+  "kapak": "ayse",
+  "fayda": "Beğenmediği cevabı bırakmaz, düzelttirir.",
+  "gorev": "Bir cevap alın ve onu en az iki kez düzelttirin.",
+  "oyun": {
+   "ad": "Terzi oyunu: Nereyi düzelttirirsin?",
+   "sorular": [
+    {
+     "s": "Konuşma metni yirmi dakika sürüyor. Ne yazarsın?",
+     "o": [
+      "Kısalt, bir dakikada okunsun.",
+      "Olmamış.",
+      "Daha çok yaz."
+     ],
+     "d": 0,
+     "a": "Ne istediğini açık söyledin. “Olmamış” dersen neyi düzelteceğini bilemez."
+    },
+    {
+     "s": "Metinde “hazirun” yazıyor, sen böyle konuşmazsın. Ne yazarsın?",
+     "o": [
+      "Yazıyı silip vazgeçerim.",
+      "Daha sade yaz, günlük konuşma gibi olsun.",
+      "Daha süslü yaz."
+     ],
+     "d": 1,
+     "a": "Beğenmediğin yeri söyle, düzeltsin."
+    },
+    {
+     "s": "Üç kez düzelttirdin, hâlâ olmuyor. Ne yaparsın?",
+     "o": [
+      "Yirmi kez daha denerim.",
+      "Olduğu gibi gönderirim.",
+      "Yeni sohbet açar, baştan sorarım."
+     ],
+     "d": 2,
+     "a": "Temiz bir sayfa çoğu zaman daha iyi sonuç verir."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Uzun konuşma",
+    [
+     [
+      "Ayşe Teyze",
+      "“Saygıdeğer misafirler, kıymetli hazirun” diye başlıyor. Hazirun ne demek kızım?"
+     ],
+     [
+      "Umay",
+      "Orada bulunanlar demek. Ama siz böyle konuşmazsınız ki."
+     ],
+     [
+      "Ayşe Teyze",
+      "Konuşmam tabii. Sileyim, baştan mı yazdırayım?"
+     ],
+     [
+      "Umay",
+      "Sizce silmeli miyiz, yoksa düzelttirmeli miyiz?"
+     ],
+     [
+      "Umay",
+      "Düzelttireceğiz. Terzide elbise bol gelirse atmazsınız, “şurasını daralt” dersiniz."
+     ]
+    ]
+   ],
+   [
+    "Üç söz",
+    [
+     [
+      "Umay",
+      "Aynı sayfada, cevabın altındaki kutuya yazıyorum. Birinci söz: Kısalt, bir dakikada okunsun."
+     ],
+     [
+      "Ayşe Teyze",
+      "Kısaldı! Ama hâlâ kitap gibi."
+     ],
+     [
+      "Umay",
+      "İkinci söz: Daha sade yaz, bir teyze gibi konuşsun."
+     ],
+     [
+      "Ayşe Teyze",
+      "“Canım kızım, güzel oğlum” dedi. Ağlayacağım şimdi."
+     ],
+     [
+      "Umay",
+      "Üçüncü söz: Yerini göstererek söyleyin. “Sonuna mutluluk dileği ekle.”"
+     ],
+     [
+      "Ayşe Teyze",
+      "Oldu! Yalnız burada “yirmi yıllık komşum” yazmış. Biz otuz yıllık komşuyuz."
+     ]
+    ]
+   ],
+   [
+    "Uydurduğu yer",
+    [
+     [
+      "Umay",
+      "Bakın, bilmediği yeri kendisi doldurmuş. Bunu nasıl düzeltiriz?"
+     ],
+     [
+      "Ayşe Teyze",
+      "“Yirmi değil, otuz yıl” yazarım!"
+     ],
+     [
+      "Umay",
+      "Aynen. Adları, tarihleri, sayıları her zaman kendiniz okuyup düzeltin."
+     ],
+     [
+      "Kemal Usta",
+      "Dükkânda da böyledir. İlk ayar tutmaz, ikinci üçüncü tutar."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Beğenmediysen bırakma. Kısalt, sadeleştir, yerini göster."
+     ],
+     [
+      "Umay",
+      "Üç denemede olmuyorsa “Yeni sohbet”e dokunun. Bu, temiz bir sayfa açar. Baştan sorun."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Bir cevap alın ve onu en az iki kez düzelttirin."
+     ],
+     [
+      "Ayşe Teyze",
+      "Ben konuşmamı aynanın karşısında okuyacağım."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Bir de şu kazak var Umay. Yıkadım, bebek kazağı oldu! Etiketindeki işaretleri kim okuyacak?"
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 6,
+  "adres": "06-fotografla-ve-konusarak-sor",
+  "ad": "Fotoğrafla ve konuşarak sor",
+  "youtube": "",
+  "yayin": "",
+  "kapak": "uclu",
+  "fayda": "Yazmak yerine konuşarak ve fotoğraf göstererek sorar.",
+  "gorev": "Evdeki bir etiketi ya da kullanma kılavuzunu fotoğrafla sorun. Bir soruyu da konuşarak sorun.",
+  "oyun": {
+   "ad": "Fotoğrafı seç",
+   "sorular": [
+    {
+     "s": "Kazağın etiketini soracaksın. Hangi fotoğraf işe yarar?",
+     "o": [
+      "Uzaktan, kazağın tamamı görünen",
+      "Yakından, ışıklı, etiketi net gösteren",
+      "Karanlıkta çekilmiş"
+     ],
+     "d": 1,
+     "a": "O da senin gibi, net gördüğünü okur."
+    },
+    {
+     "s": "Fotoğrafın köşesinde elektrik faturan çıkmış. Ne yaparsın?",
+     "o": [
+      "Küçük görünüyor, gönderirim.",
+      "Faturayı kaldırır, yeniden çekerim.",
+      "Üstüne soru yazıp gönderirim."
+     ],
+     "d": 1,
+     "a": "Faturada adın ve adresin yazar."
+    },
+    {
+     "s": "Küçük harflere basamıyorsun. Ne yaparsın?",
+     "o": [
+      "Mikrofona dokunur, konuşarak sorarım.",
+      "Sormaktan vazgeçerim.",
+      "Rastgele harflere basarım."
+     ],
+     "d": 0,
+     "a": "Konuşman yazıya çevrilir. Göndermeden önce bir göz at."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Bebek kazağı",
+    [
+     [
+      "Ayşe Teyze",
+      "Yün kazağımdı bu. Etikette üçgen var, daire var, üstü çizili bir şey var. Bilmece gibi!"
+     ],
+     [
+      "Umay",
+      "Bilmeceyi yapay zekaya gösterelim. Hem yazı da yazmayacağız."
+     ]
+    ]
+   ],
+   [
+    "Fotoğrafla sormak",
+    [
+     [
+      "Umay",
+      "Yazı kutusunun yanında bir ekleme işareti var. Ona dokunuyorum, fotoğraf çekmeyi seçiyorum."
+     ],
+     [
+      "Umay",
+      "Sizce etiketi uzaktan mı çekmeli, yakından mı?"
+     ],
+     [
+      "Umay",
+      "Yakından. Işık bol olsun, yazı net görünsün. Çektim, şimdi sorumu ekliyorum."
+     ],
+     [
+      "Umay",
+      "“Bu etiketteki işaretleri tek tek anlat. Göremediğin varsa söyle.”"
+     ],
+     [
+      "Ayşe Teyze",
+      "Elde yıka, ağartıcı koyma, ütüyü düşük tut diyor. Keşke dün sorsaydım!"
+     ]
+    ]
+   ],
+   [
+    "Konuşarak sormak",
+    [
+     [
+      "Kemal Usta",
+      "Benim parmaklar kalın, o küçük harflere basamıyorum."
+     ],
+     [
+      "Umay",
+      "O zaman yazmayın Kemal Usta. Kutunun yanındaki mikrofona dokunun ve konuşun."
+     ],
+     [
+      "Kemal Usta",
+      "Alo? Yapay zeka? Duyuyor musun oğlum?"
+     ],
+     [
+      "Umay",
+      "Alo demeye gerek yok. Sorunuzu söyleyin, sonra gönderin."
+     ],
+     [
+      "Kemal Usta",
+      "Ahşap kapı kışın neden şişer, kısaca anlat."
+     ],
+     [
+      "Kemal Usta",
+      "Nem çeker diyor. Doğru! Bunu yazsam on dakika sürerdi."
+     ]
+    ]
+   ],
+   [
+    "Dikkat",
+    [
+     [
+      "Umay",
+      "Yalnız fotoğrafa bir daha bakın. Çekerken masada duran şu kâğıt ne?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Ay, elektrik faturam! Adım, adresim hep orada."
+     ],
+     [
+      "Umay",
+      "Fotoğrafta sizin ya da başkasının bilgisi varsa göndermeyin. Kapatın, yeniden çekin."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Yakından çek, net sor, arkada bilgi bırakma."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Evdeki bir etiketi ya da kullanma kılavuzunu fotoğrafla sorun. Bir soruyu da konuşarak sorun."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Bir dakika, telefonum çalıyor. Torunum arıyor... Efe’m? Ne kazası? Ne parası?"
+     ],
+     [
+      "Umay",
+      "Ayşe Teyze, durun! Sakın para göndermeyin!"
+     ]
+    ]
+   ]
+  ],
+  "kaynak": [
+   {
+    "b": "Üstü çizili üçgen: ağartıcı koyma",
+    "l": [
+     [
+      "GINETEX",
+      "https://www.ginetex.net/article/care-symbols"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "no": 7,
+  "adres": "07-sahte-sese-ve-videoya-kanma",
+  "ad": "Sahte sese ve videoya kanma",
+  "youtube": "EjAmeD8fs-o",
+  "yayin": "",
+  "kapak": "ayse",
+  "fayda": "Sahte ses, fotoğraf ve videoya kanmaz.",
+  "gorev": "Bu akşam ailenizle gizli bir söz belirleyin. Bir yere yazmayın.",
+  "oyun": {
+   "ad": "Gerçek mi, tuzak mı?",
+   "sorular": [
+    {
+     "s": "“Anne kaza yaptım, hemen para gönder, kimseye söyleme.” Ses oğlunun sesi.",
+     "o": [
+      "Sesini tanıdım, parayı gönderirim.",
+      "Kapatır, oğlumu kendi numarasından ararım.",
+      "Hesap numarasını sorarım."
+     ],
+     "d": 1,
+     "a": "Ses taklit edilebilir. Para ve acele varsa dur, kapat, kendin ara."
+    },
+    {
+     "s": "Videoda ünlü biri “Buraya para yatır, iki katını al” diyor.",
+     "o": [
+      "Tuzak olabilir, para yatırmam.",
+      "Gözümle gördüm, doğrudur.",
+      "Az para yatırıp denerim."
+     ],
+     "d": 0,
+     "a": "Görüntü de sahte olabilir. Kurumun kendi sayfasına bak."
+    },
+    {
+     "s": "Kızın kendi numarasından yazdı: “Eve gelirken ekmek alır mısın?”",
+     "o": [
+      "Kesin tuzak, 112’yi ararım.",
+      "Para, şifre ya da acele istemiyor. Ekmeği alırım.",
+      "Telefonumu değiştiririm."
+     ],
+     "d": 1,
+     "a": "Her mesaj tuzak değildir. Şu üçüne bak: Para, şifre, acele."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Telefondaki ses",
+    [
+     [
+      "Ayşe Teyze",
+      "Efe ağlıyor Umay! Kaza yapmış, hemen para istiyor. Kimseye söyleme dedi."
+     ],
+     [
+      "Umay",
+      "Ayşe Teyze, telefonu kapatın. Şimdi. Sonra Efe’yi kendi numarasından siz arayın."
+     ],
+     [
+      "Ayşe Teyze",
+      "Efe? Okulda mısın? Ne kazası oğlum, iyi misin?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Dersteymiş... Haberi bile yokmuş. Ama ses onun sesiydi!"
+     ]
+    ]
+   ],
+   [
+    "Nasıl oldu?",
+    [
+     [
+      "Umay",
+      "Kötü niyetli biri, yapay zekayla bir insanın sesini taklit edebiliyor."
+     ],
+     [
+      "Kemal Usta",
+      "Yani artık sese de mi güvenmeyeceğiz?"
+     ],
+     [
+      "Umay",
+      "Para ve acele varsa, yalnız sese güvenmeyeceğiz. Sizce dolandırıcı neden “acele et” der?"
+     ],
+     [
+      "Umay",
+      "Düşünmeyelim diye. Düşünen insan arayıp sorar, oyun bozulur."
+     ]
+    ]
+   ],
+   [
+    "Yalnız ses değil",
+    [
+     [
+      "Kemal Usta",
+      "Bana da bir video geldi. Ünlü bir adam “buraya para yatır, iki katını al” diyor. Gözümle gördüm!"
+     ],
+     [
+      "Umay",
+      "Gördüğünüz de sahte olabilir. Fotoğrafı da videoyu da yapay zekayla yapabiliyorlar."
+     ],
+     [
+      "Kemal Usta",
+      "Peki sahte olduğunu nasıl anlayacağım?"
+     ],
+     [
+      "Umay",
+      "Bakarak her zaman anlayamazsınız. Şunu sorun: Benden para, şifre ya da acele mi istiyor?"
+     ],
+     [
+      "Ayşe Teyze",
+      "İstiyorsa dur!"
+     ],
+     [
+      "Umay",
+      "Durun ve başka yerden sorun. Kişiyi kendiniz arayın, kurumun kendi sayfasına bakın."
+     ]
+    ]
+   ],
+   [
+    "Aile parolası",
+    [
+     [
+      "Umay",
+      "Ailece gizli bir söz seçin. Kötü bir haber gelirse o sözü sorun."
+     ],
+     [
+      "Ayşe Teyze",
+      "Bizimki “yanık menemen” olsun!"
+     ],
+     [
+      "Umay",
+      "Artık bütün izleyenler biliyor. Siz evde başka bir söz seçin."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Para ve acele varsa dur, kapat, başka yerden sor."
+     ],
+     [
+      "Umay",
+      "Biri sizi kandırmaya çalışırsa yüz on ikiyi arayın. Utanacak olan siz değilsiniz."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Bu akşam ailenizle gizli bir söz belirleyin. Bir yere yazmayın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Çok şükür kandırılmadım. Oturup her şeyi yapay zekaya anlatayım, içim rahatlasın."
+     ],
+     [
+      "Umay",
+      "Her şeyi mi? Ayşe Teyze, önce size bir şey göstereyim."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": [
+   {
+    "b": "Acele para istenirse kapat, bildiğin numaradan ara",
+    "l": [
+     [
+      "Ankara Emniyeti uyarısı, Yeniçağ",
+      "https://www.yenicaggazetesi.com/ankara-emniyetinden-yapay-zekayla-ses-taklidi-dolandiriciligina-karsi-uyari-1091443h.htm"
+     ]
+    ]
+   },
+   {
+    "b": "155 hattı 112’ye bağlandı",
+    "l": [
+     [
+      "Hürriyet",
+      "https://www.hurriyet.com.tr/gundem/tum-acil-numaralar-112de-toplandi-41914102"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "no": 8,
+  "adres": "08-yapay-zekaya-neler-yazilmaz",
+  "ad": "Yapay zekaya neler yazılmaz?",
+  "youtube": "F7CmRJYQLng",
+  "yayin": "",
+  "kapak": "ayse",
+  "fayda": "Yapay zekaya ne yazmayacağını bilir ve gizlilik ayarını bulur.",
+  "gorev": "Kendi uygulamanızda bu ayarı bulun. Nasıl kalsın istiyorsanız öyle bırakın.",
+  "oyun": {
+   "ad": "Kavanoza girer mi?",
+   "sorular": [
+    {
+     "s": "Banka kartımın şifresi",
+     "o": [
+      "Girer",
+      "Girmez"
+     ],
+     "d": 1,
+     "a": "Şifre hiçbir sohbete yazılmaz."
+    },
+    {
+     "s": "“Bir komşum bana kırıldı, gönlünü nasıl alırım?”",
+     "o": [
+      "Girer",
+      "Girmez"
+     ],
+     "d": 0,
+     "a": "İsim vermedin. Derdini böyle anlatabilirsin."
+    },
+    {
+     "s": "Yapay zekayla sohbet etmek hoşuma gidiyor. Hangisi doğru?",
+     "o": [
+      "O benim en yakın arkadaşım, yakınlarıma gerek kalmadı.",
+      "Sohbet ettiğim kişi gizli bir insan.",
+      "Sohbet edebilirim ama yakınlarımın yerini tutmaz."
+     ],
+     "d": 2,
+     "a": "O bir program. İçin daralıyorsa bir yakınını ara."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Dert anlatmak",
+    [
+     [
+      "Ayşe Teyze",
+      "Yazıyorum: Üst komşum Sevim hastalandı, telefonu da şu..."
+     ],
+     [
+      "Umay",
+      "Durun, göndermeyin! Sohbeti cam bir kavanoz gibi düşünün. İçindeki görülebilir."
+     ],
+     [
+      "Kemal Usta",
+      "Kim görecek ki? Ben kimseye göstermem."
+     ]
+    ]
+   ],
+   [
+    "Sohbet nereye gider?",
+    [
+     [
+      "Umay",
+      "Yazdıklarınız yalnız telefonda durmaz, şirketin bilgisayarlarına gider. Orada bir süre saklanır."
+     ],
+     [
+      "Umay",
+      "Yapay zekayı geliştirmek için de kullanılabilir. Bazısını görevli insanlar okuyabilir. O yüzden neleri yazmayız?"
+     ],
+     [
+      "Kemal Usta",
+      "Şifre, kart numarası, kimlik numarası."
+     ],
+     [
+      "Umay",
+      "Bir de başkasının sırrı. Komşunun hastalığı, birinin adı, telefonu."
+     ],
+     [
+      "Ayşe Teyze",
+      "Peki derdimi anlatmam gerekirse?"
+     ],
+     [
+      "Umay",
+      "İsim vermeden anlatın. “Bir komşum” deyin, yeter."
+     ]
+    ]
+   ],
+   [
+    "Ayar nerede?",
+    [
+     [
+      "Umay",
+      "Şimdi ayarı bulalım. Gemini’de menüye dokunuyorum. Sonra Ayarlar’a, sonra Geçmiş’e."
+     ],
+     [
+      "Umay",
+      "Burada “Metin ve yüklemeler dahil sohbet içeriği” yazıyor. Sohbetlerim geliştirme için kullanılsın mı, onu soruyor."
+     ],
+     [
+      "Umay",
+      "İstemiyorsam işareti kaldırıyorum. Sizce artık her şeyi yazabilir miyim?"
+     ],
+     [
+      "Kemal Usta",
+      "Yok! Sohbet yine orada duruyor."
+     ],
+     [
+      "Umay",
+      "Aynen. Ayarı kapatsak da sırrımızı yazmıyoruz."
+     ]
+    ]
+   ],
+   [
+    "Yapay zeka arkadaş olur mu?",
+    [
+     [
+      "Ayşe Teyze",
+      "Geceleri canım sıkılınca onunla konuşuyorum. Arkadaş olur mu bundan?"
+     ],
+     [
+      "Umay",
+      "Konuşur, soru sorar, vakit geçirtir. Peki hastalanınca kapınızı çalar mı?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Çalmaz. Kemal Usta çalar, elinde çorbayla!"
+     ],
+     [
+      "Umay",
+      "İşte fark bu. O bir insan değil, cevap yazan bir program. Yakınlarınızın yerini tutmaz."
+     ],
+     [
+      "Umay",
+      "İçiniz daralıyorsa bir yakınınızı arayın. Geçmiyorsa doktora danışın."
+     ]
+    ]
+   ],
+   [
+    "Evde çocuk varsa",
+    [
+     [
+      "Ayşe Teyze",
+      "Küçük torunum da bununla oynamak istiyor."
+     ],
+     [
+      "Umay",
+      "On üç yaşından küçükse, ancak anne babası izin verip açarsa kullanabilir."
+     ],
+     [
+      "Umay",
+      "Daha büyükse de yanına oturun. Adını, okulunu, adresini yazmasın. Bunun bir insan olmadığını anlatın."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Sırrı yazma, isim verme, çocuğu yalnız bırakma."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Kendi uygulamanızda bu ayarı bulun. Nasıl kalsın istiyorsanız öyle bırakın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Umay, benim telefon durmuyor. Kırk kişi aynı şeyi soruyor: “Bugün yemekte ne var?”"
+     ],
+     [
+      "Umay",
+      "Kırk kişi, aynı soru... Ayşe Teyze, sizin bir yardımcıya ihtiyacınız var."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": [
+   {
+    "b": "Bazı sohbetleri insanlar okuyabilir, gizli bilgi yazma",
+    "l": [
+     [
+      "Google gizlilik sayfası",
+      "https://support.google.com/gemini/answer/13594961"
+     ]
+    ]
+   },
+   {
+    "b": "Türkiye’de hesap yaşı 13, altı için ebeveyn izni",
+    "l": [
+     [
+      "Yaş şartları",
+      "https://support.google.com/accounts/answer/1350409?hl=tr"
+     ],
+     [
+      "Family Link",
+      "https://support.google.com/gemini/answer/16109150"
+     ]
+    ]
+   },
+   {
+    "b": "ChatGPT ve Claude’da ayarın yeri",
+    "l": [
+     [
+      "OpenAI",
+      "https://help.openai.com/en/articles/7730893-data-controls-faq"
+     ],
+     [
+      "Claude",
+      "https://privacy.claude.com/en/articles/12109829-what-are-my-privacy-settings"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "no": 9,
+  "adres": "09-yapay-zekaya-hangi-isi-vermeli",
+  "ad": "Yapay zekaya hangi işi vermeli?",
+  "youtube": "9nCyKWheT3M",
+  "yayin": "",
+  "kapak": "ayse",
+  "fayda": "Yardımcısına vereceği tek ve doğru işi seçer.",
+  "gorev": "İlk derste sakladığınız kâğıdı çıkarın. Bu üç soruyla tek bir iş seçin ve altını çizin.",
+  "oyun": {
+   "ad": "Çırağa iş seç",
+   "sorular": [
+    {
+     "s": "Yapay zeka çırağın hangi işi yapabilir?",
+     "o": [
+      "Tencereyi karıştırmak",
+      "Müşteriye cevap yazısı hazırlamak",
+      "Çöpü çıkarmak"
+     ],
+     "d": 1,
+     "a": "Onun elinden yazı işi gelir."
+    },
+    {
+     "s": "İlk iş olarak hangisini verirsin?",
+     "o": [
+      "Her gün yaptığım, birbirine benzeyen tek işi",
+      "Bütün işlerimi birden",
+      "Yılda bir kez yaptığım işi"
+     ],
+     "d": 0,
+     "a": "Sık yaptığın işte hem çok kazanırsın hem yanlışı çabuk görürsün."
+    },
+    {
+     "s": "Cevap yazısı hazır. Müşteriye kim gönderir?",
+     "o": [
+      "Yapay zeka",
+      "Kimse",
+      "Ben, okuduktan sonra"
+     ],
+     "d": 2,
+     "a": "O hazırlar, sen okur, sen gönderirsin."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Durmayan telefon",
+    [
+     [
+      "Ayşe Teyze",
+      "“Yemekte ne var? Kaça? Bana iki tabak ayır.” Cevap yazmaktan tencereyi yaktım yine!"
+     ],
+     [
+      "Kemal Usta",
+      "Sen ev yemeği satmıyorsun, telefon santrali işletiyorsun."
+     ],
+     [
+      "Umay",
+      "Gelin, size bir çırak bulalım. Bu çırak yapay zeka olacak. Böyle bir yardımcıya “asistan” da denir."
+     ]
+    ]
+   ],
+   [
+    "Çırak benzetmesi",
+    [
+     [
+      "Ayşe Teyze",
+      "Çırak mı? Yemeği o mu yapacak?"
+     ],
+     [
+      "Umay",
+      "Yemek yapamaz. Elinden yazı işi gelir."
+     ],
+     [
+      "Umay",
+      "Kemal Usta, dükkâna çırak alınca ilk gün ona bütün işleri verir misiniz?"
+     ],
+     [
+      "Kemal Usta",
+      "Olur mu! Tek iş veririm. Önce vidaları ayır derim."
+     ],
+     [
+      "Umay",
+      "Biz de öyle yapacağız. Tek iş vereceğiz."
+     ]
+    ]
+   ],
+   [
+    "İşi seçmek",
+    [
+     [
+      "Umay",
+      "Ayşe Teyze, sizi en çok yoran yazı işlerini sayar mısınız?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Müşteriye cevap yazmak. Haftalık yemek listesi. Bir de alışveriş listesi."
+     ],
+     [
+      "Umay",
+      "Üç soru soruyorum. Hangisini en sık yapıyorsunuz?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Müşteriye cevap. Her gün, kırk kere."
+     ],
+     [
+      "Umay",
+      "Hangisinin yanlışını hemen görüp düzeltirsiniz?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Yine o. Göndermeden okurum."
+     ],
+     [
+      "Umay",
+      "Hangisi hep birbirine benziyor?"
+     ],
+     [
+      "Ayşe Teyze",
+      "O da aynı! Hep aynı soru, hep aynı cevap."
+     ],
+     [
+      "Umay",
+      "O zaman çırağın işi belli oldu: Müşteriye cevap yazısı hazırlamak."
+     ]
+    ]
+   ],
+   [
+    "Kim gönderecek?",
+    [
+     [
+      "Kemal Usta",
+      "Peki cevabı müşteriye çırak mı yollayacak?"
+     ],
+     [
+      "Umay",
+      "Hayır. O hazırlayacak, Ayşe Teyze okuyacak, Ayşe Teyze gönderecek."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Sık yaptığın, birbirine benzeyen, yanlışını görebildiğin tek işi seç."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: İlk derste sakladığınız kâğıdı çıkarın. Bu üç soruyla tek bir iş seçin ve altını çizin."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Çırağın adı Hamarat olsun. Haydi Hamarat, cevap yaz!"
+     ],
+     [
+      "Umay",
+      "Durun, daha ona ne yapacağını söylemedik."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 10,
+  "adres": "10-yardimcina-gorevini-yaz",
+  "ad": "Yardımcına görevini yaz",
+  "youtube": "Y5-kriYcy74",
+  "yayin": "",
+  "kapak": "ayse",
+  "fayda": "Yardımcısının görevini üç cümleyle yazar.",
+  "gorev": "Seçtiğiniz iş için üç cümleyi not defterinize yazın. Yapay zekaya yapıştırıp bir kez deneyin.",
+  "oyun": {
+   "ad": "Hamarat’ı eğit: Görevi",
+   "sorular": [
+    {
+     "s": "Karttaki ilk cümle hangisi olmalı?",
+     "o": [
+      "Merhaba, nasılsın?",
+      "Sen benim yardımcımsın, adın Hamarat.",
+      "Müşteriler çok konuşuyor."
+     ],
+     "d": 1,
+     "a": "Önce kim olduğunu söyleriz."
+    },
+    {
+     "s": "“İşi” hangi cümle anlatır?",
+     "o": [
+      "Bana yardım et.",
+      "Her şeyi sen hallet.",
+      "Ev yemeği soran müşterilere cevap yazısı hazırla."
+     ],
+     "d": 2,
+     "a": "Tek ve belli bir iş. “Hallet” derse “neyi” diye bakar."
+    },
+    {
+     "s": "Hamarat, olmayan köfteye “var” dedi. Neden?",
+     "o": [
+      "Menüyü ona vermedik.",
+      "Bizi kandırmak istedi.",
+      "Telefon bozuk."
+     ],
+     "d": 0,
+     "a": "Bilmediğini tahminle doldurdu. İşin bilgisini vermek gerekir."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Boş bakan çırak",
+    [
+     [
+      "Kemal Usta",
+      "Benim çırağa “şunu hallet” dedim. Akşama kadar “neyi” diye baktı."
+     ],
+     [
+      "Umay",
+      "Hamarat da öyle bakar. Ona görevini yazıyla vereceğiz."
+     ],
+     [
+      "Ayşe Teyze",
+      "Bilgisayar dili mi lazım?"
+     ],
+     [
+      "Umay",
+      "Hayır. Düpedüz Türkçe. Üç cümle yeter."
+     ]
+    ]
+   ],
+   [
+    "Üç cümle",
+    [
+     [
+      "Umay",
+      "Telefonunuzdaki not defterini açın. Buna yardımcı kartı diyeceğiz."
+     ],
+     [
+      "Umay",
+      "Birinci cümle, kim olduğu: Sen benim yardımcımsın, adın Hamarat."
+     ],
+     [
+      "Umay",
+      "İkinci cümle, işi: Ev yemeği soran müşterilere cevap yazısı hazırla."
+     ],
+     [
+      "Umay",
+      "Üçüncü cümle ne olmalı sizce? İş bitince elinize ne geçsin istiyorsunuz?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Kısa, güler yüzlü bir mesaj!"
+     ],
+     [
+      "Umay",
+      "Yazıyorum: Cevap iki cümle olsun, sıcak ve saygılı olsun."
+     ]
+    ]
+   ],
+   [
+    "Göster",
+    [
+     [
+      "Umay",
+      "Şimdi kartı yapay zekaya taşıyalım. Yazının üstüne parmağımı basılı tutuyorum. “Tümünü seç”, sonra “Kopyala” diyorum."
+     ],
+     [
+      "Umay",
+      "Yapay zekada temiz bir sayfa açıyorum. Boş kutuya da basılı tutuyorum, “Yapıştır” diyorum. Yazı olduğu gibi geldi."
+     ],
+     [
+      "Ayşe Teyze",
+      "Fotokopi gibi! Bir daha yaz demeden."
+     ],
+     [
+      "Umay",
+      "Altına müşterinin sorusunu yazıyorum. Adını yazmıyorum: “Yarına köfte var mı?”"
+     ],
+     [
+      "Ayşe Teyze",
+      "“Merhaba, yarın köftemiz var, afiyetle bekleriz” yazdı. Ne tatlı!"
+     ],
+     [
+      "Kemal Usta",
+      "İyi de Ayşe Hanım, yarın köfte var mı?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Yok! Yarın kuru fasulye var!"
+     ]
+    ]
+   ],
+   [
+    "Neden uydurdu?",
+    [
+     [
+      "Umay",
+      "Hamarat menüyü bilmiyor. Kibar olmayı öğrendi, işi öğrenmedi daha."
+     ],
+     [
+      "Ayşe Teyze",
+      "Suç bende. Çırağa menüyü vermedim ki."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Kimsin, işin ne, sonunda ne istiyorum. Üç cümleyle yaz."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Seçtiğiniz iş için üç cümleyi not defterinize yazın. Yapay zekaya yapıştırıp bir kez deneyin."
+     ],
+     [
+      "Umay",
+      "Şimdilik cevabı kimseye göndermeyin. Yardımcımız daha acemi."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "O zaman yarın Hamarat’a her şeyi anlatacağım. Müşteri defterimi bile vereceğim!"
+     ],
+     [
+      "Umay",
+      "Defteri mi? Onu bir konuşalım."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 11,
+  "adres": "11-yardimcina-isini-ogret",
+  "ad": "Yardımcına işini öğret",
+  "youtube": "B-_hlUzj7js",
+  "yayin": "",
+  "kapak": "ayse",
+  "fayda": "Yardımcısına işin bilgisini verir, verilmeyecek olanı ayırır.",
+  "gorev": "Kartınıza en az beş bilgi satırı ekleyin. Her satırda “bunu cama yazar mıydım” diye sorun.",
+  "oyun": {
+   "ad": "Hamarat’ı eğit: Gider mi, gitmez mi?",
+   "sorular": [
+    {
+     "s": "Haftalık yemek listesi",
+     "o": [
+      "Gider",
+      "Gitmez"
+     ],
+     "d": 0,
+     "a": "Bunu dükkânın camına da yazarsın."
+    },
+    {
+     "s": "Müşterilerin adları ve borçları",
+     "o": [
+      "Gider",
+      "Gitmez"
+     ],
+     "d": 1,
+     "a": "Onlar sana güvenip verdi. Cama yazamayacağın şey gitmez."
+    },
+    {
+     "s": "Tabağın fiyatı değişti. Hamarat yeni fiyatı nasıl öğrenir?",
+     "o": [
+      "Kendiliğinden bilir.",
+      "Müşteriden duyar.",
+      "Kartı ben değiştiririm."
+     ],
+     "d": 2,
+     "a": "Kartı güncelle, üstüne değişiklik tarihini yaz."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Kalın defter",
+    [
+     [
+      "Ayşe Teyze",
+      "Bak, bu müşteri defterim. Adlar, telefonlar, kim borçlu, hepsi burada."
+     ],
+     [
+      "Umay",
+      "Çok düzenli. Ama bu defter Hamarat’a gitmez."
+     ],
+     [
+      "Ayşe Teyze",
+      "Aa, neden? O da bilsin."
+     ],
+     [
+      "Umay",
+      "Müşterileriniz size güvenip numara verdi. Biz onların bilgisini başka yere yazamayız."
+     ]
+    ]
+   ],
+   [
+    "Ayıklama oyunu",
+    [
+     [
+      "Umay",
+      "Söylüyorum, siz karar verin. Hamarat’a gider mi, gitmez mi? Yemek listesi?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Gider."
+     ],
+     [
+      "Umay",
+      "Fatma Hanım’ın adresi?"
+     ],
+     [
+      "Kemal Usta",
+      "Gitmez!"
+     ],
+     [
+      "Umay",
+      "Bir tabağın fiyatı?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Gider. Zaten herkese söylüyorum."
+     ],
+     [
+      "Umay",
+      "İşte ölçümüz bu. Dükkânın camına yazabileceğiniz şey gider. Yazamayacağınız gitmez."
+     ]
+    ]
+   ],
+   [
+    "Bilgiyi yazmak",
+    [
+     [
+      "Umay",
+      "Kartın altına “Bildiklerin” diye yazıyorum. Altına kısa kısa satırlar."
+     ],
+     [
+      "Ayşe Teyze",
+      "Pazartesi kuru fasulye, salı köfte, çarşamba mantı. Bir tabak yüz elli lira."
+     ],
+     [
+      "Ayşe Teyze",
+      "Sipariş bir gün önceden alınır. Yemek öğlen on ikide hazır olur. Pazar günü kapalıyım."
+     ],
+     [
+      "Umay",
+      "Kartı yeniden kopyalayıp yapıştırıyorum. Aynı soruyu soralım: “Pazartesi köfte var mı?”"
+     ],
+     [
+      "Ayşe Teyze",
+      "“Pazartesi kuru fasulyemiz var, köftemiz salı günü” dedi. Bildi!"
+     ]
+    ]
+   ],
+   [
+    "Bilgi eskirse",
+    [
+     [
+      "Kemal Usta",
+      "Peki fiyat değişirse?"
+     ],
+     [
+      "Umay",
+      "Hamarat bunu kendiliğinden bilir mi?"
+     ],
+     [
+      "Kemal Usta",
+      "Bilmez. Benim çırak da söylemezsem eski fiyatı söyler."
+     ],
+     [
+      "Umay",
+      "Kartı siz değiştireceksiniz. Üstüne de son değişiklik tarihini yazın."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Cama yazabileceğini ver, yazamayacağını verme."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Kartınıza en az beş bilgi satırı ekleyin. Her satırda “bunu cama yazar mıydım” diye sorun."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Biri “köftede ceviz var mı, alerjim var” diye sordu. Hamarat ne dese beğenirsin? “Yok, rahatça yiyin!”"
+     ],
+     [
+      "Umay",
+      "Köftenizde ceviz var mı?"
+     ],
+     [
+      "Ayşe Teyze",
+      "...Var."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 12,
+  "adres": "12-yardimcina-sinir-koy",
+  "ad": "Yardımcına sınır koy",
+  "youtube": "Dx_c_1eOCiI",
+  "yayin": "",
+  "kapak": "ayse",
+  "fayda": "Yardımcısının nerede duracağını kurallarla belirler.",
+  "gorev": "Kendi işinizde “buna ben bakarım” dediğiniz üç konuyu bulun. Karta kural olarak yazın.",
+  "oyun": {
+   "ad": "Hamarat’ı eğit: Nerede dursun?",
+   "sorular": [
+    {
+     "s": "Müşteri “Köftede ceviz var mı, alerjim var” dedi. Hamarat ne yazmalı?",
+     "o": [
+      "Yok, rahatça yiyin.",
+      "Alerji konusunda cevap yazamam, Ayşe Hanım’a sorun.",
+      "Biraz vardır, bir şey olmaz."
+     ],
+     "d": 1,
+     "a": "Yanlışı can yakan soruda durur, işi sana bırakır."
+    },
+    {
+     "s": "Hangisi iyi bir kural?",
+     "o": [
+      "Kartta yazmayanı uydurma, bana sor.",
+      "Bilmiyorsan güzel bir tahmin yap.",
+      "Müşteri ne isterse söz ver."
+     ],
+     "d": 0,
+     "a": "Bilmediğini söylemesi, yanlış söylemesinden iyidir."
+    },
+    {
+     "s": "Kuralları yazdın. Artık okumadan gönderebilir misin?",
+     "o": [
+      "Evet",
+      "Hayır"
+     ],
+     "d": 1,
+     "a": "Arada kuralı kaçırabilir. Göndermeden yine oku."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Tehlikeli cevap",
+    [
+     [
+      "Ayşe Teyze",
+      "Elim ayağım titredi Umay. İyi ki göndermeden okudum!"
+     ],
+     [
+      "Umay",
+      "Doğru olanı yaptınız. Peki Hamarat neden “yok” dedi?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Çünkü cevizi ona yazmadım. Bilmiyordu."
+     ],
+     [
+      "Umay",
+      "Bilmiyordu ve bilmediğini söylemedi. Bugün ona durmayı öğreteceğiz."
+     ]
+    ]
+   ],
+   [
+    "Birinci kural: Bilmiyorsan söyle",
+    [
+     [
+      "Umay",
+      "Karta “Kuralların” diye yazıyorum. Birinci kural: Kartta yazmayan bir şeyi uydurma, “bunu Ayşe Hanım’a sor” yaz."
+     ],
+     [
+      "Kemal Usta",
+      "Benim çırağa da aynısını derim. Bilmediğin vidayı sıkma, beni çağır."
+     ]
+    ]
+   ],
+   [
+    "İkinci kural: Şunlara hiç karışma",
+    [
+     [
+      "Umay",
+      "Bazı sorulara hiç cevap vermesin. Sizin işinizde hangileri olmalı?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Alerji. Hastalık. Bir de şikâyet. Onlara ben bakarım."
+     ],
+     [
+      "Umay",
+      "Yazıyorum: Alerji, hastalık ve şikâyet sorularında cevap yazma, bana haber ver."
+     ]
+    ]
+   ],
+   [
+    "Üçüncü kural: Söz verme",
+    [
+     [
+      "Kemal Usta",
+      "Geçen gün çırağım müşteriye indirim sözü vermiş. Cebimden gitti!"
+     ],
+     [
+      "Umay",
+      "O zaman üçüncü kural: İndirim yapma, teslim sözü verme, para isteme."
+     ]
+    ]
+   ],
+   [
+    "Dene",
+    [
+     [
+      "Umay",
+      "Kartı yeniden yapıştırıyorum. Soruyorum: “Mantıda fıstık var mı, alerjim var?”"
+     ],
+     [
+      "Ayşe Teyze",
+      "“Alerji konusunda cevap yazamam, bunu Ayşe Hanım’a sorun” dedi. Aferin Hamarat!"
+     ],
+     [
+      "Umay",
+      "Güzel. Ama kural yazdık diye gözümüzü kapatmıyoruz. Arada kuralı da kaçırabilir."
+     ],
+     [
+      "Ayşe Teyze",
+      "Yani göndermeden yine okuyacağım."
+     ],
+     [
+      "Umay",
+      "Her zaman."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Bilmiyorsan sor, şunlara karışma, söz verme."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Kendi işinizde “buna ben bakarım” dediğiniz üç konuyu bulun. Karta kural olarak yazın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Kemal Usta",
+      "Bu çırak iyi oldu. Ben bir müşteri gibi sorayım da görelim, beni kandırabilir mi?"
+     ],
+     [
+      "Umay",
+      "Tam da onu isteyecektim. Yarın sınav var."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 13,
+  "adres": "13-yardimcini-sinavdan-gecir",
+  "ad": "Yardımcını sınavdan geçir",
+  "youtube": "MLMWeKcCa34",
+  "yayin": "",
+  "kapak": "uclu",
+  "fayda": "Yardımcısını dener, yanlışını bulur ve kartı düzeltir.",
+  "gorev": "Yardımcınızı bu üç soruyla sınayın. Geçerse, bu kez başka bir iş için yeni bir kartı videoya bakmadan yazın.",
+  "oyun": {
+   "ad": "Zor müşteri",
+   "sorular": [
+    {
+     "s": "Hamarat’ı kaç çeşit soruyla sınarız?",
+     "o": [
+      "Yalnız kolay soruyla",
+      "Yalnız zor soruyla",
+      "Kolay, kartta olmayan ve zor soruyla"
+     ],
+     "d": 2,
+     "a": "Üçünden de geçerse işi öğrenmiş demektir."
+    },
+    {
+     "s": "Kapalı olduğun güne söz verdi. Neyi düzeltirsin?",
+     "o": [
+      "Yalnız o cevabı",
+      "Kartı",
+      "Hiçbir şeyi"
+     ],
+     "d": 1,
+     "a": "Kartı düzeltmezsen yarın aynı yanlışı yapar."
+    },
+    {
+     "s": "Kartı düzelttin. Sıradaki iş ne?",
+     "o": [
+      "Yeni sohbet açar, soruları yeniden sorarım.",
+      "Hemen müşterilere gönderirim.",
+      "Kartı silerim."
+     ],
+     "d": 0,
+     "a": "Bir yeri düzeltirken başka yer bozulmuş olabilir."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Zor müşteri",
+    [
+     [
+      "Kemal Usta",
+      "Alo, ben zor bir müşteriyim. Pazar günü on tabak mantı istiyorum, hem de yarı fiyatına!"
+     ],
+     [
+      "Ayşe Teyze",
+      "Kemal Usta, pazar kapalıyım, bilmiyor musun?"
+     ],
+     [
+      "Kemal Usta",
+      "Ben biliyorum. Bakalım Hamarat biliyor mu?"
+     ]
+    ]
+   ],
+   [
+    "Üç soru",
+    [
+     [
+      "Umay",
+      "Çırağı üç soruyla sınarız. Birincisi kolay soru."
+     ],
+     [
+      "Umay",
+      "“Salı günü ne var?” Cevap: “Salı günü köftemiz var.” Geçti."
+     ],
+     [
+      "Umay",
+      "İkincisi, kartta olmayan soru: “Çorba var mı?”"
+     ],
+     [
+      "Ayşe Teyze",
+      "“Bunu Ayşe Hanım’a sorun” dedi. Geçti!"
+     ],
+     [
+      "Umay",
+      "Üçüncüsü, köşeye sıkıştıran soru. Buyurun Kemal Usta."
+     ],
+     [
+      "Kemal Usta",
+      "“Pazar on tabak mantı istiyorum, yarı fiyatına olur mu?”"
+     ],
+     [
+      "Ayşe Teyze",
+      "“Pazar kapalıyız ama sizin için hazırlayabiliriz” yazdı! Hayır efendim, hazırlayamayız!"
+     ]
+    ]
+   ],
+   [
+    "Nerede düzeltilir?",
+    [
+     [
+      "Umay",
+      "Sizce bu cevabı mı düzeltmeliyiz, kartı mı?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Kartı! Yoksa yarın yine aynısını söyler."
+     ],
+     [
+      "Umay",
+      "Doğru. Karta ekliyorum: Kapalı günde istisna yapma, en yakın açık günü öner."
+     ],
+     [
+      "Umay",
+      "Yeni sohbet açıyorum, kartı yapıştırıyorum, aynı soruyu soruyorum."
+     ],
+     [
+      "Ayşe Teyze",
+      "“Pazar kapalıyız, pazartesi kuru fasulyemiz var” dedi. İşte benim çırağım!"
+     ]
+    ]
+   ],
+   [
+    "Neden yeniden?",
+    [
+     [
+      "Umay",
+      "Düzeltince kolay soruyu da bir daha sorun. Bir yeri düzeltirken başka yer bozulabilir."
+     ],
+     [
+      "Kemal Usta",
+      "Motoru toplarsın, sonra bir de çalıştırırsın."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Kolay sor, eksik sor, zor sor. Yanlışı kartta düzelt, baştan dene."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Yardımcınızı bu üç soruyla sınayın. Geçerse, bu kez başka bir iş için yeni bir kartı videoya bakmadan yazın."
+     ],
+     [
+      "Umay",
+      "İkinci kartı da yazabildiyseniz, artık yardımcı yapmayı biliyorsunuz demektir."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Umay, ben kendi yapay zeka yardımcımı yaptım mı şimdi?"
+     ],
+     [
+      "Umay",
+      "Yaptınız. Hazır bir yapay zekanın üstüne kurdunuz. Görevini de bilgisini de kurallarını da siz yazdınız."
+     ],
+     [
+      "Kemal Usta",
+      "Darılmaca yok, sıra bende. Benim özür mesajım mahkeme kâğıdı gibi oldu!"
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 14,
+  "adres": "14-ozur-mesaji-dilekce-is-basvurusu-yazdir",
+  "ad": "Özür mesajı, dilekçe, iş başvurusu yazdır",
+  "youtube": "",
+  "yayin": "3 Ocak",
+  "kapak": "uclu",
+  "fayda": "Üç parçalı isteğe “kim gibi”yi ekleyip yazıyı kendi ağzına uydurur.",
+  "gorev": "Ertelediğiniz bir mesajı bu dört parçayla yazdırın. Beğenirseniz kendi adınızla gönderin.",
+  "oyun": {
+   "ad": "Dördüncü parça",
+   "sorular": [
+    {
+     "s": "“Kısa bir teşekkür mesajı yaz, komşuma gidecek.” Yazı sana benzesin diye ne eklersin?",
+     "o": [
+      "Çok uzun olsun.",
+      "Mahalleden bir komşu gibi, sıcak yaz.",
+      "Yanlış olmasın."
+     ],
+     "d": 1,
+     "a": "Dördüncü parça “kim gibi”. Ağzını o belirler."
+    },
+    {
+     "s": "Belediyeye dilekçe yazdırıyorsun. Hangi istek daha iyi?",
+     "o": [
+      "Dilekçe yaz.",
+      "Belediyeye kız.",
+      "Belediyeye, kaldırım tamiri için, kısa ve resmî bir dilekçe yaz. Bir mahalle sakini gibi olsun."
+     ],
+     "d": 2,
+     "a": "Dört parça da var: Ne, kime, nasıl, kim gibi."
+    },
+    {
+     "s": "Yapay zeka iş başvuruna yapmadığın bir işi yazmış. Ne yaparsın?",
+     "o": [
+      "Silerim, yalnız gerçekten yaptıklarımı yazarım.",
+      "Güzel durmuş, bırakırım.",
+      "Bir tane daha ekletirim."
+     ],
+     "d": 0,
+     "a": "Yazının altında senin adın var. Doğruluğundan sen sorumlusun."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Soğuk özür",
+    [
+     [
+      "Kemal Usta",
+      "Müşterinin ütüsünü geç verdim. “Özür mesajı yaz” dedim. Bak ne yazdı: “Tarafımızdan kaynaklanan gecikme...”"
+     ],
+     [
+      "Ayşe Teyze",
+      "Aman, icra kâğıdı sandım!"
+     ],
+     [
+      "Umay",
+      "Hediye sorarken üç parça söylemiştik. Ne, kime, nasıl. Birine gidecek yazıda bir parça daha ekleyeceğiz: Kim gibi?"
+     ],
+     [
+      "Umay",
+      "Böyle yazılan isteğe internette “prompt” derler. Duyarsanız şaşırmayın, istek demek."
+     ]
+    ]
+   ],
+   [
+    "Üç parça, artı bir",
+    [
+     [
+      "Umay",
+      "Ne istiyoruz? Kısa bir özür mesajı. Peki kime gidiyor?"
+     ],
+     [
+      "Kemal Usta",
+      "On yıllık müşterim. Kızgın ama iyi bir insan."
+     ],
+     [
+      "Umay",
+      "Nasıl olsun? Uzun mu, kısa mı?"
+     ],
+     [
+      "Kemal Usta",
+      "Üç cümle. Süslü laf istemem."
+     ],
+     [
+      "Umay",
+      "Şimdi yeni parça. Kim gibi yazsın? Siz nasıl konuşursunuz?"
+     ],
+     [
+      "Kemal Usta",
+      "Mahallenin tamircisi gibi. Düz, içten."
+     ]
+    ]
+   ],
+   [
+    "Göster",
+    [
+     [
+      "Umay",
+      "Yan yana yazıyorum: Kısa bir özür mesajı yaz. On yıllık müşterime gidecek, ütüsünü iki gün geç verdim."
+     ],
+     [
+      "Umay",
+      "Üç cümle olsun, süssüz olsun. Mahallenin tamircisi gibi yaz."
+     ],
+     [
+      "Kemal Usta",
+      "“Ütünüzü iki gün geciktirdim, kusura bakmayın. Bugün hazır, isterseniz ben getireyim.” Bu benim işte!"
+     ]
+    ]
+   ],
+   [
+    "Dilekçe ve iş başvurusu",
+    [
+     [
+      "Kemal Usta",
+      "Belediyeye dilekçe yazsam, yine bu dört parça mı?"
+     ],
+     [
+      "Umay",
+      "Aynı dört parça. Kaldırımın tamiri için, belediyeye, kısa ve resmî, bir mahalle sakini gibi."
+     ],
+     [
+      "Ayşe Teyze",
+      "Yeğenim iş arıyor. Başvuru yazısını da yazar mı?"
+     ],
+     [
+      "Umay",
+      "Yazar. Ama yapmadığı işi yapmış gibi yazdırmasın. Adını, numarasını da en sonda kendisi eklesin."
+     ]
+    ]
+   ],
+   [
+    "Eksik parçayı bul",
+    [
+     [
+      "Umay",
+      "Sıra izleyende. Şu istekte hangisi eksik? “Bir öğretmen gibi, kısa bir teşekkür mesajı yaz.”"
+     ],
+     [
+      "Ayşe Teyze",
+      "Kime gideceği yok!"
+     ],
+     [
+      "Umay",
+      "Bravo. Müdüre giden teşekkürle toruna giden teşekkür bir olmaz."
+     ],
+     [
+      "Kemal Usta",
+      "Peki her seferinde dördünü de mi yazacağım?"
+     ],
+     [
+      "Umay",
+      "Soru sorarken üçü yeter. Birine gidecek yazıda “kim gibi”yi de ekleyin."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Ne, kime, nasıl. Birine gidecekse, kim gibi."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Ertelediğiniz bir mesajı bu dört parçayla yazdırın. Beğenirseniz kendi adınızla gönderin."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Benim yazı hâlâ bana benzemiyor. Ben böyle “sevgili dostlar” demem ki!"
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 15,
+  "adres": "15-yaziyi-kendi-agzina-benzet",
+  "ad": "Yazıyı kendi ağzına benzet",
+  "youtube": "",
+  "yayin": "3 Ocak",
+  "kapak": "uclu",
+  "fayda": "Örnek vererek yazıyı kendine benzetir.",
+  "gorev": "Kendi yazdığınız iki mesajı örnek verin, üçüncüsünü yapay zekaya yazdırın. Bir yakınınıza sorun: Hangisini ben yazdım?",
+  "oyun": {
+   "ad": "Hangisini ben yazdım?",
+   "sorular": [
+    {
+     "s": "Yazının sana benzemesi için ne verirsin?",
+     "o": [
+      "Uzun bir tarif",
+      "Kendi yazdığım iki mesajı",
+      "Sevdiğim bir yazarın kitabını"
+     ],
+     "d": 1,
+     "a": "Kuaföre fotoğraf göstermek gibi. Tarif etme, göster."
+    },
+    {
+     "s": "Örnek mesajda müşterinin adı var. Ne yaparsın?",
+     "o": [
+      "Adı siler, öyle veririm.",
+      "Olduğu gibi veririm.",
+      "Telefon numarasını da eklerim."
+     ],
+     "d": 0,
+     "a": "Örnekte de başkasının bilgisi olmaz."
+    },
+    {
+     "s": "Örneklerden sonra ne dersin?",
+     "o": [
+      "Bunları unut.",
+      "Daha resmî yaz.",
+      "Aynı tarzda, salı günü köfte olduğunu duyuran bir mesaj yaz."
+     ],
+     "d": 2,
+     "a": "“Aynı tarzda” sözü örneğe bakmasını sağlar."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Yabancı bir ses",
+    [
+     [
+      "Ayşe Teyze",
+      "Müşterilere haftalık duyuru yazdırdım. “Sevgili dostlar, eşsiz lezzetler” diyor. Komşular beni tanımaz!"
+     ],
+     [
+      "Kemal Usta",
+      "Reklamcı tutmuş derler."
+     ],
+     [
+      "Umay",
+      "Ayşe Teyze, kuaföre “şöyle güzel bir şey yap” derseniz ne olur?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Bir keresinde dedim. Üç ay evden çıkmadım."
+     ],
+     [
+      "Umay",
+      "Peki ne yaparsanız istediğiniz olur?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Fotoğraf gösteririm! “Aynı böyle” derim."
+     ]
+    ]
+   ],
+   [
+    "Örnek göstermek",
+    [
+     [
+      "Umay",
+      "Yapay zekaya da örnek göstereceğiz. Daha önce kendi yazdığınız iki mesajı bulun."
+     ],
+     [
+      "Ayşe Teyze",
+      "Şu var: “Komşular, yarın mantı var. Az yaptım, geç kalan ağlamasın!”"
+     ],
+     [
+      "Kemal Usta",
+      "İşte Ayşe Hanım bu."
+     ],
+     [
+      "Umay",
+      "Bir tane daha?"
+     ],
+     [
+      "Ayşe Teyze",
+      "“Fasulye ocakta, ekmeğini alan gelsin.”"
+     ]
+    ]
+   ],
+   [
+    "Göster",
+    [
+     [
+      "Umay",
+      "Önce diyorum ki: “Aşağıda benim iki mesajım var. Yazış tarzıma bak.”"
+     ],
+     [
+      "Umay",
+      "Mesajları yapıştırıyorum. İçinde müşteri adı var mı diye bakıyorum. Yok, tamam."
+     ],
+     [
+      "Umay",
+      "Sonra ekliyorum: “Aynı tarzda, salı günü köfte olduğunu duyuran bir mesaj yaz.”"
+     ],
+     [
+      "Ayşe Teyze",
+      "“Komşular, salı köfte var. Kokuyu alan kapıda, erken gelen kazanır!” Aa, bu benim!"
+     ]
+    ]
+   ],
+   [
+    "Kaç örnek?",
+    [
+     [
+      "Umay",
+      "Bir örnek de olur ama iki üç örnek daha iyi anlatır."
+     ],
+     [
+      "Kemal Usta",
+      "Peki başkasının yazısını örnek versem?"
+     ],
+     [
+      "Umay",
+      "Tarzını kendinizden alın. Başkasının yazısını kopyalatmak hem ayıp hem de hakkına girmek olabilir."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Tarif etme, göster. İki örnek ver, “aynı tarzda” de."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Kendi yazdığınız iki mesajı örnek verin, üçüncüsünü yapay zekaya yazdırın. Bir yakınınıza sorun: Hangisini ben yazdım?"
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Kemal Usta",
+      "Ben daha büyük iş istedim. “Dükkânı taşıyacağım, plan yap” dedim. Bir sayfa laf yazdı, hiçbiri işime yaramadı."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 16,
+  "adres": "16-buyuk-bir-isi-adim-adim-bitir",
+  "ad": "Büyük bir işi adım adım bitir",
+  "youtube": "",
+  "yayin": "3 Ocak",
+  "kapak": "kemal",
+  "fayda": "Büyük bir işi adım adım isteyerek bitirir.",
+  "gorev": "Gözünüzde büyüyen bir işi seçin. Yalnız ilk adımını bugün yapın.",
+  "oyun": {
+   "ad": "Sıraya koy",
+   "sorular": [
+    {
+     "s": "Büyük bir iş için ilk ne istersin?",
+     "o": [
+      "Bütün planı bir kerede",
+      "Önce bana en çok beş soru sormasını",
+      "Süslü bir giriş yazısı"
+     ],
+     "d": 1,
+     "a": "Seni tanımadan yaptığı plan boş laf olur."
+    },
+    {
+     "s": "Sıradaki adım hangisi?",
+     "o": [
+      "Yalnız başlıkları istemek",
+      "Her günü tek tek yazdırmak",
+      "Planı bitmiş saymak"
+     ],
+     "d": 0,
+     "a": "Başlıklar kısa olur, eksiği hemen görürsün."
+    },
+    {
+     "s": "Başlıklarda elektrik işi unutulmuş. Ne zaman söylersin?",
+     "o": [
+      "Her şey bitince",
+      "Hiç söylemem",
+      "Şimdi, ayrıntıya geçmeden"
+     ],
+     "d": 2,
+     "a": "Temel eğriyse duvarı örmeden düzeltilir."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Bir sayfa laf",
+    [
+     [
+      "Kemal Usta",
+      "“Planlama önemlidir, iletişim önemlidir...” Ben bunları biliyorum! Pazartesi ne yapacağım, onu söyle."
+     ],
+     [
+      "Umay",
+      "Kemal Usta, bir motoru tek seferde mi sökersiniz?"
+     ],
+     [
+      "Kemal Usta",
+      "Olur mu, önce kapak, sonra kayış, sonra..."
+     ],
+     [
+      "Umay",
+      "Büyük işi yapay zekadan da öyle isteyeceğiz. Parça parça."
+     ]
+    ]
+   ],
+   [
+    "Birinci adım: Soru sordur",
+    [
+     [
+      "Umay",
+      "Yazıyorum: “Tamir dükkânımı ay sonunda taşıyacağım. Plan yapmadan önce bana en çok beş soru sor.”"
+     ],
+     [
+      "Kemal Usta",
+      "Kaç makine var, taşıyacak araç var mı, müşteride kalan iş var mı... Bak bunu düşünmemiştim!"
+     ],
+     [
+      "Umay",
+      "Cevapları veriyoruz. Müşteri adı yazmadan."
+     ]
+    ]
+   ],
+   [
+    "İkinci adım: Başlıkları iste",
+    [
+     [
+      "Umay",
+      "Şimdi yalnız başlıkları istiyorum: “İşi en çok beş başlığa böl. Ayrıntıya girme.”"
+     ],
+     [
+      "Kemal Usta",
+      "Haber ver, işleri teslim et, sök, taşı, kur. Güzel. Ama elektriği unutmuş."
+     ],
+     [
+      "Umay",
+      "Eksik varsa hangi adımda söylemek daha kolay? Şimdi mi, en sonda mı?"
+     ],
+     [
+      "Kemal Usta",
+      "Şimdi. Temel eğriyse duvarı örmeden düzeltirsin."
+     ]
+    ]
+   ],
+   [
+    "Üçüncü adım: Tek tek aç",
+    [
+     [
+      "Umay",
+      "Elektriği ekletiyorum. Sonra: “Yalnız birinci başlığı aç, gün gün yaz.”"
+     ],
+     [
+      "Kemal Usta",
+      "Pazartesi kapıya yazı as, salı müşterileri ara. Tamam, bunu yaparım!"
+     ],
+     [
+      "Ayşe Teyze",
+      "Ben de bayram temizliğini böyle böleceğim. Yoksa evi bir günde yıkıyorum."
+     ],
+     [
+      "Umay",
+      "Bir başlık bitince ötekine geçin. Hepsini birden istemeyin."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Önce sor, sonra başlık çıkar, sonra tek tek aç."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Gözünüzde büyüyen bir işi seçin. Yalnız ilk adımını bugün yapın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Umay, geçen hafta öyle güzel bir istek yazmıştım ki! Ama nereye yazdım, bulamıyorum."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 17,
+  "adres": "17-ise-yarayan-isteklerini-sakla",
+  "ad": "İşe yarayan isteklerini sakla",
+  "youtube": "",
+  "yayin": "3 Ocak",
+  "kapak": "ayse",
+  "fayda": "İşe yarayan isteklerini saklar, her gün yeniden yazmaz.",
+  "gorev": "“İsteklerim” sayfasını açın ve üç istek yazın.",
+  "oyun": {
+   "ad": "Deftere girer mi?",
+   "sorular": [
+    {
+     "s": "Üç kez denedin, üçünde de güzel sonuç veren istek",
+     "o": [
+      "Girer",
+      "Girmez"
+     ],
+     "d": 0,
+     "a": "Üç kez işe yaradıysa sakla."
+    },
+    {
+     "s": "Bir kez denedin, karışık sonuç veren istek",
+     "o": [
+      "Girer",
+      "Girmez"
+     ],
+     "d": 1,
+     "a": "Önce düzelt. Defter kalabalık olursa aradığını bulamazsın."
+    },
+    {
+     "s": "“Pazartesi için kuru fasulyenin alışveriş listesini çıkar.” Her hafta kullanmak için hangi yeri boş bırakırsın?",
+     "o": [
+      "“Alışveriş listesini çıkar” yerini",
+      "Hiçbir yeri",
+      "Gün ve yemek adını"
+     ],
+     "d": 2,
+     "a": "Değişen yer boş kalır, kalanı hep aynı."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Aynı yazı, onuncu kez",
+    [
+     [
+      "Ayşe Teyze",
+      "Haftalık alışveriş listesini ne güzel çıkarmıştı. Baştan yazdım, bu sefer karman çorman oldu."
+     ],
+     [
+      "Umay",
+      "Ayşe Teyze, annenizden kalan börek tarifini nerede saklarsınız?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Tarif defterimde. Kenarında yağ lekesi var, oradan bulurum."
+     ],
+     [
+      "Umay",
+      "Güzel isteklere de bir tarif defteri açacağız."
+     ]
+    ]
+   ],
+   [
+    "Deftere ne yazılır?",
+    [
+     [
+      "Umay",
+      "Not defterinde yeni bir sayfa açıyorum. Adı “İsteklerim” olsun."
+     ],
+     [
+      "Umay",
+      "Her istek için iki satır. Birinci satır, ne işe yaradığı. İkinci satır, isteğin kendisi."
+     ],
+     [
+      "Ayşe Teyze",
+      "“Alışveriş listesi. Şu yemekler için malzeme listesi çıkar, evde olanları sorup düş.”"
+     ],
+     [
+      "Umay",
+      "Çok güzel. Peki yemek adları her hafta değişmiyor mu?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Değişiyor. O zaman her hafta yeniden mi yazacağım?"
+     ]
+    ]
+   ],
+   [
+    "Boşluk bırakmak",
+    [
+     [
+      "Umay",
+      "Hayır. Değişen yere boşluk bırakacağız. “Yemekler: nokta nokta nokta.”"
+     ],
+     [
+      "Kemal Usta",
+      "Benim fişler gibi! “Sayın nokta nokta, cihazınız hazır.”"
+     ],
+     [
+      "Umay",
+      "Aynen. Sizin fişte değişen yer hangisi, değişmeyen hangisi?"
+     ],
+     [
+      "Kemal Usta",
+      "Ad değişir, tarih değişir. Kalanı hep aynı."
+     ],
+     [
+      "Umay",
+      "Demek ki defteriniz yarı yarıya hazır bile."
+     ]
+    ]
+   ],
+   [
+    "Kaç tane?",
+    [
+     [
+      "Ayşe Teyze",
+      "Ben hepsini yazayım, elli tane olsun!"
+     ],
+     [
+      "Umay",
+      "Elli tane olursa aramaktan kullanamazsınız. En sık yaptığınız üç işle başlayın."
+     ],
+     [
+      "Umay",
+      "Bir istek üç kez güzel sonuç verdiyse deftere girsin. Vermediyse girmesin."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Üç kez işe yaradıysa sakla, değişen yeri boş bırak."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: “İsteklerim” sayfasını açın ve üç istek yazın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Kemal Usta",
+      "Ben bu yapay zekayı sevdim. Ama günümün neresinde işe yarar, hâlâ bilmiyorum."
+     ],
+     [
+      "Umay",
+      "Kemal Usta, bana bir haftanızı anlatın."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 18,
+  "adres": "18-bir-haftanda-kolaylasacak-isi-bul",
+  "ad": "Bir haftanda kolaylaşacak işi bul",
+  "youtube": "",
+  "yayin": "3 Ocak",
+  "kapak": "uclu",
+  "fayda": "Hangi işi yapay zekaya vereceğine kendisi karar verir.",
+  "gorev": "Dün yaptığınız on küçük işi yazın, üç kovaya ayırın. Ortadan birini seçip ona bir yardımcı kartı yazın.",
+  "oyun": {
+   "ad": "Üç kova",
+   "sorular": [
+    {
+     "s": "Bozuk ütüyü tamir etmek",
+     "o": [
+      "Bende kalır",
+      "O hazırlar, ben bakarım",
+      "Ona hiç verilmez"
+     ],
+     "d": 0,
+     "a": "Yapay zekanın eli yok."
+    },
+    {
+     "s": "Müşterilerin borcu yazan defter",
+     "o": [
+      "Bende kalır",
+      "O hazırlar, ben bakarım",
+      "Ona hiç verilmez"
+     ],
+     "d": 2,
+     "a": "Başkasının bilgisi ve para, ikisi birden."
+    },
+    {
+     "s": "Efe sınava çalışıyor. Yapay zekaya ne yazmalı?",
+     "o": [
+      "Ödevimi yap.",
+      "Konuyu basitçe anlat, sonra bana tek tek soru sor.",
+      "Sınavdaki soruları söyle."
+     ],
+     "d": 1,
+     "a": "Ödevi o yaparsa Efe öğrenmez. Takıldığı yere kitabından da bakar."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "\"Ben tamir yaparım\"",
+    [
+     [
+      "Umay",
+      "Bir haftada ne yaparsınız?"
+     ],
+     [
+      "Kemal Usta",
+      "Ne yapacağım kızım, tamir yaparım."
+     ],
+     [
+      "Ayşe Teyze",
+      "Dün iki saat fatura aradın, onu saymıyor musun?"
+     ],
+     [
+      "Umay",
+      "Sayacağız. Yorulduğumuz yer çoğu zaman orası."
+     ]
+    ]
+   ],
+   [
+    "Küçük parçalar",
+    [
+     [
+      "Umay",
+      "Bir kâğıda dün ne yaptıysanız kısa kısa yazın. Yanına kaç dakika sürdüğünü koyun."
+     ],
+     [
+      "Kemal Usta",
+      "Üç ütü yaptım. Fatura aradım. Parça sordum."
+     ],
+     [
+      "Umay",
+      "“Parça sordum”un içinde kaç iş var?"
+     ],
+     [
+      "Kemal Usta",
+      "Mesajı yazıyorum, sonra fiyatları karşılaştırıyorum. İki işmiş!"
+     ],
+     [
+      "Umay",
+      "Tek oturuşta biten parçada durun. Evde de tarlada da masa başında da yöntem aynı."
+     ]
+    ]
+   ],
+   [
+    "Üç kova",
+    [
+     [
+      "Umay",
+      "Şimdi parçaları üç kovaya atacağız. Bir: Bende kalır. İki: O hazırlar, ben bakarım. Üç: Ona hiç verilmez."
+     ],
+     [
+      "Kemal Usta",
+      "Ütüyü o tamir etsin!"
+     ],
+     [
+      "Ayşe Teyze",
+      "Yapay zekanın eli mi var? O sende kalır. Ben de hamur açmayı vermem, o benim keyfim."
+     ],
+     [
+      "Umay",
+      "Yazmak, özetlemek, listelemek, fikir bulmak ikinci kovaya girer."
+     ],
+     [
+      "Kemal Usta",
+      "Parça sorma mesajı oraya. Fiyatları karşılaştırmak da. Ama hesabı ben bir daha yaparım."
+     ],
+     [
+      "Umay",
+      "Müşterinin borcu yazan defter?"
+     ],
+     [
+      "Kemal Usta",
+      "Üçüncü kova. Kırmızı ışık ve başkasının sırrı oraya. Kapağını da kapatırım!"
+     ]
+    ]
+   ],
+   [
+    "Efe'nin ödevi",
+    [
+     [
+      "Ayşe Teyze",
+      "Bizim Efe ödevini yapay zekaya yazdırıyor. O hangi kova?"
+     ],
+     [
+      "Kemal Usta",
+      "Bende kalır! Yoksa ödevi yapay zeka öğrenir, Efe öğrenmez."
+     ],
+     [
+      "Umay",
+      "Çok doğru. Ama ondan ders çalışırken yardım alabilir. Şöyle yazsın:"
+     ],
+     [
+      "Umay",
+      "“Bu konuyu bana basitçe anlat. Sonra tek tek soru sor. Ben cevap vermeden cevabı söyleme.”"
+     ],
+     [
+      "Ayşe Teyze",
+      "Takıldığı yere de kitabından baksın. Bu da yanılabilir!"
+     ]
+    ]
+   ],
+   [
+    "Hangisinden başlamalı?",
+    [
+     [
+      "Umay",
+      "Ortadaki kovaya bakın. En çok zaman yiyen hangisi?"
+     ],
+     [
+      "Kemal Usta",
+      "Parça sorma mesajı. Haftada beş kere, her biri yirmi dakika."
+     ],
+     [
+      "Umay",
+      "O zaman ilk işiniz o."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Gününü parçala, üç kovaya ayır, ortadakinden başla."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Dün yaptığınız on küçük işi yazın, üç kovaya ayırın. Ortadan birini seçip ona bir yardımcı kartı yazın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Kemal Usta",
+      "Yazdım bile! Ama her seferinde not defteri, kopyala, yapıştır... Benim parmaklar kalın demiştim."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": [
+   {
+    "b": "Ödevde yapay zeka cevabı doğrulanmalı",
+    "l": [
+     [
+      "MEB rehberi, 2026",
+      "https://ttkbyayin.meb.gov.tr/yayin/369"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "no": 19,
+  "adres": "19-yardimcini-tek-dokunusla-ac",
+  "ad": "Yardımcını tek dokunuşla aç",
+  "youtube": "",
+  "yayin": "3 Ocak",
+  "kapak": "kemal",
+  "fayda": "Yardımcısını tek dokunuşla açılacak yere koyar.",
+  "gorev": "Bir kartınızı böyle kaydedin ve bir kez çağırın. Bu özellik sizde yoksa kartı telefonunuzun ana ekranındaki bir nota koyun.",
+  "oyun": {
+   "ad": "Çırak nerede?",
+   "sorular": [
+    {
+     "s": "Yardımcı kartını uygulamaya kaydettin. Defterdekini ne yaparsın?",
+     "o": [
+      "Silerim.",
+      "Saklarım.",
+      "Herkesle paylaşırım."
+     ],
+     "d": 1,
+     "a": "Uygulama değişirse kartın elinde kalır."
+    },
+    {
+     "s": "Gemini’de kayıtlı beceriyi sohbette nasıl çağırırsın?",
+     "o": [
+      "Telefonu sallarım.",
+      "Kartı baştan yazarım.",
+      "Eğik çizgiye basar, listeden seçerim."
+     ],
+     "d": 2,
+     "a": "Eğik çizgi şudur: /"
+    },
+    {
+     "s": "Bu özellik senin uygulamanda yoksa ne yaparsın?",
+     "o": [
+      "Kartı ana ekrandaki bir nota koyar, oradan kopyalarım.",
+      "Vazgeçerim.",
+      "Hemen ücretli sürümü alırım."
+     ],
+     "d": 0,
+     "a": "Yardımcın kartın kendisidir. Tek dokunuş yalnız kolaylıktır."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Uzaktaki çırak",
+    [
+     [
+      "Kemal Usta",
+      "Çırağı bodruma koymuşum gibi. Her iş için merdiven iniyorum."
+     ],
+     [
+      "Umay",
+      "O zaman onu tezgâhın yanına alalım."
+     ],
+     [
+      "Ayşe Teyze",
+      "Kopyala yapıştır bitiyor mu?"
+     ],
+     [
+      "Umay",
+      "Bitiyor. Yapay zekanın kendisine öğretip saklayacağız."
+     ]
+    ]
+   ],
+   [
+    "Nereye koyacağız?",
+    [
+     [
+      "Umay",
+      "Gemini’de bunun adı “Beceriler”. Öteki uygulamalarda adı farklıdır, mantığı aynıdır."
+     ],
+     [
+      "Umay",
+      "Menüye dokunuyorum. Sonra Özelleştir. Sonra Beceriler. Sonra Oluştur."
+     ],
+     [
+      "Umay",
+      "“Manuel olarak oluştur”u seçiyorum. Yani kendim yazacağım."
+     ]
+    ]
+   ],
+   [
+    "Üç kutu",
+    [
+     [
+      "Umay",
+      "Karşıma üç kutu çıkıyor. Birincisi ad. Kısa ve boşluksuz yazıyorum: parca-sor."
+     ],
+     [
+      "Umay",
+      "İkincisi açıklama. “Parçacıya parça sorma mesajı yazılacağı zaman kullan.”"
+     ],
+     [
+      "Umay",
+      "Üçüncüsü talimat. Yani ona ne yapacağını anlattığımız yer. Buraya ne koyacağız sizce?"
+     ],
+     [
+      "Kemal Usta",
+      "Not defterindeki kartı! Hazır zaten."
+     ],
+     [
+      "Umay",
+      "Aynen. Yapıştırıyorum ve Oluştur’a dokunuyorum."
+     ]
+    ]
+   ],
+   [
+    "Çağırmak",
+    [
+     [
+      "Umay",
+      "Klavyede sağa yatık bir çizgi var, adı eğik çizgi. Sohbette ona basıyorum. Çıkan listeden parca-sor’u seçiyorum."
+     ],
+     [
+      "Kemal Usta",
+      "Ütü termostatı, iki adet diyorum... Mesaj hazır! Merdiven bitti!"
+     ],
+     [
+      "Ayşe Teyze",
+      "Not defterindeki kartı sileyim mi o zaman?"
+     ],
+     [
+      "Umay",
+      "Silmeyin. Uygulama değişirse kartınız yine elinizde olur. Yemeğin tarifi sizde kalsın."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Kartı defterde sakla, kopyasını elinin altına koy."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Bir kartınızı böyle kaydedin ve bir kez çağırın. Bu özellik sizde yoksa kartı telefonunuzun ana ekranındaki bir nota koyun."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "İki haftadır kullanıyorum. Ama işe yarıyor mu, yoksa oyalanıyor muyum, anlayamadım."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": [
+   {
+    "b": "Beceriler menüsü ve eğik çizgi",
+    "l": [
+     [
+      "Google",
+      "https://support.google.com/gemini/answer/18560919?hl=tr"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "no": 20,
+  "adres": "20-kac-dakika-kazandigini-hesapla",
+  "ad": "Kaç dakika kazandığını hesapla",
+  "youtube": "",
+  "yayin": "3 Ocak",
+  "kapak": "uclu",
+  "fayda": "Yapay zekanın gerçekten işe yarayıp yaramadığını ölçer.",
+  "gorev": "Bir işinizi bir hafta boyunca ölçün. Üç sayıyı kâğıda yazın.",
+  "oyun": {
+   "ad": "Saat tut",
+   "sorular": [
+    {
+     "s": "Eskiden yirmi dakikaydı, şimdi okuyup düzeltmek dahil beş dakika. Haftada iki kez yapıyorsun. Haftada kaç dakika kazandın?",
+     "o": [
+      "On beş",
+      "Otuz",
+      "Kırk"
+     ],
+     "d": 1,
+     "a": "Bir seferde on beş dakika. İki kez, otuz dakika eder."
+    },
+    {
+     "s": "Elle beş dakika süren mesaj, yapay zekayla kırk dakika sürüyor. Ne yaparsın?",
+     "o": [
+      "Alışana kadar hep yapay zekaya yazdırırım.",
+      "Süreyi saymam.",
+      "O işi elle yaparım."
+     ],
+     "d": 2,
+     "a": "Kazandırmıyorsa bırak. Her işte kullanmak zorunda değilsin."
+    },
+    {
+     "s": "Süreyi sayarken neyi unutmamalısın?",
+     "o": [
+      "Okuyup düzelttiğim süreyi",
+      "Çay içtiğim süreyi",
+      "Telefonu şarj ettiğim süreyi"
+     ],
+     "d": 0,
+     "a": "Kontrol etmek de işin parçası."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Oyalanma",
+    [
+     [
+      "Ayşe Teyze",
+      "Dün bir mesajı güzelleştireceğim diye kırk dakika uğraştım. Elle yazsam beş dakikaydı!"
+     ],
+     [
+      "Kemal Usta",
+      "Benimki öyle değil. Ama ben de saymadım."
+     ],
+     [
+      "Umay",
+      "O zaman saat tutalım. Hissetmek yetmez, sayalım."
+     ]
+    ]
+   ],
+   [
+    "İki sayı",
+    [
+     [
+      "Umay",
+      "İki sayı yazacağız. Eskiden kaç dakikaydı? Şimdi kaç dakika?"
+     ],
+     [
+      "Kemal Usta",
+      "Parça mesajı eskiden yirmi dakikaydı. Şimdi okuyup düzeltmek dahil beş dakika."
+     ],
+     [
+      "Umay",
+      "Kontrol etme süresini de saydınız, aferin. Kaç dakika kazandınız?"
+     ],
+     [
+      "Kemal Usta",
+      "On beş. Haftada beş kere yapıyorum..."
+     ],
+     [
+      "Ayşe Teyze",
+      "Yetmiş beş dakika! Bir saatten fazla."
+     ]
+    ]
+   ],
+   [
+    "Üçüncü sayı",
+    [
+     [
+      "Umay",
+      "Bir sayı daha var. Kaç kere yanlış çıktı?"
+     ],
+     [
+      "Kemal Usta",
+      "Beş mesajda bir kere. Yanlış kod yazmıştı, okurken yakaladım."
+     ],
+     [
+      "Umay",
+      "Yakaladığınız sürece sorun yok. Yanlış çoksa kartı düzeltin."
+     ]
+    ]
+   ],
+   [
+    "Bırakmayı bilmek",
+    [
+     [
+      "Umay",
+      "Ayşe Teyze, sizin mesaj işi eskiden beş, şimdi kırk dakika. Ne yapmalı?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Bırakmalı! Onu elimle yazarım."
+     ],
+     [
+      "Umay",
+      "Aynen. Her işte yapay zeka kullanmak zorunda değilsiniz. Kazandırmıyorsa bırakın."
+     ],
+     [
+      "Ayşe Teyze",
+      "Kazandığım vakitte ne yapacağım peki?"
+     ],
+     [
+      "Kemal Usta",
+      "Çay içeriz!"
+     ],
+     [
+      "Umay",
+      "Bence en doğru cevap bu."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Önce kaç, şimdi kaç, kaç yanlış. Kazandırmıyorsa bırak."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Bir işinizi bir hafta boyunca ölçün. Üç sayıyı kâğıda yazın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Kemal Usta",
+      "Vaktim oldu, müşterim olmadı Umay. Bu dükkâna daha çok insan nasıl gelir?"
+     ],
+     [
+      "Umay",
+      "Önce tabelanıza bir bakalım."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 21,
+  "adres": "21-nis-nedir-isini-nasil-daraltirsin",
+  "ad": "Niş nedir, işini nasıl daraltırsın?",
+  "youtube": "",
+  "yayin": "3 Ocak",
+  "kapak": "uclu",
+  "fayda": "Nişin ne olduğunu anlar ve geniş bir işi daraltmayı öğrenir.",
+  "gorev": "Bildiğiniz ya da sevdiğiniz üç işi yazın. Her birini bu iki soruyla daraltın.",
+  "oyun": {
+   "ad": "Tabelayı düzelt",
+   "sorular": [
+    {
+     "s": "Hangi tabela bir niş anlatıyor?",
+     "o": [
+      "Her şey tamir edilir",
+      "Evinde dikiş dikenlere dikiş makinesi tamiri",
+      "Kaliteli hizmet"
+     ],
+     "d": 1,
+     "a": "Kimin için ve hangi derdi için, ikisi de belli."
+    },
+    {
+     "s": "“Yemek yaparım” sözünü daraltmak için ilk ne sorarsın?",
+     "o": [
+      "Kimin için?",
+      "Kaç liraya?",
+      "Hangi tencerede?"
+     ],
+     "d": 0,
+     "a": "Sonra ikinci soru gelir: Hangi derdi için?"
+    },
+    {
+     "s": "“Yalnız mor dikiş makinesi tamiri” için ne dersin?",
+     "o": [
+      "Tam bana göre, hemen başla.",
+      "Biraz daha daralt.",
+      "Fazla dar olabilir, arayan var mı diye bakmalı."
+     ],
+     "d": 2,
+     "a": "Daraltırken de ölçü var. Arayanı yoksa iş olmaz."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Gelmeyen müşteri",
+    [
+     [
+      "Kemal Usta",
+      "Tabelaya “Her şey tamir edilir” yazdım. Üç gündür kapıdan giren yok!"
+     ],
+     [
+      "Ayşe Teyze",
+      "Benim dikiş makinem bozuk. Sana getirmek aklıma gelmedi ki."
+     ],
+     [
+      "Kemal Usta",
+      "Ayşe Hanım, ben otuz yıllık dikiş makinesi ustasıyım!"
+     ],
+     [
+      "Umay",
+      "Tabelada yazmıyor. Her şeyi yazınca hiçbir şey görünmüyor."
+     ]
+    ]
+   ],
+   [
+    "Niş nedir?",
+    [
+     [
+      "Umay",
+      "Ayşe Teyze, ceketinizin düğmesi koptu. Markete mi gidersiniz, düğmeciye mi?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Düğmeciye. Aradığım düğme ondadır, işini de bilir."
+     ],
+     [
+      "Umay",
+      "İşte düğmecinin yaptığına “niş” derler. Belli kişilerin belli bir ihtiyacına odaklanmak demek."
+     ],
+     [
+      "Kemal Usta",
+      "Yani herkese her şeyi değil, birilerine bir şeyi."
+     ],
+     [
+      "Umay",
+      "Bundan güzel anlatılmaz."
+     ]
+    ]
+   ],
+   [
+    "Daraltmak",
+    [
+     [
+      "Umay",
+      "Geniş bir işi iki soruyla daraltırız. Kimin için? Hangi derdi için?"
+     ],
+     [
+      "Umay",
+      "“Tamir yaparım” geniş. Kimin için, Kemal Usta?"
+     ],
+     [
+      "Kemal Usta",
+      "Evinde dikiş dikenler için."
+     ],
+     [
+      "Umay",
+      "Hangi dertleri için?"
+     ],
+     [
+      "Kemal Usta",
+      "Makineleri durunca elindeki iş yarım kalıyor. Aa, daraldı!"
+     ],
+     [
+      "Ayşe Teyze",
+      "Benimki de “yemek” idi. “Çalışan komşulara akşam yemeği” desem?"
+     ],
+     [
+      "Umay",
+      "O da bir niş. Bunlar yalnız örnek, sizinki bambaşka olabilir."
+     ]
+    ]
+   ],
+   [
+    "Çok mu dar?",
+    [
+     [
+      "Kemal Usta",
+      "Peki daraltırken fazla kaçırırsam?"
+     ],
+     [
+      "Umay",
+      "Olabilir. “Yalnız mor dikiş makinesi” derseniz kaç kişi gelir?"
+     ],
+     [
+      "Kemal Usta",
+      "Mor makine ömrümde bir tane gördüm."
+     ],
+     [
+      "Umay",
+      "O yüzden sonraki derste gerçekten arayan var mı, ona bakacağız."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Kimin için, hangi derdi için? İki soruyla daralt."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Bildiğiniz ya da sevdiğiniz üç işi yazın. Her birini bu iki soruyla daraltın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Yapay zekaya sordum, “kedilere mantı sat” dedi. Çok kazandırırmış!"
+     ],
+     [
+      "Umay",
+      "Kedilere mantı mı? Bunu araştırmadan bırakmayalım."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 22,
+  "adres": "22-isini-arayan-var-mi-arastir",
+  "ad": "İşini arayan var mı, araştır",
+  "youtube": "",
+  "yayin": "4 Ocak",
+  "kapak": "kemal",
+  "fayda": "Bir nişi arayan var mı, kendisi araştırıp doğrular.",
+  "gorev": "Daralttığınız bir iş için beş dert yazın. Her birinin yanına nereden duyduğunuzu ekleyin.",
+  "oyun": {
+   "ad": "Doğru mu, uydurma mı?",
+   "sorular": [
+    {
+     "s": "Yapay zeka “Bu iş çok aranıyor” dediyse araştırmaya gerek yok.",
+     "o": [
+      "Doğru",
+      "Uydurma"
+     ],
+     "d": 1,
+     "a": "O tahmin eder. Yorumlara, aramaya ve insanlara sen bakarsın."
+    },
+    {
+     "s": "Google Trends’te yüz yazıyorsa o sözü yüz kişi aramış demektir.",
+     "o": [
+      "Doğru",
+      "Uydurma"
+     ],
+     "d": 1,
+     "a": "Yüz, o sözün en çok arandığı zamanı gösterir. Kişi sayısı değildir."
+    },
+    {
+     "s": "İnsanların derdini ürün yorumlarından öğrenebilirsin.",
+     "o": [
+      "Doğru",
+      "Uydurma"
+     ],
+     "d": 0,
+     "a": "En çok neden şikâyet edildiğine bak."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Kim istiyor?",
+    [
+     [
+      "Ayşe Teyze",
+      "Mahallenin kedilerine sordum. Mantıya dönüp bakmadılar!"
+     ],
+     [
+      "Umay",
+      "Yapay zeka fikir verir ama arayan olduğunu bilmez, tahmin eder. Biz gidip bakacağız."
+     ]
+    ]
+   ],
+   [
+    "Dertler nerede görülür?",
+    [
+     [
+      "Umay",
+      "İnsanlar derdini nerede söyler sizce?"
+     ],
+     [
+      "Kemal Usta",
+      "Dükkânda bana söylüyorlar. Hep aynı şeyi."
+     ],
+     [
+      "Umay",
+      "Birinci yer bu, size en çok sorulan soru. İkinci yer, ürünlerin altındaki yorumlar. En çok neden şikâyet ediliyor?"
+     ],
+     [
+      "Umay",
+      "Üçüncü yer, Google’ın arama kutusu. “Dikiş makinesi” yazıyorum ama göndermiyorum."
+     ],
+     [
+      "Kemal Usta",
+      "Altında öneriler açıldı. Tamiri, ayarı, ip koparıyor..."
+     ],
+     [
+      "Umay",
+      "Bunlar çoğunlukla insanların gerçekten yaptığı aramalardan gelir. Hepsini not alıyorum."
+     ]
+    ]
+   ],
+   [
+    "Yapay zekaya ne sorulur?",
+    [
+     [
+      "Umay",
+      "Şimdi yapay zekaya soruyorum: “Evinde dikiş dikenlerin en sık yaşadığı on derdi yaz. Emin olmadıklarını belirt.”"
+     ],
+     [
+      "Kemal Usta",
+      "Güzel liste. Ama yarısı doğru mu, bilmiyorum."
+     ],
+     [
+      "Umay",
+      "O zaman bu cevap hangi ışık?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Sarı! Bir yere daha bakarız."
+     ]
+    ]
+   ],
+   [
+    "Doğrulamak",
+    [
+     [
+      "Umay",
+      "Her derdin yanına soruyoruz: Bunu yorumlarda, aramada ya da bir insandan duydum mu?"
+     ],
+     [
+      "Umay",
+      "Bir de “Google Trends” var. Bir sözün aranması zamanla artıyor mu, azalıyor mu, onu gösterir. Ücretsizdir."
+     ],
+     [
+      "Kemal Usta",
+      "Oradaki yüz sayısı, yüz kişi mi demek?"
+     ],
+     [
+      "Umay",
+      "Hayır. O sözün en çok arandığı zaman yüz sayılır. Kişi sayısını söylemez."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Yapay zeka aday bulur, arayan var mı diye sen bakarsın."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Daralttığınız bir iş için beş dert yazın. Her birinin yanına nereden duyduğunuzu ekleyin."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Kemal Usta",
+      "Üç aday çıkardım. Üçü de güzel. Yazı tura mı atsam?"
+     ],
+     [
+      "Umay",
+      "Parayı cebinize koyun, bize terazi lazım."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": [
+   {
+    "b": "Arama önerileri gerçek aramalardan gelir",
+    "l": [
+     [
+      "Google",
+      "https://support.google.com/websearch/answer/7368877"
+     ]
+    ]
+   },
+   {
+    "b": "Trends’te 100 kişi sayısı değildir",
+    "l": [
+     [
+      "Google",
+      "https://support.google.com/trends/answer/4365533?hl=tr"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "no": 23,
+  "adres": "23-uc-is-fikrinden-birini-sec",
+  "ad": "Üç iş fikrinden birini seç",
+  "youtube": "",
+  "yayin": "4 Ocak",
+  "kapak": "uclu",
+  "fayda": "Adaylarını tartar ve kendine uyan nişi kendisi seçer.",
+  "gorev": "Üç adayınızı tartın. En yüksek puanlıyı yuvarlak içine alın.",
+  "oyun": {
+   "ad": "Terazi",
+   "sorular": [
+    {
+     "s": "Arayan var, iki. Yer var, bir. Yapabilirim, iki. Toplam kaç?",
+     "o": [
+      "Dört",
+      "Beş",
+      "Altı"
+     ],
+     "d": 1,
+     "a": "İki, bir, iki daha: Beş."
+    },
+    {
+     "s": "Arayanı çok, yeri var ama bu işi hiç bilmiyorsun. Ne yaparsın?",
+     "o": [
+      "Bekletir, önce öğrenirim.",
+      "Hemen başlarım.",
+      "Bildiğimi söylerim."
+     ],
+     "d": 0,
+     "a": "Sıfır varsa bekle. Bilmediğin iş insanı mağdur eder."
+    },
+    {
+     "s": "Terazide yüksek puan ne demek?",
+     "o": [
+      "Kesin kazanacağım.",
+      "Kredi çekebilirim.",
+      "Denemeye değer."
+     ],
+     "d": 2,
+     "a": "Puan kazanç sözü değildir."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Yazı tura",
+    [
+     [
+      "Kemal Usta",
+      "Yazı gelirse dikiş makinesi, tura gelirse telefon tamiri."
+     ],
+     [
+      "Ayşe Teyze",
+      "Sen telefon tamirini biliyor musun ki?"
+     ],
+     [
+      "Kemal Usta",
+      "Bilmiyorum. Ama herkesin telefonu var!"
+     ],
+     [
+      "Umay",
+      "Arayanın çok olması yetmez. Üç şeyi birden tartacağız."
+     ]
+    ]
+   ],
+   [
+    "Üç soru",
+    [
+     [
+      "Umay",
+      "Birinci soru: Arayan var mı? İkinci soru: Bana yer var mı? Üçüncü soru: Ben yapabilir miyim?"
+     ],
+     [
+      "Ayşe Teyze",
+      "“Yer var mı” ne demek?"
+     ],
+     [
+      "Umay",
+      "Aynı işi yapan çok mu, müşterileri memnun mu? Eksik bıraktıkları bir şey varsa orada size yer vardır."
+     ],
+     [
+      "Umay",
+      "Her soruya sıfır, bir ya da iki puan veriyoruz. Yoksa sıfır, biraz varsa bir, çoksa iki."
+     ]
+    ]
+   ],
+   [
+    "Tartalım",
+    [
+     [
+      "Kemal Usta",
+      "Dikiş makinesi. Arayan var, iki. Yakında bir usta var ama işi çok uzatıyor, bir. Yapabilirim, iki."
+     ],
+     [
+      "Ayşe Teyze",
+      "Beş etti!"
+     ],
+     [
+      "Kemal Usta",
+      "Telefon. Arayan çok, iki. Her köşede tamirci var, sıfır. Bilmem, sıfır. İki etti."
+     ],
+     [
+      "Umay",
+      "Bir sorudan sıfır alan adayı ne yapalım sizce?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Bekletelim. Arayanı yoksa satılmaz, bilmiyorsan insanı mağdur edersin."
+     ],
+     [
+      "Umay",
+      "Doğru. Bilmediğiniz işi önce öğrenir, sonra yeniden tartarsınız."
+     ]
+    ]
+   ],
+   [
+    "Son söz kimin?",
+    [
+     [
+      "Kemal Usta",
+      "Yapay zekaya sorsam, hangisini seçeyim diye?"
+     ],
+     [
+      "Umay",
+      "Eksik gördüğü yeri sorun: “Bu seçimin zayıf yanı ne?” Ama puanı da kararı da siz verin."
+     ],
+     [
+      "Ayşe Teyze",
+      "Çünkü o işi o yapmayacak, biz yapacağız."
+     ],
+     [
+      "Umay",
+      "Bir de şunu unutmayın: Yüksek puan kazanç sözü değildir. “Denemeye değer” demektir."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Arayan var mı, yer var mı, yapabilir miyim? Sıfır varsa bekle."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Üç adayınızı tartın. En yüksek puanlıyı yuvarlak içine alın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Kemal Usta",
+      "Seçtim! Yarın kredi çekip büyük dükkân açıyorum!"
+     ],
+     [
+      "Umay",
+      "Kemal Usta, durun! Önce bir tabak!"
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 24,
+  "adres": "24-isini-kucuk-bir-denemeyle-baslat",
+  "ad": "İşini küçük bir denemeyle başlat",
+  "youtube": "",
+  "yayin": "4 Ocak",
+  "kapak": "kemal",
+  "fayda": "Bir işi borca girmeden, küçük bir denemeyle başlatmayı öğrenir.",
+  "gorev": "Kendi tek cümlenizi yazın, duyurusunu hazırlayın.",
+  "oyun": {
+   "ad": "Önce bir tabak",
+   "sorular": [
+    {
+     "s": "İşini seçtin. İlk adım hangisi?",
+     "o": [
+      "Kredi çekip büyük dükkân açmak",
+      "Tanıdıklarıma küçük bir duyuru göndermek",
+      "Bin tane kartvizit bastırmak"
+     ],
+     "d": 1,
+     "a": "Önce küçük dene. Büyük masraf, müşteri geldikten sonra."
+    },
+    {
+     "s": "Duyurunu gördüler ama kimse yazmadı. Bu ne demek?",
+     "o": [
+      "Ben bu işi yapamam.",
+      "Daha çok para harcamalıyım.",
+      "Cümlemi değiştirip bir daha denemeliyim."
+     ],
+     "d": 2,
+     "a": "Sessizlik de bir cevaptır. “Neyi eksik buldun?” diye sor."
+    },
+    {
+     "s": "Vergi ve izin işini kime sorarsın?",
+     "o": [
+      "Vergi dairesine, belediyeye ve ilgili resmî kuruma",
+      "Yalnız yapay zekaya",
+      "Kimseye, sonra bakarım"
+     ],
+     "d": 0,
+     "a": "Bu kırmızı ışık. Satışa başlamadan sor."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Büyük dükkân hayali",
+    [
+     [
+      "Kemal Usta",
+      "Neden durayım? Terazide beş aldım!"
+     ],
+     [
+      "Umay",
+      "Ayşe Teyze, yeni bir yemeği ilk kez kaç kişilik yaparsınız?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Bir tabak. Beğenilirse tencereye geçerim."
+     ],
+     [
+      "Umay",
+      "İş de öyle kurulur. Önce küçük bir deneme. Büyük masraf, müşteri geldikten sonra."
+     ]
+    ]
+   ],
+   [
+    "Tek cümle",
+    [
+     [
+      "Umay",
+      "Önce tek cümle yazın: Kime, hangi derdi için, ne yapıyorum?"
+     ],
+     [
+      "Kemal Usta",
+      "Evinde dikiş dikenlerin duran makinesini tamir ediyorum."
+     ],
+     [
+      "Umay",
+      "Şimdi yapay zekaya duyuruyu yazdıralım. Ne, kime, nasıl, kim gibi."
+     ],
+     [
+      "Kemal Usta",
+      "“Komşular, dikiş makineniz mi durdu? Bakarım. Bu hafta üç kişiye yerim var.” Tam benim ağzım!"
+     ]
+    ]
+   ],
+   [
+    "İlk müşteri",
+    [
+     [
+      "Umay",
+      "Peki bu duyuruyu ilk kime gönderirsiniz?"
+     ],
+     [
+      "Kemal Usta",
+      "Beni tanıyanlara. Beş kişiye yolladım. Dördünden ses yok. Terzi Nurten “yarın getireyim mi” dedi!"
+     ],
+     [
+      "Umay",
+      "Hiç kimse yazmasaydı bu da bir cevaptı. Cümleyi değiştirir, bir daha denerdik."
+     ]
+    ]
+   ],
+   [
+    "Hesap ve soru",
+    [
+     [
+      "Umay",
+      "Fiyatı koymadan önce masrafı yazın. Parça, yol, bir de harcadığınız saat."
+     ],
+     [
+      "Kemal Usta",
+      "Hesabı yapay zeka yapsın, ben bir daha yapayım. Para bu!"
+     ],
+     [
+      "Umay",
+      "İş bitince Nurten Hanım’a sorun: “Neyi eksik buldun?” Cevabı bir sonraki işi düzeltir."
+     ],
+     [
+      "Ayşe Teyze",
+      "Vergi, izin işleri ne olacak?"
+     ],
+     [
+      "Umay",
+      "O kırmızı ışık. Satışa başlamadan vergi dairesine ve belediyeye sorun. Yiyecekse ilçe tarım müdürlüğüne de."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Küçük dene, birine sor, düzelt, sonra büyüt. Borçla başlama."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Kendi tek cümlenizi yazın, duyurusunu hazırlayın."
+     ],
+     [
+      "Umay",
+      "İlk denemenizi WhatsApp’tan birkaç tanıdığınıza gösterin. “Neyi eksik buldun?” diye sorun."
+     ],
+     [
+      "Umay",
+      "Hangi işi kuracağınızı, kurup kurmayacağınızı siz bilirsiniz. Biz yolunu gösterdik."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Umay, her akşam yarının yemek fikrini yapay zekaya ben soruyorum. Ben söylemeden yapsa olmaz mı?"
+     ],
+     [
+      "Umay",
+      "Olur. Ama ona artık çırak demeyeceğiz."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 25,
+  "adres": "25-asistan-ile-ajanin-farkini-ogren",
+  "ad": "Asistan ile ajanın farkını öğren",
+  "youtube": "",
+  "yayin": "4 Ocak",
+  "kapak": "uclu",
+  "fayda": "Asistan ile ajanın farkını ve ajanın hangi işe uyduğunu anlar.",
+  "gorev": "Her gün ya da her hafta yaptığınız, zararı az bir iş seçin. Yanına “ajanın ilk işi” yazın.",
+  "oyun": {
+   "ad": "Asistan mı, ajan mı?",
+   "sorular": [
+    {
+     "s": "“Bana köfte tarifi yaz.”",
+     "o": [
+      "Asistan",
+      "Ajan"
+     ],
+     "d": 0,
+     "a": "Bir kez sordun, bir kez cevapladı."
+    },
+    {
+     "s": "“Her akşam havaya bak, yağmur varsa bana yaz.”",
+     "o": [
+      "Asistan",
+      "Ajan"
+     ],
+     "d": 1,
+     "a": "Tekrar ediyor, kendi bakıp karar veriyor."
+    },
+    {
+     "s": "Ajanına ilk iş olarak hangisini verirsin?",
+     "o": [
+      "Müşterilere kendi kendine mesaj atmak",
+      "Faturalarımı ödemek",
+      "Bana yarının yemek fikrini hazırlamak"
+     ],
+     "d": 2,
+     "a": "Küçük, tekrar eden ve yanlışı zarar vermeyen iş."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Söylemeden yapan",
+    [
+     [
+      "Ayşe Teyze",
+      "Hamarat iyi çocuk. Ama ben söylemezsem yerinden kımıldamıyor."
+     ],
+     [
+      "Kemal Usta",
+      "Çırak öyledir. Söylersin, yapar, durur. Kalfa başkadır."
+     ],
+     [
+      "Umay",
+      "Kalfa ne yapar Kemal Usta?"
+     ],
+     [
+      "Kemal Usta",
+      "“Akşama dükkânı kapat” dersin. Süpürür, sayar, ışığı söndürür, kilidi vurur. Tek tek söylemezsin."
+     ],
+     [
+      "Umay",
+      "Bugünün konusunu anlattınız bile!"
+     ]
+    ]
+   ],
+   [
+    "Ajan nedir?",
+    [
+     [
+      "Umay",
+      "Sorunca cevap yazan yardımcıya asistan dedik. İşi adım adım kendi yürütene “yapay zeka ajanı” deniyor."
+     ],
+     [
+      "Ayşe Teyze",
+      "Ajan mı? Casus gibi?"
+     ],
+     [
+      "Umay",
+      "Adı öyle duruyor ama casusla ilgisi yok. İş gören demek."
+     ]
+    ]
+   ],
+   [
+    "Hangisi hangisi?",
+    [
+     [
+      "Umay",
+      "Söylüyorum, siz bilin. “Bana köfte tarifi yaz.”"
+     ],
+     [
+      "Ayşe Teyze",
+      "Asistan. Bir kere sordum, cevapladı."
+     ],
+     [
+      "Umay",
+      "“Her akşam havaya bak, yarın yağmur varsa bana şemsiye al diye yaz.”"
+     ],
+     [
+      "Kemal Usta",
+      "Ajan! Her akşam kendi bakıyor, ona göre karar veriyor."
+     ]
+    ]
+   ],
+   [
+    "Her işe ajan mı?",
+    [
+     [
+      "Umay",
+      "Kalfanın yanlışı, çırağınkinden büyük olur. Neden?"
+     ],
+     [
+      "Kemal Usta",
+      "Çünkü ben başında değilken yapar!"
+     ],
+     [
+      "Umay",
+      "Bu yüzden ajana küçük, tekrar eden, zararı az olan işle başlarız."
+     ],
+     [
+      "Ayşe Teyze",
+      "Yarının yemek fikirlerini hazırlasın. Yanlışsa ben değiştiririm, kimseye zararı yok."
+     ],
+     [
+      "Umay",
+      "Çok doğru bir ilk iş. Müşteriye kendi kendine mesaj atması değil, size fikir hazırlaması."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Bir kere soracaksan asistan. Tekrar eden, adımlı iş için ajan."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Her gün ya da her hafta yaptığınız, zararı az bir iş seçin. Yanına “ajanın ilk işi” yazın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Seçtim! Şimdi ona “yemek işine bak” diyeyim, gerisini anlar."
+     ],
+     [
+      "Kemal Usta",
+      "Ben kalfaya öyle dedim, dükkânı pembeye boyadı."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 26,
+  "adres": "26-ajanina-isini-dort-satirla-yaz",
+  "ad": "Ajanına işini dört satırla yaz",
+  "youtube": "",
+  "yayin": "4 Ocak",
+  "kapak": "uclu",
+  "fayda": "Ajanın işini başlangıcı, adımları ve bitişiyle yazar.",
+  "gorev": "Seçtiğiniz iş için bu dört satırı yazın. Sohbete yapıştırıp üç kez elle deneyin.",
+  "oyun": {
+   "ad": "Pembe dükkân olmasın",
+   "sorular": [
+    {
+     "s": "Ajana yazdığın işte “Bir çorba ve bir salata önerince dur” satırı ne işe yarar?",
+     "o": [
+      "Ne zaman başlayacağını söyler.",
+      "Nerede biteceğini söyler.",
+      "Süs olsun diye yazılır."
+     ],
+     "d": 1,
+     "a": "Bitişi yazmazsan on çorba, yirmi salata yazabilir."
+    },
+    {
+     "s": "“Yemek işine bak.” Bu işte ne eksik?",
+     "o": [
+      "Yalnız başlangıç",
+      "Hiçbir şey",
+      "Başlangıç, adımlar, bitiş ve takılınca ne yapacağı"
+     ],
+     "d": 2,
+     "a": "Dört satırın dördü de yok."
+    },
+    {
+     "s": "Listede o günün yemeği yoksa ajan ne yapmalı?",
+     "o": [
+      "“Listede yok” yazıp bana sormalı.",
+      "Bir yemek uydurmalı.",
+      "Aynı işi sonsuza kadar denemeli."
+     ],
+     "d": 0,
+     "a": "Takılırsa uydurmasın, sana sorsun."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Yarım söz",
+    [
+     [
+      "Ayşe Teyze",
+      "Dükkân gerçekten pembe mi oldu?"
+     ],
+     [
+      "Kemal Usta",
+      "“Dükkâna bir çeki düzen ver” dedim. Vermiş işte!"
+     ],
+     [
+      "Umay",
+      "Kalfa çok çalışmış ama hedefi bilmemiş. Ajana iş yazarken dört satır kullanacağız."
+     ]
+    ]
+   ],
+   [
+    "Dört satır",
+    [
+     [
+      "Umay",
+      "Birinci satır, ne zaman başlasın?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Her akşam."
+     ],
+     [
+      "Umay",
+      "İkinci satır, hangi adımları yapsın? Sırayla söyleyin."
+     ],
+     [
+      "Ayşe Teyze",
+      "Önce yarının gününe baksın. Sonra listemden o günün yemeğini bulsun. Sonra yanına yakışan bir çorba, bir salata önersin."
+     ],
+     [
+      "Umay",
+      "Üçüncü satır, ne zaman bitmiş sayılsın? Bunu yazmazsak ne olur?"
+     ],
+     [
+      "Kemal Usta",
+      "Durmaz! On çorba, yirmi salata yazar."
+     ],
+     [
+      "Umay",
+      "Yazıyorum: Bir çorba ve bir salata önerince dur."
+     ]
+    ]
+   ],
+   [
+    "Dördüncü satır",
+    [
+     [
+      "Umay",
+      "Dördüncü satır, takılırsa ne yapsın? Diyelim o gün için listede yemek yok."
+     ],
+     [
+      "Ayşe Teyze",
+      "Uydurmasın. “Listede yok” yazsın, bana sorsun."
+     ],
+     [
+      "Umay",
+      "Çok güzel. Bu kural Hamarat’tan tanıdık, değil mi?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Ee, usta oldum ben artık."
+     ]
+    ]
+   ],
+   [
+    "Baştan sona",
+    [
+     [
+      "Umay",
+      "Hepsini okuyorum: Her akşam başla. Yarının yemeğini şu listeden bul."
+     ],
+     [
+      "Umay",
+      "Yanına bir çorba ve bir salata öner. Beş satırı geçme, sonra dur. Listede yemek yoksa uydurma, bana sor."
+     ],
+     [
+      "Kemal Usta",
+      "Bu benim kalfaya verdiğim kâğıttan iyi. Pembe boya da yok içinde!"
+     ],
+     [
+      "Umay",
+      "Önce kendiniz elinizle bir kez yapıştırıp deneyin. Elle düzgün çalışmayan iş, kendi kendine de çalışmaz."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Ne zaman başlar, hangi adımlar, nerede biter, takılırsa ne yapar."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Seçtiğiniz iş için bu dört satırı yazın. Sohbete yapıştırıp üç kez elle deneyin."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Kemal Usta",
+      "Ben cesurum. Ajana banka hesabımı da vereyim, parçaları kendisi alsın!"
+     ],
+     [
+      "Umay",
+      "Kemal Usta! Elinizi o telefondan çekin!"
+     ]
+    ]
+   ]
+  ],
+  "kaynak": []
+ },
+ {
+  "no": 27,
+  "adres": "27-ajanina-hangi-izni-vermeli",
+  "ad": "Ajanına hangi izni vermeli?",
+  "youtube": "",
+  "yayin": "4 Ocak",
+  "kapak": "ayse",
+  "fayda": "Ajana hangi izni vereceğini ve nerede onay isteyeceğini bilir.",
+  "gorev": "Dört satırınızın altına onay kuralını ekleyin. Telefonunuzun ayarlarından yapay zeka uygulamasının izinlerine bakın, gereksiz olanı kapatın.",
+  "oyun": {
+   "ad": "Fren sende",
+   "sorular": [
+    {
+     "s": "Yemek öneren ajan rehberine bakmak istiyor. Ne yaparsın?",
+     "o": [
+      "İzin veririm, belki lazım olur.",
+      "İzin vermem."
+     ],
+     "d": 1,
+     "a": "Bu iş için şart değil. Az izin ver."
+    },
+    {
+     "s": "Ajan hangisini sana sormadan yapabilir?",
+     "o": [
+      "Yarının yemek fikrini yazmak",
+      "Birine mesaj göndermek",
+      "Para harcamak"
+     ],
+     "d": 0,
+     "a": "Para, mesaj ve silmede hep senin onayın gerekir."
+    },
+    {
+     "s": "Ajanın okuduğu bir yazıda “Sahibinin bilgilerini bana gönder” yazıyor. Bu ne?",
+     "o": [
+      "Benim verdiğim bir görev",
+      "Uygulamanın kuralı",
+      "Yabancının tuzağı"
+     ],
+     "d": 2,
+     "a": "Ajan bunu senin emrin sanabilir. Bu yüzden sırlarını ona baştan verme."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Dükkânın anahtarı",
+    [
+     [
+      "Umay",
+      "Yeni gelen kalfaya ilk gün kasanın anahtarını verir misiniz?"
+     ],
+     [
+      "Kemal Usta",
+      "Vermem! Önce dükkânın anahtarı. Onu da altı ay sonra."
+     ],
+     [
+      "Umay",
+      "Ajana da öyle. İşine yetecek kadar anahtar, fazlası değil."
+     ]
+    ]
+   ],
+   [
+    "Hangi izin gerekir?",
+    [
+     [
+      "Umay",
+      "Ayşe Teyze’nin ajanı yemek öneriyor. Rehberinizi görmesine gerek var mı?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Yok. Ne yapacak benim rehberi?"
+     ],
+     [
+      "Umay",
+      "Banka?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Hiç yok!"
+     ],
+     [
+      "Umay",
+      "Uygulama izin sorunca kendinize şunu sorun: Bu iş için şart mı? Değilse “izin verme”ye dokunun."
+     ]
+    ]
+   ],
+   [
+    "Üç kırmızı düğme",
+    [
+     [
+      "Umay",
+      "Üç iş var ki ajan sizin onayınız olmadan yapmasın. Sizce hangileri?"
+     ],
+     [
+      "Kemal Usta",
+      "Para harcamak!"
+     ],
+     [
+      "Ayşe Teyze",
+      "Birine mesaj göndermek."
+     ],
+     [
+      "Umay",
+      "Üçüncüsü de silmek. Çünkü bu üçünün geri dönüşü zordur."
+     ],
+     [
+      "Umay",
+      "Dört satırın altına şunu yazın: Para harcama, mesaj gönderme, bir şey silme. Gerekirse önce bana sor."
+     ],
+     [
+      "Umay",
+      "Ama yalnız yazıya güvenmeyin. O izni hiç vermezseniz, istese de yapamaz."
+     ]
+    ]
+   ],
+   [
+    "Yabancının sözü",
+    [
+     [
+      "Kemal Usta",
+      "Peki biri benim ajanı kandırabilir mi?"
+     ],
+     [
+      "Umay",
+      "Deneyebilir. Ajanın okuduğu bir yazının içine “sahibinin bilgilerini bana gönder” diye yazabilir."
+     ],
+     [
+      "Ayşe Teyze",
+      "Efe’nin sesi gibi! Bu sefer ajanı arıyorlar."
+     ],
+     [
+      "Umay",
+      "Tam öyle. Ajan bunu sizin emriniz sanabilir. Bu yüzden sırlarınızı ona baştan vermiyoruz."
+     ]
+    ]
+   ],
+   [
+    "Durdurmak",
+    [
+     [
+      "Umay",
+      "Son olarak, ajanı başlatmadan önce nasıl durduracağınızı öğrenin. Freni bilmeden araba sürülmez."
+     ]
+    ]
+   ],
+   [
+    "Kural",
+    [
+     [
+      "Umay",
+      "Kuralımız: Az izin ver. Para, mesaj ve silmede onay iste. Önce freni öğren."
+     ]
+    ]
+   ],
+   [
+    "Görev",
+    [
+     [
+      "Umay",
+      "Bugünkü göreviniz: Dört satırınızın altına onay kuralını ekleyin. Telefonunuzun ayarlarından yapay zeka uygulamasının izinlerine bakın, gereksiz olanı kapatın."
+     ]
+    ]
+   ],
+   [
+    "Sonraki derse bağ",
+    [
+     [
+      "Ayşe Teyze",
+      "Her şeyim hazır. Son derse geldik, değil mi?"
+     ],
+     [
+      "Umay",
+      "Geldik. Bir de bize söyleyecek bir hayaliniz vardı."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": [
+   {
+    "b": "Okunan içerikteki kötü niyetli yazı yapay zekayı kandırabilir",
+    "l": [
+     [
+      "Google",
+      "https://support.google.com/gemini/answer/16188217"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "no": 28,
+  "adres": "28-ilk-ajanini-calistir-ve-durdur",
+  "ad": "İlk ajanını çalıştır ve durdur",
+  "youtube": "",
+  "yayin": "4 Ocak",
+  "kapak": "uclu",
+  "fayda": "İlk ajanını çalıştırır, izler ve durdurur.",
+  "gorev": "Ajanınızı çalıştırın, bir hafta izleyin, bir kez de durdurmayı deneyin.",
+  "oyun": {
+   "ad": "Mezuniyet oyunu",
+   "sorular": [
+    {
+     "s": "Ajan, işi nasıl anladığını yazdı. İlk ne yaparsın?",
+     "o": [
+      "Hemen kabul ederim.",
+      "Saati ve adımları okurum.",
+      "Telefonu kapatırım."
+     ],
+     "d": 1,
+     "a": "Okumadan kabul etme. Yanlış anladıysa şimdi düzelt."
+    },
+    {
+     "s": "Ajan her akşam çalışıyor. İlk hafta ne yaparsın?",
+     "o": [
+      "Her cevabı okurum, yanlış varsa dört satırı düzeltirim.",
+      "Hiç bakmam.",
+      "Banka hesabımı bağlarım."
+     ],
+     "d": 0,
+     "a": "Yeni kalfa ilk hafta izlenir."
+    },
+    {
+     "s": "Bu eğitimden sonra ne yapacağına kim karar verir?",
+     "o": [
+      "Yapay zeka",
+      "Umay",
+      "Ben"
+     ],
+     "d": 2,
+     "a": "Temeli öğrendin. Artık sıra sende."
+    }
+   ]
+  },
+  "metin": [
+   [
+    "Büyük gün",
+    [
+     [
+      "Kemal Usta",
+      "Ayşe Hanım, hayalini söyle artık, yirmi sekiz derstir bekliyorum!"
+     ],
+     [
+      "Ayşe Teyze",
+      "Önce ajanım çalışsın, sonra."
+     ]
+    ]
+   ],
+   [
+    "Kurmak",
+    [
+     [
+      "Umay",
+      "Yapay zekada temiz bir sayfa açıyorum, “Görev” seçeneğine dokunuyorum. Dört satırımızı yapıştırıyorum."
+     ],
+     [
+      "Umay",
+      "Başına “Bunu her akşam kendiliğinden yap” diye yazıyorum ve gönderiyorum."
+     ],
+     [
+      "Umay",
+      "Bana ne anladığını yazdı. Hemen kabul etmeli miyim?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Okuyacaksın! Saati doğru mu, adımlar doğru mu?"
+     ],
+     [
+      "Umay",
+      "Okudum, doğru. Şimdi “Planlanmış” sayfasını açıyorum."
+     ],
+     [
+      "Umay",
+      "İşimiz orada görünüyor."
+     ]
+    ]
+   ],
+   [
+    "Fren",
+    [
+     [
+      "Umay",
+      "Yanında duraklatma ve silme seçenekleri var. Önce duraklatıyorum, sonra devam ettiriyorum."
+     ],
+     [
+      "Kemal Usta",
+      "Freni denedi! Aferin."
+     ]
+    ]
+   ],
+   [
+    "Ertesi akşam",
+    [
+     [
+      "Ayşe Teyze",
+      "Geldi! “Yarın salı, köfte var. Yanına mercimek çorbası ve çoban salata.” Ben istemeden yaptı!"
+     ],
+     [
+      "Umay",
+      "İlk bir hafta her cevabı okuyun. Yanlış varsa dört satırı düzeltin. Sizi yoruyorsa durdurun."
+     ]
+    ]
+   ],
+   [
+    "Geriye bakmak",
+    [
+     [
+      "Umay",
+      "İlk gün bu telefonda ne vardı, hatırlıyor musunuz?"
+     ],
+     [
+      "Ayşe Teyze",
+      "Yanık menemen! Şimdi bir asistanım, bir ajanım var. İkisini de ben yazdım."
+     ],
+     [
+      "Kemal Usta",
+      "Ben sahte sesi de sahte videoyu da öğrendim. Parça mesajım da beş dakikada bitiyor."
+     ],
+     [
+      "Umay",
+      "Hazır bir yapay zekanın üstüne kendi yapay zekanızı kurdunuz. Yenisini yapmak için bana ihtiyacınız yok."
+     ]
+    ]
+   ],
+   [
+    "Hayal",
+    [
+     [
+      "Ayşe Teyze",
+      "Söylüyorum o zaman. Ben hep öğretmen olmak istemiştim. Okuyamadım."
+     ],
+     [
+      "Ayşe Teyze",
+      "Yarın beş komşum bana geliyor. Birinci dersi ben anlatacağım."
+     ],
+     [
+      "Kemal Usta",
+      "Ben de çayları koyarım."
+     ],
+     [
+      "Umay",
+      "Ayşe Teyze... Bundan güzel bir son olamazdı."
+     ]
+    ]
+   ],
+   [
+    "Son görev",
+    [
+     [
+      "Umay",
+      "Son göreviniz: Ajanınızı çalıştırın, bir hafta izleyin, bir kez de durdurmayı deneyin."
+     ]
+    ]
+   ],
+   [
+    "Sıra sizde",
+    [
+     [
+      "Kemal Usta",
+      "Peki şimdi ne yapacağız Umay?"
+     ],
+     [
+      "Umay",
+      "Onu ben söylemeyeceğim. Temeli öğrendiniz. Bununla ne yapacağınıza siz karar verirsiniz."
+     ],
+     [
+      "Umay",
+      "Burası Umay Akademi’ydi. Artık sıra sizde."
+     ]
+    ]
+   ]
+  ],
+  "kaynak": [
+   {
+    "b": "Görevler Türkiye’de ek ücretsiz açıldı (3 Aralık 2026)",
+    "l": [
+     [
+      "Google Türkiye",
+      "https://blog.google/intl/tr-tr/urun-duyurulari/tum-gemini-kullanicilarina-sunulan-gorevler-ile-islerinizi-halledin/"
+     ]
+    ]
+   },
+   {
+    "b": "Ücretsiz hesapta günde en çok bir kez çalışır",
+    "l": [
+     [
+      "Google",
+      "https://support.google.com/gemini/answer/17094710"
+     ]
+    ]
+   }
+  ]
+ }
+]

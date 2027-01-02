@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import YONETIM from './yonetim.html';
 
 const SITE = 'https://egitim.kozaajans.com';
-const DIZILER = ['gorev-cuzdan', 'kayip-para-dosyasi', 'gorev-cuzdan-2', 'kayip-para-dosyasi-2'];
+const DIZILER = ['gorev-cuzdan', 'kayip-para-dosyasi', 'gorev-cuzdan-2', 'kayip-para-dosyasi-2', 'yapay-zeka-temel'];
 const SAAT = 36e5, GUN = 864e5, YIL = 365 * GUN;
 const YONETIM_SURE = 12 * SAAT, GIRIS_SURE = 10 * 6e4;
 const GOOGLE = { giris: 'https://accounts.google.com/o/oauth2/v2/auth', jeton: 'https://oauth2.googleapis.com/token' };
@@ -24,7 +24,7 @@ const ISLENMIS = /^[0-9a-f]{128}$/, sifreYap = async (p, tuz = rastgele()) => tu
 // Profil resmi tarayıcıda küçültülüp JPEG'e çevrilir; burada yalnız küçük bir JPEG kabul edilir
 const RESIM = /^\/9j\/[A-Za-z0-9+/]{100,40000}={0,2}$/;
 const adAl = s => [...tekSatir(s)].slice(0, 80).join(''), ilkAd = ad => [...ad.split(' ')[0]].slice(0, 40).join('');
-const dersGecerli = d => { const [dizi, no, fazla] = String(d).split('/'); return fazla === undefined && DIZILER.includes(dizi) && /^([1-9]|10)$/.test(no); };
+const dersGecerli = d => { const [dizi, no, fazla] = String(d).split('/'); return fazla === undefined && DIZILER.includes(dizi) && (dizi === 'yapay-zeka-temel' ? /^(1?\d|2[0-8])$/ : /^([1-9]|10)$/).test(no); };   // yapay zeka: 0 tanışma, 1-28 ders
 
 export default {
   async fetch(q, env) {

@@ -86,7 +86,7 @@ test('yönetim şifresiz, yanlış şifreyle ve başka siteden açılmaz', async
 });
 test('olmayan ders, uzun yorum ve yabancı site kabul edilmez', async () => {
   const a = await uyeOl('Efe', 'efe@ornek.com');
-  for (const v of [{ ders: 'baska/1', metin: 'aa' }, { ders: 'gorev-cuzdan/11', metin: 'aa' }, { ders: 'gorev-cuzdan/1', metin: 'a'.repeat(601) }]) assert.equal((await cagir('/api/yorum', { jeton: a, v })).kod, 400);
+  for (const v of [{ ders: 'baska/1', metin: 'aa' }, { ders: 'gorev-cuzdan/11', metin: 'aa' }, { ders: 'gorev-cuzdan/0', metin: 'aa' }, { ders: 'yapay-zeka-temel/29', metin: 'aa' }, { ders: 'gorev-cuzdan/1', metin: 'a'.repeat(601) }]) assert.equal((await cagir('/api/yorum', { jeton: a, v })).kod, 400);
   assert.equal((await cagir('/api/ben', { jeton: a, kok: 'https://baska.com' })).h.get('access-control-allow-origin'), null);
 });
 test('bir üye saatte en çok 10 yorum yollar', async () => {
