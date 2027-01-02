@@ -23,8 +23,8 @@ button.ana{background:#1E2A44;color:#fff}button.onay{background:#23784A;border-c
 (() => {
   const $ = i => document.getElementById(i), yap = (ad, sinif, yazi) => { const e = document.createElement(ad); if (sinif) e.className = sinif; if (yazi !== undefined) e.textContent = yazi; return e; };
   const koy = (e, ...ic) => { e.append(...ic); return e; };
-  const DIZI = { 'gorev-cuzdan': 'Görev: Cüzdan', 'kayip-para-dosyasi': 'Kayıp Para Dosyası', 'gorev-cuzdan-2': 'Görev: Cüzdan 2', 'kayip-para-dosyasi-2': 'Kayıp Para Dosyası 2' };
-  const ders = d => { const [a, n] = d.split('/'); return `${DIZI[a] || a}, ${n}. bölüm`; }, gun = z => new Date(z).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Istanbul' });
+  const DIZI = { 'gorev-cuzdan': 'Görev: Cüzdan', 'kayip-para-dosyasi': 'Kayıp Para Dosyası', 'gorev-cuzdan-2': 'Görev: Cüzdan 2', 'kayip-para-dosyasi-2': 'Kayıp Para Dosyası 2', 'yapay-zeka-temel': 'Yapay Zeka Temel Eğitimi' };
+  const ders = d => { const [a, n] = d.split('/'); return `${DIZI[a] || a}, ${n === '0' ? 'tanışma' : n + (a === 'yapay-zeka-temel' ? '. ders' : '. bölüm')}`; }, gun = z => new Date(z).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Istanbul' });
   const kucuk = s => s.toLocaleLowerCase('tr');
   let veri, secili = 'ozet', yorumSekme = 'bekliyor', isaretli = new Set();
   const iste = async (yol, govde) => { const r = await fetch('/y/' + yol, govde ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(govde) } : {}); const v = await r.json(); if (r.status === 401 && yol !== 'giris') ekran(false); if (!r.ok) throw new Error(v.hata); return v; };

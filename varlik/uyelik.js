@@ -137,7 +137,7 @@
     if (!bolum && $('uyelik')) $('uyelik').scrollIntoView();
   }
   // ---- Üye paneli
-  const DIZI = {'gorev-cuzdan': 'Görev: Cüzdan', 'kayip-para-dosyasi': 'Kayıp Para Dosyası', 'gorev-cuzdan-2': 'Görev: Cüzdan 2', 'kayip-para-dosyasi-2': 'Kayıp Para Dosyası 2'};
+  const DIZI = {'gorev-cuzdan': 'Görev: Cüzdan', 'kayip-para-dosyasi': 'Kayıp Para Dosyası', 'gorev-cuzdan-2': 'Görev: Cüzdan 2', 'kayip-para-dosyasi-2': 'Kayıp Para Dosyası 2', 'yapay-zeka-temel': 'Yapay Zeka Temel Eğitimi'};
   const DURUM = {bekliyor: 'Onay bekliyor', onayli: 'Yayında', red: 'Yayınlanmadı'};
   const yuz = (ad, veri) => veri ? yap('img', {className: 'yuz', src: 'data:image/jpeg;base64,' + veri, alt: ''}) : yap('span', {className: 'yuz', 'aria-hidden': 'true'}, [...ad][0].toLocaleUpperCase('tr'));
   // Resim cihazda ortadan kare kırpılır ve küçültülür. Yeniden çizildiği için konum gibi gizli bilgiler de gitmez.
@@ -175,7 +175,7 @@
     const sertifikaSatir = d => {
       const x = sertifikalar.find(y => y.dizi === d.kimlik), n = belge.ozet(d.kimlik);
       const ac = x && yap('button', {type: 'button', className: 'dugme ikinci', onclick: () => { satir.after(belgeForm); belge.ac(belgeForm, d.kimlik, x.tarih); const p = ben.ad.trim().split(/\s+/), [a, b] = belgeForm.querySelectorAll('#ad,#soyad'); if (!a.value && !b.value) { b.value = p.length > 1 ? p.pop() : ''; a.value = p.join(' '); } belgeForm.scrollIntoView({block: 'start'}); a.focus({preventScroll: true}); }}, 'Sertifikayı indir');
-      const satir = yap('div', {className: 'sertifika-satir'}, yap('div', {}, yap('p', {}, yap('b', {}, d.ad)), yap('p', {className: 'kucuk'}, x ? `Kazandınız. Tarih: ${gun(x.tarih + 'T12:00')}` : `${belge.toplam} bölümden ${n} tamam. Hepsi bitince sertifikanız burada açılır.`)), x ? ac : yap('a', {className: 'metin-bag', href: d.adres}, n ? 'Devam edin' : 'Diziye başlayın'));
+      const satir = yap('div', {className: 'sertifika-satir'}, yap('div', {}, yap('p', {}, yap('b', {}, d.ad)), yap('p', {className: 'kucuk'}, x ? `Kazandınız. Tarih: ${gun(x.tarih + 'T12:00')}` : `${belge.toplam(d.kimlik)} ${belge.parca(d.kimlik) === 'ders' ? 'dersten' : 'bölümden'} ${n} tamam. Hepsi bitince sertifikanız burada açılır.`)), x ? ac : yap('a', {className: 'metin-bag', href: d.adres}, n ? 'Devam edin' : 'Başlayın'));
       return satir;
     };
     const [ad, adSatir] = alan('panelAd', 'Adınız', {autocomplete: 'name', maxLength: 80, value: ben.ad});
@@ -187,7 +187,7 @@
     }, yap('input', {type: 'email', autocomplete: 'username', value: ben.eposta, readOnly: true, hidden: true}), eskiSatir, yeniSatir);
     const yorumSatir = y => { let an = 0; const d = yap('button', {type: 'button', className: 'metin-dugme'}, 'Yorumu sil');
       d.onclick = () => { if (Date.now() - an > 6000) { an = Date.now(); d.textContent = 'Silmek için bir kez daha basın'; setTimeout(() => { d.textContent = 'Yorumu sil'; }, 6000); return; } is(d, async () => { await iste('yorum-sil', {id: y.id}); return 'Yorumunuz silindi.'; })(); };
-      const [dizi, no] = y.ders.split('/'); return yap('li', {}, yap('p', {className: 'kucuk'}, yap('b', {}, `${DIZI[dizi] || dizi}, ${no}. bölüm`), ` · ${gun(y.zaman)} · ${DURUM[y.durum]}`), yap('p', {className: 'yorum-metin'}, y.metin), d); };
+      const [dizi, no] = y.ders.split('/'); return yap('li', {}, yap('p', {className: 'kucuk'}, yap('b', {}, `${DIZI[dizi] || dizi}, ${no === '0' ? 'tanışma' : no + (dizi === 'yapay-zeka-temel' ? '. ders' : '. bölüm')}`), ` · ${gun(y.zaman)} · ${DURUM[y.durum]}`), yap('p', {className: 'yorum-metin'}, y.metin), d); };
     const son = yap('div', {className: 'iptal', hidden: true}, yap('p', {}, yap('b', {}, 'Emin misiniz? Bu işlem geri alınamaz.')),
       yap('div', {className: 'dugmeler'}, dugme('Evet, üyeliğimi iptal et', async () => { await iste('sil', {}); acikBolum = ''; girisNotu = ''; ayarla(null); kutu.prepend(yap('p', {className: 'bildirim', role: 'status'}, 'Üyeliğiniz iptal edildi, bilgileriniz silindi.')); }, 'dugme tehlike'), yap('button', {type: 'button', className: 'dugme ikinci', onclick: () => { son.hidden = true; iptal.hidden = false; iptal.focus(); }}, 'Vazgeç')));
     const iptal = yap('button', {type: 'button', className: 'dugme ikinci', onclick: () => { son.hidden = false; iptal.hidden = true; son.querySelector('.ikinci').focus(); }}, 'Üyeliğimi iptal et');

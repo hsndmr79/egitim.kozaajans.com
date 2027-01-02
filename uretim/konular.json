@@ -1,0 +1,4 @@
+[
+ {"adres": "finansal-okuryazarlik", "kisa": "Finansal Okuryazarlık", "ad": "Finansal Okuryazarlık Eğitimi", "soz": "Paranızı yönetmeyi, bütçe yapmayı ve dolandırıcıyı tanımayı öğrenirsiniz.", "durum": "4 dizi · 40 bölüm · her biri 2-4 dk", "dugme": "Finans eğitimine girin", "sinif": "e-finans", "resim": "varlik/umay-ofis.webp", "alt": "", "odak": "50% 22%", "etiket": "Tamamen ücretsiz", "diziler": ["gorev-cuzdan", "kayip-para-dosyasi", "gorev-cuzdan-2", "kayip-para-dosyasi-2"]},
+ {"adres": "yapay-zeka", "kisa": "Yapay Zeka", "ad": "Yapay Zeka Temel Eğitimi", "soz": "Sıfırdan başlayın, kendi yardımcınızı kurun.", "durum": "6 basamak · 28 ders · her biri yaklaşık 2 dk", "dugme": "Yapay zeka eğitimine girin", "sinif": "e-yz", "resim": "varlik/yz/uclu.jpg", "alt": "Umay, Ayşe Teyze ve Kemal Usta", "odak": "50% 40%", "etiket": "Yeni · Tamamen ücretsiz", "diziler": ["yapay-zeka-temel"]}
+]

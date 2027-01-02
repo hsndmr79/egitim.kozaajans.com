@@ -16,7 +16,11 @@ const DIZILER = {
   'kayip-para-dosyasi': {kod:'Y1', kitle:'yetiskinler', ad:'Kayıp Para Dosyası', egitim:'Finansal Okuryazarlık Temel Eğitimi',
     konular:'ev bütçesi, acil durum fonu, reel getiri, kart borcu, kredi, mevduat, yatırım türleri, Web3, dolandırıcılıktan korunma'},
   'kayip-para-dosyasi-2': {kod:'Y2', kitle:'yetiskinler', ad:'Kayıp Para Dosyası 2, Tüyo Dosyası', egitim:'Finansal Okuryazarlık Borsa Eğitimi',
-    konular:'hisse, aracı kurum, emir türleri, pay bölünmesi, mali tablo, çeşitlendirme, temettü, halka arz, tüyo tuzakları'}
+    konular:'hisse, aracı kurum, emir türleri, pay bölünmesi, mali tablo, çeşitlendirme, temettü, halka arz, tüyo tuzakları'},
+  // gorev: sertifikadaki cümlenin eğitime özel parçası; sade: logonun altındaki finans yazısı çizilmez
+  'yapay-zeka-temel': {kod:'T1', kitle:'yetiskinler', ad:'Yapay Zeka Temel Eğitimi', egitim:'Yapay Zeka Temel Eğitimi', sade:true, rozet:'28 DERS TAMAM',
+    gorev:'adına, Umay Akademi’nin ücretsiz **Yapay Zeka Temel Eğitimi**’nin 28\u00a0dersini tamamladığı ve her dersin testini geçtiği için',
+    konular:'yapay zekayı tanıma, doğru soru sorma, bilgi kontrolü, güvenli kullanım, kendi asistanını kurma, niş ve iş fikri, basit ajan kurma'}
 };
 
 // Koza Ajans yatay logosu (marka/logo/logo-yatay.svg). Her bilgisayarda aynı görünsün diye yazısı çizgiye çevrildi.
@@ -74,9 +78,9 @@ function logoCiz(c, x, y, boy) {
   c.restore();
 }
 
-function akademiCiz(c, x, y, boy) {
+function akademiCiz(c, x, y, boy, sade) {
   c.save(); c.translate(x, y); c.scale(boy / 100, boy / 100);
-  for (const [renk, dx, dy, d, kural = 'nonzero'] of AKADEMI) { c.save(); c.translate(dx, dy); c.fillStyle = renk; c.fill(new Path2D(d), kural); c.restore(); }
+  for (const [renk, dx, dy, d, kural = 'nonzero'] of sade ? AKADEMI.slice(0, -1) : AKADEMI) { c.save(); c.translate(dx, dy); c.fillStyle = renk; c.fill(new Path2D(d), kural); c.restore(); }
   c.restore();
 }
 
@@ -104,7 +108,7 @@ function cerceve(c) {
 }
 
 // Umay rozeti: devlet mührüne benzemesin diye ortasında karakter var
-function rozet(c, x, y, r, u, genc) {
+function rozet(c, x, y, r, u, genc, alt = '10 BÖLÜM TAMAM') {
   const serit = genc ? TURUNCU : LACI;
   for (const s of [-1, 1]) { c.save(); c.translate(x, y); c.rotate(-s * .32); c.fillStyle = serit; c.beginPath(); c.moveTo(-62, 0); c.lineTo(62, 0); c.lineTo(62, r * 1.52); c.lineTo(0, r * 1.34); c.lineTo(-62, r * 1.52); c.fill(); c.restore(); }
   c.fillStyle = ALTIN; c.beginPath();
@@ -117,7 +121,7 @@ function rozet(c, x, y, r, u, genc) {
   const yay = (s, orta, ust) => { c.font = `800 ${r * .15}px ${B}`; c.fillStyle = '#fff'; c.textAlign = 'center';
     const q = ust ? r * .725 : r * .83, ara = r * .022, en = [...s].map(h => c.measureText(h).width + ara), top = en.reduce((a, b) => a + b, 0); let a = -top / 2;
     [...s].forEach((h, i) => { const t = (a + en[i] / 2) / q; a += en[i]; c.save(); c.translate(x, y); c.rotate(ust ? t : -t); c.fillText(h, 0, ust ? -q : q); c.restore(); }); };
-  yay('UMAY AKADEMİ', 0, true); yay('10 BÖLÜM TAMAM', 0, false);
+  yay('UMAY AKADEMİ', 0, true); yay(alt, 0, false);
 }
 
 // Vesikalık fotoğraf (isteğe bağlı), 3:4. b.foto: {resim, x, y, yakin}; x ve y kadrajın ortasıdır (0-1), yakin 1-4.
@@ -201,7 +205,7 @@ function ciz(cv, b, v) {
   const o = b.logo ? Math.min(720 / b.logo.width, 190 / b.logo.height) : 0, L = b.logo ? b.logo.width * o : 3.76 * 185, A = 4.66 * 165, bas = OX - (L + 170 + A) / 2;
   if (b.logo) sigdirResim(b.logo, bas + L / 2, 315, L, 190); else logoCiz(c, bas, 317, 185);
   c.fillStyle = ALTIN; c.fillRect(bas + L + 83, 325, 4, 170);
-  akademiCiz(c, bas + L + 170, 327, 165);
+  akademiCiz(c, bas + L + 170, 327, 165, D.sade);
   // Ne sertifikası
   yaz(D.egitim, OX, 672, 84, 600, LACI, B);
   yaz('Katılım Sertifikası', OX, 850, 168, 800, LACI, B);
@@ -226,14 +230,14 @@ function ciz(cv, b, v) {
   c.fillStyle = ALTIN; c.fillRect(OX - 800, 1240, 1600, 9);
 
   // Neden verildi
-  const y = paragraf(`adına, Umay Akademi’nin ücretsiz eğitiminde **${D.ad.replace(/ (\d)/, '\u00a0$1')}** dizisinin 10\u00a0bölümünü tamamladığı ve her bölümün testini geçtiği için **${sirket}** tarafından düzenlenmiştir.`, 1340, 54, 80, 2500, LACI);
+  const y = paragraf(`${D.gorev || `adına, Umay Akademi’nin ücretsiz eğitiminde **${D.ad.replace(/ (\d)/, '\u00a0$1')}** dizisinin 10\u00a0bölümünü tamamladığı ve her bölümün testini geçtiği için`} **${sirket}** tarafından düzenlenmiştir.`, 1340, 54, 80, 2500, LACI);
   paragraf('**Konular:** ' + D.konular + '.', y + 104, 41, 60, 2700, GRI);
 
   // Alt satır: tarih ve numara, rozet, imza
   const no = belgeNo(b), SX = 800, IX = EN - 800, W = 780;
   yaz('Veriliş tarihi', SX, 1800, 40, 400, GRI); yaz(tarihYaz(b.tarih), SX, 1866, 54, 600, LACI);
   yaz('Belge no', SX, 1972, 40, 400, GRI); yaz(no, SX, 2038, 54, 600, LACI);
-  rozet(c, OX, 1845, 196, v[D.kitle], genc);
+  rozet(c, OX, 1845, 196, v[D.kitle], genc, D.rozet);
   if (b.imza) sigdirResim(b.imza, IX, 1700, W, 225, true);
   c.fillStyle = LACI; c.fillRect(IX - W / 2, 1935, W, 5);
   if (!b.imza && imzaci === IMZACI) { c.save(); c.translate(IX - 310, 1838); c.rotate(-.05); c.scale(.82, .82); c.fillStyle = '#23408E'; c.strokeStyle = c.fillStyle; c.lineWidth = 4; c.lineJoin = c.lineCap = 'round'; for (const p of IMZA) { const y = new Path2D(p); c.fill(y); c.stroke(y); } c.restore(); }

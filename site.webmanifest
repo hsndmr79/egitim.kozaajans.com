@@ -1,0 +1,17 @@
+{
+  "name": "Umay Akademi",
+  "short_name": "Umay Akademi",
+  "description": "Ücretsiz finans ve yapay zeka eğitimleri",
+  "lang": "tr",
+  "id": "/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F1E8",
+  "theme_color": "#1E2A44",
+  "icons": [
+    {"src": "varlik/simge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "varlik/simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "varlik/simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
