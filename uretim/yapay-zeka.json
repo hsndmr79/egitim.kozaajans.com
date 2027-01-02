@@ -999,7 +999,7 @@
   "no": 6,
   "adres": "06-fotografla-ve-konusarak-sor",
   "ad": "Fotoğrafla ve konuşarak sor",
-  "youtube": "",
+  "youtube": "iMQVfCeL4K4",
   "yayin": "",
   "kapak": "uclu",
   "fayda": "Yazmak yerine konuşarak ve fotoğraf göstererek sorar.",
@@ -1045,7 +1045,7 @@
     [
      [
       "Ayşe Teyze",
-      "Yün kazağımdı bu. Etikette üçgen var, daire var, üstü çizili bir şey var. Bilmece gibi!"
+      "Bu benim yün kazağımdı. Etikette üçgen var, daire var, üstü çizili bir şey var. Bilmece gibi!"
      ],
      [
       "Umay",
@@ -1058,7 +1058,7 @@
     [
      [
       "Umay",
-      "Yazı kutusunun yanında bir ekleme işareti var. Ona dokunuyorum, fotoğraf çekmeyi seçiyorum."
+      "Yazı kutusunun yanında bir ekleme işareti var. Ona dokunuyorum, sonra Kamera'yı seçiyorum."
      ],
      [
       "Umay",
@@ -1066,7 +1066,7 @@
      ],
      [
       "Umay",
-      "Yakından. Işık bol olsun, yazı net görünsün. Çektim, şimdi sorumu ekliyorum."
+      "Yakından. Aydınlık bir yerde çekin, yazılar net görünsün. Çektim, şimdi sorumu ekliyorum."
      ],
      [
       "Umay",
@@ -3369,10 +3369,10 @@
      "o": [
       "Telefonu sallarım.",
       "Kartı baştan yazarım.",
-      "Eğik çizgiye basar, listeden seçerim."
+      "Et işaretine basar, listeden seçerim."
      ],
      "d": 2,
-     "a": "Eğik çizgi şudur: /"
+     "a": "Et işareti şudur: @"
     },
     {
      "s": "Bu özellik senin uygulamanda yoksa ne yaparsın?",
@@ -3400,11 +3400,11 @@
      ],
      [
       "Ayşe Teyze",
-      "Kopyala yapıştır bitiyor mu?"
+      "O kopyala yapıştır işi bitiyor mu yani?"
      ],
      [
       "Umay",
-      "Bitiyor. Yapay zekanın kendisine öğretip saklayacağız."
+      "Evet, bitiyor. Yapay zekanın kendisine öğretip saklayacağız."
      ]
     ]
    ],
@@ -3417,7 +3417,7 @@
      ],
      [
       "Umay",
-      "Menüye dokunuyorum. Sonra Özelleştir. Sonra Beceriler. Sonra Oluştur."
+      "Önce menüye dokunuyorum. Sonra Özelleştir. Sonra Beceriler. Sonra üstteki artı işareti."
      ],
      [
       "Umay",
@@ -3438,7 +3438,7 @@
      ],
      [
       "Umay",
-      "Üçüncüsü talimat. Yani ona ne yapacağını anlattığımız yer. Buraya ne koyacağız sizce?"
+      "Üçüncüsü talimatlar. Yani ona ne yapacağını anlattığımız yer. Buraya ne koyacağız sizce?"
      ],
      [
       "Kemal Usta",
@@ -3455,7 +3455,7 @@
     [
      [
       "Umay",
-      "Klavyede sağa yatık bir çizgi var, adı eğik çizgi. Sohbette ona basıyorum. Çıkan listeden parca-sor’u seçiyorum."
+      "Sohbette et işaretine basıyorum. Hani e-posta adreslerinin ortasındaki işaret. Çıkan listeden parca-sor’u seçiyorum."
      ],
      [
       "Kemal Usta",
@@ -3463,7 +3463,7 @@
      ],
      [
       "Ayşe Teyze",
-      "Not defterindeki kartı sileyim mi o zaman?"
+      "O zaman not defterindeki kartı sileyim mi?"
      ],
      [
       "Umay",
@@ -4455,7 +4455,7 @@
      ],
      [
       "Ayşe Teyze",
-      "Ajan mı? Casus gibi?"
+      "Şu ajan dediğiniz, casus gibi mi?"
      ],
      [
       "Umay",
@@ -4974,15 +4974,15 @@
      ],
      [
       "Umay",
-      "Bana ne anladığını yazdı. Hemen kabul etmeli miyim?"
+      "Bana ne anladığını yazdı. Okumadan geçmeli miyim?"
      ],
      [
       "Ayşe Teyze",
-      "Okuyacaksın! Saati doğru mu, adımlar doğru mu?"
+      "Okuyacaksın! Zamanı doğru mu, adımlar doğru mu?"
      ],
      [
       "Umay",
-      "Okudum, doğru. Şimdi “Planlanmış” sayfasını açıyorum."
+      "Okudum, doğru. Şimdi menüden “Planlandı” sayfasını açıyorum."
      ],
      [
       "Umay",
@@ -4995,11 +4995,11 @@
     [
      [
       "Umay",
-      "Yanında duraklatma ve silme seçenekleri var. Önce duraklatıyorum, sonra devam ettiriyorum."
+      "Yanındaki üç noktada duraklatma ve silme var. Önce duraklatıyorum, sonra devam ettiriyorum."
      ],
      [
       "Kemal Usta",
-      "Freni denedi! Aferin."
+      "Umay önce freni denedi. Aferin!"
      ]
     ]
    ],
