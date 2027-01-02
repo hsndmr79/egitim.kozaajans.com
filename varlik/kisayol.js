@@ -1,15 +1,16 @@
-// Umay Akademi'yi telefonun, tabletin ya da bilgisayarın ekranına koyma. Cihazı tanır, her cihazda bir kez kendiliğinden önerir.
+// Umay Akademi'yi telefonun, tabletin ya da bilgisayarın ekranına koyma. Cihazı tanır, eklenene kadar her girişte hatırlatır.
+// Kapatınca o girişte yerine küçük "Ekrana koy" düğmesi kalır. Eklenince ya da "Ekledim" denince hatırlatma durur. Ders sayfasında pencere kendiliğinden açılmaz.
 // Tarayıcılar, kullanıcı dokunmadan eklemeye izin vermez: destekleyende tek düğme, öbürlerinde resimli adımlar çıkar.
 (() => {
   'use strict';
-  const KOK = new URL('..', document.currentScript.src).href, GORDU = 'umayAkademiKisayol';
+  const KOK = new URL('..', document.currentScript.src).href, EKLENDI = 'umayAkademiEkranda', KAPANDI = 'umayAkademiEkranKapali';
   const ua = navigator.userAgent, mac = /Macintosh/.test(ua), ios = /iPhone|iPad|iPod/.test(ua) || (mac && navigator.maxTouchPoints > 1), android = /Android/i.test(ua);
   const icinde = /Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance|TikTok|Snapchat|Line\/|; wv\)/i.test(ua);
   const tablet = (ios && !/iPhone|iPod/.test(ua)) || (android && !/Mobile/.test(ua));
   const cihaz = tablet ? 'tabletinizin' : ios || android ? 'telefonunuzun' : 'bilgisayarınızın';
   const ekli = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  const gorduMu = () => { try { return !!localStorage.getItem(GORDU); } catch { return true; } };   // depolama kapalıysa kendiliğinden çıkmaz
-  const gordu = () => { try { localStorage.setItem(GORDU, '1'); } catch { /* depolama kapalı */ } };
+  const oku = (d, k) => { try { return !!window[d].getItem(k); } catch { return false; } }, yaz = (d, k) => { try { window[d].setItem(k, '1'); } catch { /* depolama kapalı */ } };
+  const eklendiMi = () => ekli() || oku('localStorage', EKLENDI);
 
   const cizim = ic => `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>`;
   const R = {
@@ -28,34 +29,47 @@
     : /Firefox/.test(ua) ? [[R.ac, 'Bu sayfayı <b>Chrome</b> ya da <b>Edge</b> ile açın.'], [R.tamam, 'Orada bu düğmeye yeniden tıklayın.']]
     : [[R.yukle, 'Yukarıda, site adresinin yazdığı satırın sağındaki <b>bu işarete</b> tıklayın.'], [R.tamam, "<b>Yükle</b>'ye tıklayın. Umay'ın simgesi bilgisayarınıza gelir."]];
 
-  let istem = null, pencere = null;
-  const kapat = () => { if (pencere) { pencere.remove(); pencere = null; } };
+  let istem = null, pencere = null, hap = null;
+  const bitir = () => { yaz('localStorage', EKLENDI); [pencere, hap].forEach(x => x && x.remove()); pencere = hap = null; };
+  const kapat = odak => {
+    if (!pencere) return;
+    pencere.remove(); pencere = null; yaz('sessionStorage', KAPANDI); hapKoy(); if (odak) hap.focus();
+  };
+  const hapKoy = () => {
+    if (hap || eklendiMi()) return;
+    hap = document.createElement('button'); hap.type = 'button'; hap.className = 'kisa-hap'; hap.innerHTML = R.yukle + 'Ekrana koy';
+    hap.onclick = () => ac(true); document.body.append(hap);
+  };
+  const ac = odak => {
+    if (hap) { hap.remove(); hap = null; } if (pencere) return;
+    pencere = document.createElement('section'); pencere.className = 'kisa-pencere'; pencere.tabIndex = -1; pencere.setAttribute('aria-label', "Umay Akademi'yi ekranınıza koyun");
+    doldur(pencere, true); document.body.append(pencere); if (odak) pencere.focus();
+  };
   const neIse = `<div class="kisa-ust"><div class="kisa-ekran" aria-hidden="true"><i></i><i></i><i></i><i></i><img src="${KOK}varlik/simge-192.png" alt=""><i></i></div>
     <div><h2>Umay Akademi ${cihaz} ekranında dursun</h2><p>Simgesine dokununca dersleriniz hemen açılır. Siteyi yeniden aramazsınız. Ücretsizdir.</p></div></div>`;
   const adimYaz = () => `<ol class="kisa-adim">${adimlar().map(([r, y]) => `<li>${r}<span>${y}</span></li>`).join('')}</ol>`;
   // kutu: sayfadaki sabit bölüm ya da bir kez çıkan pencere
   const doldur = (kutu, pencereMi) => {
-    const tek = !!istem, kapatDugme = pencereMi ? `<button type="button" class="${tek ? 'metin-dugme' : 'dugme ikinci'}" data-kapat>${tek ? 'Şimdi değil' : 'Tamam, anladım'}</button>` : '';
+    const tek = !!istem, kapatDugme = pencereMi ? '<button type="button" class="dugme ikinci" data-ekledim>Ekledim</button><button type="button" class="metin-dugme" data-kapat>Sonra hatırlat</button>' : '';
     kutu.innerHTML = neIse + (tek ? '' : pencereMi ? adimYaz() : '') + `<div class="dugmeler">${tek ? '<button type="button" class="dugme ana" data-ekle>Ekranıma koy</button>' : pencereMi ? '' : '<button type="button" class="dugme ana" data-goster>Nasıl yapılır, göster</button>'}${kapatDugme}</div><div role="status"></div>`;
     const durum = kutu.querySelector('[role=status]'), d = a => kutu.querySelector(`[data-${a}]`);
-    if (d('kapat')) d('kapat').onclick = kapat;
-    if (d('goster')) d('goster').onclick = () => { gordu(); kapat(); d('goster').remove(); durum.innerHTML = adimYaz(); };
+    if (d('kapat')) { d('kapat').onclick = () => kapat(true); d('ekledim').onclick = bitir; }
+    if (d('goster')) d('goster').onclick = () => { d('goster').remove(); durum.innerHTML = adimYaz(); };
     if (d('ekle')) d('ekle').onclick = async () => {
       const i = istem; if (!i) { durum.innerHTML = adimYaz(); return; }
-      gordu(); istem = null; i.prompt();
+      istem = null; i.prompt();
       const {outcome} = await i.userChoice;
-      if (outcome === 'accepted') kapat(); else if (pencereMi) kapat(); else durum.innerHTML = adimYaz();
+      if (outcome === 'accepted') bitir(); else if (pencereMi) kapat(true); else durum.innerHTML = adimYaz();
     };
   };
   const sabitler = [...document.querySelectorAll('[data-kisayol]')], ciz = () => sabitler.forEach(x => { x.hidden = ekli(); doldur(x.firstElementChild, false); });
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); istem = e; ciz(); if (pencere) doldur(pencere, true); });
-  addEventListener('appinstalled', () => { gordu(); kapat(); sabitler.forEach(x => { x.hidden = true; }); });
+  addEventListener('appinstalled', () => { bitir(); sabitler.forEach(x => { x.hidden = true; }); });
   ciz();
-  if (!ekli() && !gorduMu()) setTimeout(() => {
-    if (pencere || ekli() || gorduMu()) return;
-    gordu();
-    pencere = document.createElement('section'); pencere.className = 'kisa-pencere'; pencere.setAttribute('aria-label', 'Umay Akademi\'yi ekranınıza koyun');
-    doldur(pencere, true); document.body.append(pencere);
-  }, 4000);
-  addEventListener('keydown', e => { if (e.key === 'Escape') kapat(); });
+  if (ekli()) yaz('localStorage', EKLENDI);                  // simgeden açılmış: tarayıcıda da hatırlatma
+  if (!eklendiMi()) {
+    if (oku('sessionStorage', KAPANDI) || document.querySelector('.ders')) hapKoy();
+    else setTimeout(() => { if (!eklendiMi()) ac(); }, 3000);
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape') kapat(true); });
 })();
