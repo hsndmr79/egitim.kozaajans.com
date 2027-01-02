@@ -36,10 +36,10 @@ def bas_ek(r):
     return f'<link rel="manifest" href="{r}site.webmanifest"><link rel="apple-touch-icon" href="{r}varlik/simge-180.png"><meta name="apple-mobile-web-app-title" content="Umay Akademi">'
 
 
-def sayfa(yol, baslik, aciklama, icerik, konu, govde='yz', resim='varlik/umay-paylasim.jpg', ek='', veri='', alt=''):
+def sayfa(yol, baslik, aciklama, icerik, konu, govde='yz', resim='varlik/umay-paylasim.jpg', ek='', veri='', alt='', dosya='index.html'):
     r = '../' * yol.count('/')
     (KOK / yol).mkdir(parents=True, exist_ok=True)
-    (KOK / yol / 'index.html').write_text(f'''<!DOCTYPE html>
+    (KOK / yol / dosya).write_text(f'''<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -238,6 +238,20 @@ def eski_sayfalar():
         p.write_text(t, 'utf8')
 
 
+def bulunamadi():
+    """Yanlış adrese gelenler için 404 sayfası. Her derinlikte açıldığından bütün yollar kökten başlar"""
+    sayfa('', 'Sayfa bulunamadı · Umay Akademi', 'Bu adreste sayfa yok. Umay Akademi eğitimlerine buradan dönebilirsiniz.', '''<section class="dizi-bas"><div class="kap"><div><h1>Bu sayfayı bulamadık</h1><p class="alt">Adres yanlış yazılmış ya da sayfa taşınmış olabilir.</p><p><a class="dugme ana" href="./">Eğitimlere dön</a></p></div></div></section>''', None, ek='<meta name="robots" content="noindex">', dosya='404.html')
+    t = (KOK / '404.html').read_text('utf8').replace('href="#uyelik"', 'href="./#uyelik"')
+    yaz('404.html', re.sub(r'\n<link rel="canonical"[^>]*>|\n<meta property="og:url"[^>]*>', '', re.sub(r'(href|src)="(?:\./)?(?!https?:|#|/|mailto:)([^"]*)"', r'\1="/\2"', t)))
+
+
+def site_haritasi():
+    """Arama motorları için açık sayfaların listesi"""
+    yollar = sorted(p.parent.relative_to(KOK).as_posix() for p in KOK.glob('**/index.html') if not {'uye-sunucu', 'uretim'} & set(p.relative_to(KOK).parts) and 'noindex' not in p.read_text('utf8'))
+    yaz('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f"<url><loc>{SITE}{'' if y == '.' else y + '/'}</loc></url>\n" for y in yollar) + '</urlset>\n')
+    yaz('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+
+
 if __name__ == '__main__':
     assert [d['no'] for d in DERSLER] == list(range(29))
     for d in DERSLER:
@@ -247,4 +261,5 @@ if __name__ == '__main__':
     finans_sayfasi(finans); yapay_zeka()
     for d in DERSLER: ders(d)
     eski_sayfalar()
+    bulunamadi(); site_haritasi()
     print('Tamam.', sum(bool(d['youtube']) for d in DERSLER), 'ders açık')
